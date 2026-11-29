@@ -11,6 +11,8 @@ public class Game_Dialogue : MonoBehaviour {
     public TextMeshProUGUI Detail;
     public Button btnNext;
     public Button btnAuto;
+    public Button btnHide;
+    public Button btnExit;
     [Header("Choice")]
     public Transform choiceContainer;
     public Button choicePrefab;
@@ -43,13 +45,21 @@ public class Game_Dialogue : MonoBehaviour {
         btnNext.onClick.RemoveAllListeners();
         btnNext.onClick.AddListener(OnClickDialogue);
         // 
-        btnAuto = transform.Find("BtnAuto").GetComponent<Button>();
+        btnAuto = panel.Find("BtnAuto").GetComponent<Button>();
         btnAuto.onClick.RemoveAllListeners();
-        btnAuto.onClick.AddListener(() => { IsAuto = true; });
+        btnAuto.onClick.AddListener(() => { IsAuto = !IsAuto; });
+        //
+        btnHide = panel.Find("BtnHideUI").GetComponent<Button>();
+        btnHide.onClick.RemoveAllListeners();
+        btnHide.onClick.AddListener(HideUI);
         // 
+        btnExit = panel.Find("BtnExit").GetComponent <Button>();
+        btnExit.onClick.RemoveAllListeners();
+        btnExit.onClick.AddListener(() => { Game_UI.instance?.Back(); });
     }
     private void OnEnable() {
         var newData = new Dialogue_Data {
+            ID = "Testing",
             Background = Resources.Load<Sprite>("Sprite/BG_Dialogue_001"),
             Nodes = new List<Dialogue_Node> {
                     new Dialogue_Node {
@@ -90,6 +100,28 @@ public class Game_Dialogue : MonoBehaviour {
     }
     public Dialogue_Obj GetChar(string id) 
         => Characters.Find(x => x.ID == id);
+    //
+    public void StartDialogueFromAsset(TextAsset jsonAsset, string bgResourcePath = "") {
+        if (jsonAsset == null) {
+            Debug.LogWarning("TextAsset dialog kosong!");
+            return;
+        }
+        Dialogue_Data loadedData = JsonUtility.FromJson<Dialogue_Data>(jsonAsset.text);
+        // Load Background secara dinamis jika path diberikan
+        if (!string.IsNullOrEmpty(bgResourcePath)) {
+            loadedData.Background = Resources.Load<Sprite>(bgResourcePath);
+        }
+        StartDialogue(loadedData);
+    }
+    public void StartDialogueByID(string dialogID) {
+        TextAsset asset = Resources.Load<TextAsset>($"Dialogues/{dialogID}");
+        if (asset != null) {
+            StartDialogueFromAsset(asset);
+        }
+        else {
+            Debug.LogError($"File Dialogues/{dialogID}.json tidak ditemukan!");
+        }
+    }
     //
     public void StartDialogue(Dialogue_Data data) {
         pnlDialog.gameObject.SetActive(true);
@@ -236,16 +268,20 @@ public class Game_Dialogue : MonoBehaviour {
     //
     public void EndDialogue() {
         Runtime.IsRunning = false;
-        pnlDialog.gameObject.SetActive(false);
-        choiceContainer.gameObject.SetActive(false);
+        Detail.text = "...";
+        GameNotify.EndDialog(Runtime.Data.ID);
     }
     //
     public void HideUI() {
-        IsHideUI = !IsHideUI;
-        pnlDialog.gameObject.SetActive(!IsHideUI);
+        IsHideUI = true;
+        pnlDialog.gameObject.SetActive(false);
     }
     private void OnClickDialogue() {
-        if (IsHideUI) return;
+        if (IsHideUI) {
+            IsHideUI = false;
+            pnlDialog.gameObject.SetActive(true);
+            return;
+        }
         if (IsWaitingDelay) return;
         //
         if (IsTyping) {
@@ -271,12 +307,12 @@ public class Dialogue_Run {
     }
     public bool IsRunning;
     public readonly List<string> History = new();
-    public readonly Dictionary<string, Dialogue_CharState>
-        Characters = new();
+    public readonly Dictionary<string, Dialogue_CharState> Characters = new();
 }
 //
 [System.Serializable]
 public class Dialogue_Data {
+    public string ID;
     public Sprite Background;
     public List<Dialogue_Node> Nodes = new();
 }
@@ -306,8 +342,3 @@ public class Dialogue_CharState {
     public bool Visible = true;
     public bool Focus = true;
 }
-public enum DialogueExpression {
-    Idle, Happy, Angry, Talk, Shake, Jump, 
-    EnterLeft, EnterRight, ExitLeft, ExitRight,
-}
-public enum DialogueBranch { }

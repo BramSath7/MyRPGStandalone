@@ -15,7 +15,7 @@ public class Game_Inventory : MonoBehaviour {
         exit = transform.Find("BtnExit").GetComponent<Button>();
         exit.onClick.RemoveAllListeners();
         exit.onClick.AddListener(() => { Game_UI.instance?.Back(); });
-        prefab = Resources.Load<GameObject>("Prefab/Btn_Slot_Inventory");
+        prefab = GameCatalog.Instance.GetPrefab("Btn_Slot_Inventory");
     }
     public void Bind(List<ItemCollection> list) {
         //

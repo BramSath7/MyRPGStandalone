@@ -15,6 +15,7 @@ public class UI_Start : MonoBehaviour {
     public Button btnSetting;
     public Button btnExit;
     private void Awake() {
+        GameCatalog.Instance?.InitializeFromResources("GameData");
         UnitReady.Add(new Adventurer());
         //
         var pnl = transform.Find("Pnl");
@@ -24,7 +25,7 @@ public class UI_Start : MonoBehaviour {
         btnExit = pnl.Find("BtnExit").GetComponent<Button>();
         //
         unitParent = transform.Find("PnlUnit");
-        unitPrefabUI = Resources.Load<GameObject>("Prefab/Btn_Slot_Start");
+        unitPrefabUI = GameCatalog.Instance.GetPrefab("Btn_Slot_Start");
         //
         OnGameLoaded();
     }
@@ -50,6 +51,6 @@ public class UI_Start : MonoBehaviour {
     }
     public void StartGame() {
         if (selectedSlot == null) return;
-        GameManager.instance?.StartGame(SelectedUnit);
+        Standalone_Manager.Instance?.StartGame(SelectedUnit);
     }
 }

@@ -1,0 +1,635 @@
+fileFormatVersion: 2
+guid: d8df2b093d5beb94f9f7c7c2271a41f7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6769800271756308474
+    second: shelleffect_LPC_0
+  - first:
+      213: -8154310421836010913
+    second: shelleffect_LPC_1
+  - first:
+      213: 5690443202054241610
+    second: shelleffect_LPC_2
+  - first:
+      213: -1570197662367494352
+    second: shelleffect_LPC_3
+  - first:
+      213: -344109817904026534
+    second: shelleffect_LPC_4
+  - first:
+      213: -3153267075499850342
+    second: shelleffect_LPC_5
+  - first:
+      213: -612096835295920943
+    second: shelleffect_LPC_6
+  - first:
+      213: 8786367841945329096
+    second: shelleffect_LPC_7
+  - first:
+      213: -7055299751419259837
+    second: shelleffect_LPC_8
+  - first:
+      213: 8297144096391782653
+    second: shelleffect_LPC_9
+  - first:
+      213: -5398777578308806006
+    second: shelleffect_LPC_10
+  - first:
+      213: 7425505370241745362
+    second: shelleffect_LPC_11
+  - first:
+      213: -3122851765662147242
+    second: shelleffect_LPC_12
+  - first:
+      213: -2162873604879193240
+    second: shelleffect_LPC_13
+  - first:
+      213: 4937165937471301202
+    second: shelleffect_LPC_14
+  - first:
+      213: -916308511360915340
+    second: shelleffect_LPC_15
+  - first:
+      213: 160828153102766865
+    second: shelleffect_LPC_16
+  - first:
+      213: -7893211108681511360
+    second: shelleffect_LPC_17
+  - first:
+      213: -1919374491317596099
+    second: shelleffect_LPC_18
+  - first:
+      213: -5697742348328584286
+    second: shelleffect_LPC_19
+  - first:
+      213: 9164505595457095666
+    second: shelleffect_LPC_20
+  - first:
+      213: 3816062073284469685
+    second: shelleffect_LPC_21
+  - first:
+      213: -4894771702497541998
+    second: shelleffect_LPC_22
+  - first:
+      213: -8822418553593476557
+    second: shelleffect_LPC_23
+  - first:
+      213: -2852347305327074284
+    second: shelleffect_LPC_24
+  - first:
+      213: -7356591521752332974
+    second: shelleffect_LPC_25
+  - first:
+      213: -466724010316290990
+    second: shelleffect_LPC_26
+  - first:
+      213: 7263292322217191202
+    second: shelleffect_LPC_27
+  - first:
+      213: -2732650355129828906
+    second: shelleffect_LPC_28
+  - first:
+      213: -566358188245831076
+    second: shelleffect_LPC_29
+  - first:
+      213: -77607023409873127
+    second: shelleffect_LPC_30
+  - first:
+      213: -6884569625671656484
+    second: shelleffect_LPC_31
+  - first:
+      213: 1767174105350739045
+    second: shelleffect_LPC_32
+  - first:
+      213: 3858181094359981416
+    second: shelleffect_LPC_33
+  - first:
+      213: 1740548248304769395
+    second: shelleffect_LPC_34
+  - first:
+      213: 813228435861356608
+    second: shelleffect_LPC_35
+  - first:
+      213: -2193073807599114016
+    second: shelleffect_LPC_36
+  - first:
+      213: -8022228839554224470
+    second: shelleffect_LPC_37
+  - first:
+      213: -7050855202692963194
+    second: shelleffect_LPC_38
+  - first:
+      213: -7964848663678412847
+    second: shelleffect_LPC_39
+  - first:
+      213: -712780796074288488
+    second: shelleffect_LPC_40
+  - first:
+      213: -5192748306999725345
+    second: shelleffect_LPC_41
+  - first:
+      213: 8934252019882028372
+    second: shelleffect_LPC_42
+  - first:
+      213: -7184099355407156059
+    second: shelleffect_LPC_43
+  - first:
+      213: 6570578647509058314
+    second: shelleffect_LPC_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shelleffect_LPC_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affa06eaa7923fd50800000000000000
+      internalID: 6769800271756308474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ae23eefd116de80800000000000000
+      internalID: -8154310421836010913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4dbaf861f388fe40800000000000000
+      internalID: 5690443202054241610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03fcf6b9b89853ae0800000000000000
+      internalID: -1570197662367494352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c2b1c91f9793bf0800000000000000
+      internalID: -344109817904026534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_5
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9585e23d485d34d0800000000000000
+      internalID: -3153267075499850342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_6
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dcbb0cdb256187f0800000000000000
+      internalID: -612096835295920943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_7
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd111500037fe970800000000000000
+      internalID: 8786367841945329096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 344d0c4b14a861e90800000000000000
+      internalID: -7055299751419259837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df069a37890652370800000000000000
+      internalID: 8297144096391782653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a5f8f7560b315b0800000000000000
+      internalID: -5398777578308806006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d1c30fcac1bc0760800000000000000
+      internalID: 7425505370241745362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d918d5dd669a4d0800000000000000
+      internalID: -3122851765662147242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_13
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b6b1f6aedebf1e0800000000000000
+      internalID: -2162873604879193240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 256a22c0346548440800000000000000
+      internalID: 4937165937471301202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shelleffect_LPC_15
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4786aa3834e9843f0800000000000000
+      internalID: -916308511360915340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ca8a1a2cc6aea4549b698cfe668b282c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      shelleffect_LPC_0: 6769800271756308474
+      shelleffect_LPC_1: -8154310421836010913
+      shelleffect_LPC_10: -5398777578308806006
+      shelleffect_LPC_11: 7425505370241745362
+      shelleffect_LPC_12: -3122851765662147242
+      shelleffect_LPC_13: -2162873604879193240
+      shelleffect_LPC_14: 4937165937471301202
+      shelleffect_LPC_15: -916308511360915340
+      shelleffect_LPC_2: 5690443202054241610
+      shelleffect_LPC_3: -1570197662367494352
+      shelleffect_LPC_4: -344109817904026534
+      shelleffect_LPC_5: -3153267075499850342
+      shelleffect_LPC_6: -612096835295920943
+      shelleffect_LPC_7: 8786367841945329096
+      shelleffect_LPC_8: -7055299751419259837
+      shelleffect_LPC_9: 8297144096391782653
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

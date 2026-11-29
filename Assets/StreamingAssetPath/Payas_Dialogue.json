@@ -1,0 +1,145 @@
+{
+  "ID": "DLG_MOSE_AT_CAVE",
+  "Nodes": [
+    {
+      "IDNode": "Node_01",
+      "Speaker": "Narator",
+      "Text": "Debu vulkanik beterbangan di sekitar mulut goa yang tertutup bebatuan raksasa.",
+      "SFX": "SFX_Wind_Volcanic",
+      "Camera": "WideShot_Cave",
+      "Delay": 0.5,
+      "Chars": null,
+      "Choices": []
+    },
+    {
+      "IDNode": "Node_02",
+      "Speaker": "Mose",
+      "Text": "Kita sama sekali belum mengetahui tentang goa ini, Kapten. Bahkan kita belum konfirmasi ke ketua klan.",
+      "SFX": "",
+      "Camera": "Medium_Mose",
+      "Delay": 0.2,
+      "Chars": [
+        {
+          "ID": "Mose",
+          "Expression": 2,
+          "Anim": "EnterLeft",
+          "Visible": true,
+          "Focus": true
+        },
+        {
+          "ID": "Amadi",
+          "Expression": 0,
+          "Anim": "EnterRight",
+          "Visible": true,
+          "Focus": false
+        }
+      ],
+      "Choices": []
+    },
+    {
+      "IDNode": "Node_03",
+      "Speaker": "Amadi",
+      "Text": "Aku tidak akan melibatkanmu, Mose. Aku sendiri cukup untuk meninjau ke dalam.",
+      "SFX": "",
+      "Camera": "Medium_Amadi",
+      "Delay": 0.0,
+      "Chars": [
+        {
+          "ID": "Mose",
+          "Expression": 2,
+          "Anim": "",
+          "Visible": true,
+          "Focus": false
+        },
+        {
+          "ID": "Amadi",
+          "Expression": 1,
+          "Anim": "CrossArms",
+          "Visible": true,
+          "Focus": true
+        }
+      ],
+      "Choices": [
+        {
+          "NextNode": "Node_04_Explode",
+          "text": "Ya, ayo kita bongkar batu-batu ini!"
+        },
+        {
+          "NextNode": "Node_04_Guard",
+          "text": "Berjaga saja di luar sambil menungguku."
+        }
+      ]
+    },
+    {
+      "IDNode": "Node_04_Explode",
+      "Speaker": "Amadi",
+      "Text": "Pasang peledaknya, lalu kita mundur beberapa langkah!",
+      "SFX": "SFX_Bomb_Plant",
+      "Camera": "CloseUp_Boulder",
+      "Delay": 0.5,
+      "Chars": [
+        {
+          "ID": "Amadi",
+          "Expression": 1,
+          "Anim": "PointForward",
+          "Visible": true,
+          "Focus": true
+        }
+      ],
+      "Choices": [
+        {
+          "NextNode": "Node_05_End",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "IDNode": "Node_04_Guard",
+      "Speaker": "Mose",
+      "Text": "Dimengerti, Kapten. Aku akan mengawasi jalur belakang dari penyergapan klan lain.",
+      "SFX": "",
+      "Camera": "Medium_Mose",
+      "Delay": 0.5,
+      "Chars": [
+        {
+          "ID": "Mose",
+          "Expression": 1,
+          "Anim": "Salute",
+          "Visible": true,
+          "Focus": true
+        }
+      ],
+      "Choices": [
+        {
+          "NextNode": "Node_05_End",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "IDNode": "Node_05_End",
+      "Speaker": "Mose",
+      "Text": "Kapten... tetap waspada!",
+      "SFX": "",
+      "Camera": "StandardZoom",
+      "Delay": 0.3,
+      "Chars": [
+        {
+          "ID": "Mose",
+          "Expression": 2,
+          "Anim": "",
+          "Visible": true,
+          "Focus": true
+        },
+        {
+          "ID": "Amadi",
+          "Expression": 0,
+          "Anim": "",
+          "Visible": true,
+          "Focus": false
+        }
+      ],
+      "Choices": []
+    }
+  ]
+}

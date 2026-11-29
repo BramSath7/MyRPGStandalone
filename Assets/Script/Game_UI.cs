@@ -98,11 +98,28 @@ public class UI_Container {
     public GameObject Prefab;
 }
 
+[System.Serializable]
 public class UI_Pop {
     public string Name;
     public string Message;
     public string[] Label;
     public event System.Action<int> OnPop;
-    public void Trigger(int index) 
-        => OnPop?.Invoke(index);
+    private readonly Dictionary<int, System.Action> _indexedAction = new();
+    public void AddAction(int index, System.Action act) {
+        if (_indexedAction.ContainsKey(index)) {
+            _indexedAction[index] += act;
+        } else {
+            _indexedAction.Add(index, act);
+        }
+    }
+    public void Trigger(int index) {
+        OnPop?.Invoke(index);
+        if (_indexedAction.TryGetValue(index, out var act)) {
+            act?.Invoke();
+        }
+    }
+    public void ClearEvents() {
+        OnPop = null;
+        _indexedAction.Clear();
+    }
 }

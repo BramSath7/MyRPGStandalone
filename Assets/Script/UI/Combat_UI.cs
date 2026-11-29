@@ -19,6 +19,7 @@ public class Combat_UI : MonoBehaviour {
     public Button Inventory;
     public Button Shop;
     public Button Dialog;
+    public Button BtnQuest;
     private void Awake() {
         instance = this;
         var pnlAbility = transform.Find("PnlAbility");
@@ -38,9 +39,11 @@ public class Combat_UI : MonoBehaviour {
         Inventory = transform.Find("BtnInventory").GetComponent<Button>();
         Shop = transform.Find("BtnShop").GetComponent<Button>();
         Dialog = transform.Find("BtnDialog").GetComponent<Button>();
+        BtnQuest = transform.Find("BtnQuest").GetComponent<Button>();
         Inventory.onClick.RemoveAllListeners();
         Shop.onClick.RemoveAllListeners();
         Dialog.onClick.RemoveAllListeners();
+        BtnQuest.onClick.RemoveAllListeners();
         //
     }
     public void Bind(Unit newRuntime) {
@@ -66,6 +69,7 @@ public class Combat_UI : MonoBehaviour {
         Inventory.onClick.AddListener(() => GameNotify.OpenUI("Inventory"));
         Shop.onClick.AddListener(() => { GameNotify.OpenUI("Shop"); });
         Dialog.onClick.AddListener(() => { GameNotify.OpenUI("Dialog"); });
+        BtnQuest.onClick.AddListener(() => { GameNotify.OpenUI("Quest"); });
     }
     public void OnDestroy()
     {

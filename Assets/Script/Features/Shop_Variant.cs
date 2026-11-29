@@ -12,8 +12,16 @@ public class Shop_Bread : Shop_Item {
         ReqValue = 1;
         ReqItem = "Gold";
     }
-    public override void OnBuy()
-    {
-        GameManager.instance?.Bread.Gain(SelectedValue * Stack);
+    public override void OnBuy() {
+        Standalone_Manager.Instance?.Bread.Gain(SelectedValue * Stack);
+        GameNotify.BuyItem(this);
+    }
+}
+public class Shop_Milk: Shop_Item {
+    public Shop_Milk() {
+
+    }
+    public override void OnBuy() {
+        
     }
 }

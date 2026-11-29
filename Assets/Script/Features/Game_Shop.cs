@@ -68,13 +68,13 @@ public class Shop_Item {
     public bool CanBuy => 
         SelectedValue > 0 && 
         CurrentStock >= SelectedValue && 
-        GameManager.instance.Coin.Current >= TotalPrice;
+        Standalone_Manager.Instance.Coin.Current >= TotalPrice;
     public int TotalPrice => SelectedValue * ReqValue;
     //
     public event System.Action OnChanged;
     public void Buy() {
         if (!CanBuy) return;
-        GameManager.instance.Coin.Spend(TotalPrice);
+        Standalone_Manager.Instance.Coin.Spend(TotalPrice);
         OnBuy();
         CurrentStock -= SelectedValue;
         SelectedValue = 0;

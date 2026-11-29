@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Module_Char_Obj : MonoBehaviour, IDamageable {
+public class Module_Char_Obj : MonoBehaviour {
     public Char_Runtime Runtime;
     public Animator anim;
     public AudioSource walk;

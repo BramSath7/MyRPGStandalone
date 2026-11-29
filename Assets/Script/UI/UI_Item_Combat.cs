@@ -24,8 +24,8 @@ public class UI_Item_Combat : MonoBehaviour {
         GameNotify.OnGameLoaded -= Init;
     }
     public void Init() {
-        var coin = GameManager.instance.Coin;
-        var bread = GameManager.instance.Bread;
+        var coin = Standalone_Manager.Instance.Coin;
+        var bread = Standalone_Manager.Instance.Bread;
 
         Coin.sprite = coin.Icon;
         Bread.sprite = bread.Icon;

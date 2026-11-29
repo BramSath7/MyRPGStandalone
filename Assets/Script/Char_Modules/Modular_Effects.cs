@@ -2,14 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 [System.Serializable]
-public class AbilityAction {
-    public AbilityPhase Phase;
-
-    [SerializeReference]
-    [SubclassSelector]
-    public List<Ability_Effect> Effects = new();
-}
-[System.Serializable]
 public abstract class Ability_Effect {
     public abstract void Apply(AbilityContext ctx);
 }

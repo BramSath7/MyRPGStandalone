@@ -13,8 +13,7 @@ public class Game_Time : MonoBehaviour {
     }
 }
 
-public static class NotifyTime
-{
+public static class NotifyTime {
     public static event System.Action<float> OnTick;
     public static event System.Action<float> OnFix;
     public static event System.Action<float> OnLate;

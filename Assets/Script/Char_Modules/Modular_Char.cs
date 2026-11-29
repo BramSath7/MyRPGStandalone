@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
-[CreateAssetMenu(menuName = "Data/Char/Modular")]
+[CreateAssetMenu(menuName = "Data/Module/Char")]
 public class Char_Data: ScriptableObject {
     public string ID;
     public string Name;
     public Sprite Portrait;
     public GameObject Prefab;
-    public List<AssetReferenceT<Ability_Data>> Abilities;
+    public List<AssetReferenceT<AbilityData>> Abilities;
     public BaseStats Base;
 }
 [System.Serializable]
@@ -35,8 +35,8 @@ public class Char_Runtime {
     public void Initialize(Char_Data newData) {
         Data = newData;
         //
-        Buffs = new Char_Buff(this);
-        Stats = new Char_Stats(this);
+        Buffs = new Char_Buff();
+        Stats = new Char_Stats();
 
         //
         IsInit = true;
@@ -57,28 +57,22 @@ public class Char_Runtime {
 }
 // Sub perlu tambah owner ? 
 [System.Serializable]
-public class Char_Stats
-{
+public class Char_Stats {
     public GamePoint Health;
     public GamePoint Energy;
     public GamePoint Attack;
     public Dictionary<string, GamePoint> Stats = new();
-    [System.NonSerialized] public Char_Runtime Owner;
-    public Char_Stats(Char_Runtime newOwner) {  Owner = newOwner; }
-    public void Initialize() {
+    public void Initialize(BaseStats baseStat) {
 
     }
 }
 [System.Serializable]
-public class Char_Status
-{
+public class Char_Status {
 
 }
 [System.Serializable]
 public class Char_Buff {
     public List<Buff_Instance> Active = new();
-    [System.NonSerialized] private Char_Runtime Owner;
-    public Char_Buff(Char_Runtime newOwner) => Owner = newOwner;
     public void Add(Buff_Data data) {
 
     }
@@ -86,9 +80,12 @@ public class Char_Buff {
 [System.Serializable]
 public class Char_Ability {
     public List<AbilityRuntime> Abilities = new();
-    public AbilityRuntime Get(int index)
-    {
+    public AbilityRuntime Get(int index) {
         if (index < 0 || index >= Abilities.Count) return null;
         return Abilities[index];
     }
+}
+public class Char_Equipment
+{
+    
 }

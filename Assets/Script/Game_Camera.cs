@@ -1,43 +1,91 @@
 using UnityEngine;
+public class Game_Camera : MonoBehaviour {
+    public static Game_Camera Instance { get; private set; }
 
-public class Game_Camera : MonoBehaviour
-{
-    public static Game_Camera Instance;
+    [Header("Bounds")]
     public Vector2 minRange;
     public Vector2 maxRange;
+
+    [Header("Follow Settings")]
     public Transform Target;
-    public float minSpeed = 3f;
-    public float maxSpeed = 20f;
-    public float maxDist = 10f;
+    [Tooltip("Kecepatan kehalusan Lerp (semakin besar = semakin cepat menempel ke target)")]
+    public float smoothSpeed = 10f;
+
+    private bool isSubscribed;
+
     private void Awake() {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
         Instance = this;
     }
+
     private void OnDestroy()
     {
-        NotifyTime.OnLate -= OnLateUpdate;
+        Unsubscribe();
     }
+
+    private void OnDisable()
+    {
+        Unsubscribe();
+    }
+
     public void SetRange(Vector2 min, Vector2 max) {
         minRange = min;
         maxRange = max;
     }
-    public void SetTarget(Transform tgt)
+
+    public void SetTarget(Transform tgt, bool snapImmediately = true)
     {
         Target = tgt;
-        NotifyTime.OnLate += OnLateUpdate;
+
+        if (Target != null)
+        {
+            if (snapImmediately)
+            {
+                transform.position = GetClampedTargetPos();
+            }
+
+            if (!isSubscribed)
+            {
+                NotifyTime.OnLate += OnLateUpdate;
+                isSubscribed = true;
+            }
+        }
+        else
+        {
+            Unsubscribe();
+        }
     }
-    public void OnLateUpdate(float dt) {
+
+    private void Unsubscribe()
+    {
+        if (isSubscribed)
+        {
+            NotifyTime.OnLate -= OnLateUpdate;
+            isSubscribed = false;
+        }
+    }
+
+    private Vector3 GetClampedTargetPos()
+    {
+        return new Vector3(
+            Mathf.Clamp(Target.position.x, minRange.x, maxRange.x),
+            Mathf.Clamp(Target.position.y, minRange.y, maxRange.y),
+            transform.position.z
+        );
+    }
+
+    public void OnLateUpdate(float dt)
+    {
         if (Target == null) return;
 
-        Vector3 desired = Target.position;
-        desired.z = transform.position.z;
-        float dist = Vector3.Distance(transform.position, desired);
+        Vector3 desired = GetClampedTargetPos();
 
-        float t = Mathf.Clamp01(dist / maxDist);
-        float speed = Mathf.Lerp(minSpeed, maxSpeed, t);
-
-        Vector3 pos = Vector3.MoveTowards(transform.position, desired, speed * Time.deltaTime);
-        pos.x = Mathf.Clamp(pos.x, minRange.x, maxRange.x);
-        pos.y = Mathf.Clamp(pos.y, minRange.y, maxRange.y);
-        transform.position = pos;
+        // Lerp independen terhadap framerate (tidak berubah kecepatannya di 60Hz maupun 144Hz)
+        float t = 1f - Mathf.Exp(-smoothSpeed * dt);
+        transform.position = Vector3.Lerp(transform.position, desired, t);
     }
 }

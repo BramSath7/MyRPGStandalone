@@ -3,105 +3,153 @@ using UnityEngine;
 
 [System.Serializable]
 public class Adventurer : Unit {
+    public GameObject prefab;
+    private Object_Pool<Ability_Proj> spellPool;
     public Adventurer() {
         Name = "LoserLord";
         Health = new GamePoint(500f);
         Energy = new GamePoint(100f);
-        Attack = new GamePoint(20f);
+        Attack = new GameStat(20f);
         //
-        Basic = new Ability {
-            Name = "Combine",
-            Cooldown = 0.5f,
-            Level = new Level {
-                CurrentLevel = 1,
-                CurrentExp = 0,
-                MaxLevel = 10
-            },
-            Icons = new List<Sprite> {
-                Resources.Load<Sprite>("Icons/Combo_1")
-            },
-            MaxCombo = 1,
+        var fireball = new Ability_Data() {
+            ID = "Fireball",
+            Cooldown = 5f,
+            CastTime = 0.5f,
+            MinRange = 1f,
+            MaxRange = 8f,
+        };
+        Basic = new Ability { 
+            Data = new Ability_Data {
+                Name = "Combine",
+                Cooldown = 0.2f,
+            }, 
+            Combo = new Ability_Combo {
+                MaxCombo = 3,
+                ComboWindow = 2f
+            }
         };
         Skill = new Ability {
-            Name = "Power Slash",
-            Cooldown = 5f,
-            ChargeLimit = 2f,
-            ChargeMax = 3,
-            Scale = 2f,
-            maxRange = 4f
+            Data = new Ability_Data {
+                Name = "ChargeSlash",
+                Cooldown = 5f,
+                MaxRange = 10f,
+            },
+            Charge = new Ability_Charge {
+                MaxLevel = 3,
+                MaxTime = 3f,
+            }
         };
-        Spell = new Ability {
-            Name = "Light Beam",
-            Cooldown = 8f,
-            CastTime = 1f,
-            Duration = 5f,
-            maxRange = 10f
+        Spell = new Ability { 
+            Data = new Ability_Data
+            {
+
+            },
+
         };
-        Ultimate = new Ability {
-            Name = "Whirlwind",
-            Icons = new List<Sprite> {
-                Resources.Load<Sprite>("Icons/Head_Knight")
-            } ,
-            Cooldown = 15f,
-            Duration = 4f,
-            Scale = 3f
-        };
+        Ultimate = new Ability { };
     }
+    // After Object Loaded or in combat
     public override void OnCombatStart() {
         Basic.OnBeginCast += BasicBegin;
         Basic.OnRelease += BasicRelease;
-        Basic.Hitboxes = LoadedUnit.abilityCol[0].Hitboxes;
-        foreach (var h in Basic.Hitboxes) {
+        Basic.Data.Phases = new List<Ability_Phase>() {
+            new Ability_Phase {
+                Animation = "Basic",
+                Scale = 1f,
+                Icon = Resources.Load<Sprite>("Icons/Combo_1"),
+                Hitboxes = LoadedUnit.abilityObjs[0].Hitboxes
+            },
+            new Ability_Phase {
+                Animation = "Basic",
+                Scale = 1.2f,
+                Icon = Resources.Load<Sprite>("Icons/Combo_2")
+            }
+        };
+        foreach (var h in Basic.CurrentPhase.Hitboxes) {
             h.OnHit += OnBasic;
         }
         //
-        Skill.OnCharge += SkillCharge;
+        Skill.Data.Phases = new List<Ability_Phase>() {
+            new Ability_Phase(){
+                Animation = "",
+                Scale = 1f
+            }
+        };
+        Skill.Charge.OnLevelChanged += SkillCharge;
         Skill.OnRelease += SkillRelease;
+        Skill.AIMHandle = LoadedUnit.abilityObjs[1].AIM;
+        Skill.AIMHandle.Binding(this);
+        //
+        GameObject prefab = GameCatalog.Instance.GetPrefab("Obj_Proj");
+        spellPool = Game_Pool.Instance?.GetPool<Ability_Proj>(prefab);
+
+        Health.Refresh();
+        //
         base.OnCombatStart();
     }
     public override void OnCombatEnd() {
         Basic.OnBeginCast -= BasicBegin;
         Basic.OnRelease -= BasicRelease;
+        Skill.Charge.OnLevelChanged -= SkillCharge;
+        Skill.OnRelease -= SkillRelease;
         base.OnCombatEnd();
     }
     //
     private void BasicBegin(Ability a) {
-        int combo = a.GetCombo();
+        int combo = a.Combo.GetCombo();
         switch (combo) {
-            case 1:
-                LoadedUnit.HandleAnim(a.AimDir,"Slash");
+            case 0:
+                LoadedUnit.HandleAnim(CurrentDir,"Basic");
                 break;
         }
     }
     private void BasicRelease(Ability a) {
-        a.StartCombo();
+        a.Combo.Advance();
         Debug.Log("Basic Cast");
     }
     private void OnBasic(Collider2D other) {
         if (!other.TryGetComponent<IDamageable>(out var target)) return;
         if (target.IsPlayer == IsPlayer) return;
-        float damage = Attack.CurrentTotal * Basic.Scale;
+        float damage = Attack.Value;
         target.ApplyDamage(damage);
     }
     //
-    private void SkillCharge(Ability a) {
+    private void SkillCharge(int a) {
         // Play Effect 
 
     }
     private void SkillRelease(Ability a) {
         // play anim
-        Basic.SetForcedCombo(2);
-        float bonus = 1f + (a.CurrentCharge * 0.5f);
-        a.Scale = 2f * bonus;
-        Debug.Log($"Released Lv {a.CurrentCharge}");
+        Basic.Combo.SetForced(2);
+        float bonus = 1f + (a.Runtime.CurrentCharge * 0.5f);
+        Debug.Log($"Released Lv {a.Runtime.CurrentCharge}");
     }
     //
     private void SpellRelease(Ability a) {
         // play anim
+
+        // Linear Proj 
+        var proj = spellPool.Get(CurrentPos, Quaternion.identity);
+        proj.OnHit += SpellHit;
+        proj.OnRelease = spellPool.Release;
+        proj.Init(a.AIMHandle.LockedPos, a.AIMHandle.LockedDir, 5);
+        // Orbit
+        int projCount = 3;
+        float angleStep = 360f / projCount;
+        for (int i = 0; i < projCount; i++) {
+            var orbit = spellPool.Get(CurrentPos, Quaternion.identity);
+            orbit.OnHit += SpellHit;
+            orbit.OnRelease = spellPool.Release;
+            // lockedTarget (aim) / this.locked 
+            // lockedPos (aim)
+            orbit.InitOrbit((ITargetable)this.LoadedUnit, CurrentPos, 2.5f, 180f, i * angleStep, false, 0.5f);
+        }
+    }
+    private void SpellHit(Collider2D other) {
+
     }
     private void SpellCasting(Ability a) {
         // facedir 
-        Debug.Log($"Casting: {a.CastTimer: 0.0}");
     }
     private void SpellActive(Ability a) {
         // facedir 
