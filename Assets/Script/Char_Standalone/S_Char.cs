@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEditor.Build.Content;
 using UnityEngine;
 
 [System.Serializable]
@@ -21,11 +20,13 @@ public class Unit {
     public Ability OverrideBasic;
     public Ability OverrideSkill;
     public Ability OverrideSpell;
+    public Ability OverrideUltimate;
     //
-    public bool Mode;
-    public Ability CurrentBasic => Mode ? OverrideBasic : Basic;
-    public Ability CurrentSkill => Mode ? OverrideSkill : Skill;
-    public Ability CurrentSpell => Mode ? OverrideSpell : Spell;
+    public Ability CurrentBasic => OverrideBasic != null ? OverrideBasic : Basic;
+    public Ability CurrentSkill => OverrideSkill != null ? OverrideSkill : Skill;
+    public Ability CurrentSpell => OverrideSpell != null ? OverrideSpell : Spell;
+    public Ability CurrentUltimate => OverrideUltimate != null ? OverrideUltimate : Ultimate;
+    public event System.Action OnAbilityChanged;
     //
     public bool IsInitialized;
     public bool IsPlayer;
@@ -74,12 +75,17 @@ public class Unit {
             OnHitCTX?.Invoke(ctx);
         }
     }
+    //
+    public void SetSkill(Ability overrideBasic = null,Ability overrideSkill = null, Ability overrideSpell = null, Ability overrideUlt = null) {
+        if (overrideBasic != null) OverrideBasic = overrideBasic;
+        if (overrideSkill != null) OverrideSkill = overrideSkill;
+        if (overrideSpell != null) OverrideSpell = overrideSpell;
+        if (overrideUlt != null) OverrideUltimate = overrideUlt;
+        OnAbilityChanged?.Invoke();
+    }
+    public void NotifyAbilityChanged() => OnAbilityChanged?.Invoke();
 }
 //
-[System.Serializable]
-public class Unit_Ability {
-    public List<Ability> abilities;
-}
 [System.Serializable]
 public class Unit_Status {
     public CharState CurrentState;

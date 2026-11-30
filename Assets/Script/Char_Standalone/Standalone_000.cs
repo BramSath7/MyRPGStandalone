@@ -18,7 +18,7 @@ public class Sample_Unit : Unit {
     private float currentSkillDamage = 0f;
     private bool hasHitTargetThisSwing = false;
     public override void OnInstance(int level = 1) {
-        Name = "LoserLord";
+        Name = "000_LoserLord";
         LevelProgress = new Level() { CurrentLevel = level };
         Health = new GamePoint(500);
         Energy = new GamePoint(15);
@@ -97,11 +97,7 @@ public class Sample_Unit : Unit {
     private void CreateSignature() {
         #region 
         void updateAttackMod(int currentStack) {
-            Attack.RemoveModifier(Buff_Enhancer.ID);
-            Attack.AddModifier(new PointModifier {
-                SourceID = Buff_Enhancer.ID,
-                Flat = currentStack * AttackPerStack
-            });
+            Attack.SetStatModifier(Buff_Enhancer.ID, currentSkillDamage * AttackPerStack);
         };
         System.Action<float, float> hpListener = (oldHp, newHp) => {
             if (Health.Ratio <= RageThreshold) {
@@ -191,7 +187,7 @@ public class Sample_Unit : Unit {
     }
     public override void OnCombatStart() {
         Basic.OnRelease += BasicRelease;
-        Basic.Data.Phases = new List<Ability_Phase> {
+        Basic.SetupPhase(new List<Ability_Phase> {
             new Ability_Phase {
                 Animation = "Basic",
                 Icon = Resources.Load<Sprite>("Icons/Combo_1"),
@@ -202,7 +198,7 @@ public class Sample_Unit : Unit {
                 Icon = Resources.Load<Sprite>("Icons/Combo_2"),
                 Hitboxes = LoadedUnit.abilityObjs[1].Hitboxes
             }
-        };
+        }, HandleBasicHitbox);
         //
         RageBasic.OnRelease += BasicRelease;
         RageBasic.Data.Phases = new List<Ability_Phase> {
@@ -256,14 +252,13 @@ public class Sample_Unit : Unit {
             }
         }
         foreach (var hb in Skill.Data.Phases[0].Hitboxes) {
-            hb.OnHit += SkillHitbox;
+            hb.OnHit -= SkillHitbox;
         }
-        if (activeTurret != null) {
-            GameObject.Destroy(activeTurret.gameObject);
-            activeTurret = null;
-        }
+        activeTurret.Despawn();
+        activeTurret = null;
         //
         Buff_Enhancer.Stack.Remove();
+
     }
     //
     private void BasicRelease(Ability ability) {
@@ -283,9 +278,8 @@ public class Sample_Unit : Unit {
         }
     }
     private void BasicHitbox(Collider2D other) {
-        if (other.TryGetComponent<IDamageable>(out var target) && target.IsPlayer != this.IsPlayer) {
-            CalcDamage(target, Attack.Value, DamageType.Lightning, "Basic");
-
+        if (other.TryGetEnemy(this, out var opponent)) {
+            CalcDamage(opponent, Attack.Value, DamageType.Lightning, "Basic");
             if (!hasHitTargetThisSwing) {
                 hasHitTargetThisSwing = true;
                 Basic.Combo.Advance();
@@ -294,25 +288,20 @@ public class Sample_Unit : Unit {
         }
     }
     private void RageBasicHitbox(Collider2D other) {
-        if (other.TryGetComponent<IDamageable>(out var damageable)) {
-            if (damageable.IsPlayer != this.IsPlayer) {
-                damageable.ApplyDamage(Attack.Value * 2f);
-
-                if (!hasHitTargetThisSwing) {
-                    hasHitTargetThisSwing = true;
-                    RageBasic.Combo.Advance();
-                }
-                Syntesis.Regen(3);
+        if (other.TryGetEnemy(this, out var opponent)) {
+            opponent.ApplyDamage(Attack.Value * 2f);
+            if (!hasHitTargetThisSwing) {
+                hasHitTargetThisSwing = true;
+                RageBasic.Combo.Advance();
             }
+            Syntesis.Regen(3);
         }
-        if (other.TryGetComponent<IBuffable>(out var buffable)) {
-            if (buffable.IsPlayer != this.IsPlayer) {
-                var buff = new Buff_Inst() {
+        if (other.TryGetBuffableEnemy(this, out var buffable)) {
+            var buff = new Buff_Inst() {
 
-                };
-                buffable.ApplyBuff(buff);
-                Buff_Enhancer.Stack.Add();
-            }
+            };
+            buffable.ApplyBuff(buff);
+            Buff_Enhancer.Stack.Add();
         }
     }
     //
@@ -328,8 +317,8 @@ public class Sample_Unit : Unit {
         LoadedUnit.HandleAnim(CurrentDir, "Skill", chargeLevel -1);
     }
     private void SkillHitbox(Collider2D other) {
-        if (other.TryGetComponent<IDamageable>(out var target) && target.IsPlayer != this.IsPlayer) {
-            target.ApplyDamage(currentSkillDamage);
+        if (other.TryGetEnemy(this, out var oponent)) {
+            oponent.ApplyDamage(currentSkillDamage);
             Syntesis.Regen(1f);
             Buff_Enhancer.Stack.Add(1);
         }
@@ -342,31 +331,17 @@ public class Sample_Unit : Unit {
             }
             return;
         }
-
-
-        // summon turret pertamakali kalau di zona targeting belum ada turret
-        if (activeTurret == null || activeTurret.IsDead) {
-            GameObject obj = GameObject.Instantiate(turretObj, ability.AIMHandle.LockedPos, Quaternion.identity);
-            activeTurret = obj.GetComponent<S_Obj_Armanent>();
-            activeTurret.Init(this, 150f);
-            activeTurret.OnAttackHit = () => { Syntesis.Regen(1f); };
-            activeTurret.OnDestroyed = (turret) => {
-                if (activeTurret == turret) activeTurret = null;
-            };
+        if (!activeTurret.IsAlive()) {
+            activeTurret = turretObj.SummonTurret(this, ability.AIMHandle.LockedPos, 150f, 
+                (t) => { if (activeTurret == t) activeTurret = null; },
+                () => { Syntesis.Regen(1f); });
         }
-        else {
-            activeTurret.Fire(
-                ability.AIMHandle.LockedTarget,
-                ability.AIMHandle.LockedPos,
-                ability.AIMHandle.LockedDir, 
-                Attack.Value * 1.5f);
-        }
+        else { activeTurret.FireFromAIM(ability.AIMHandle, Attack.Value * 1.5f); }
+        // juga ikutan menembak 
         if (ability.Stock.HasEnough(5)) {
-            // juga ikutan menembak 
-            var proj = spellProjs.Get(CurrentPos, Quaternion.identity);
-            proj.OnHit += ProjHitbox;
-            proj.OnRelease = spellProjs.Release;
-            proj.Init(ability.AIMHandle.LockedPos, ability.AIMHandle.LockedDir, 5);
+            if (ability.TryPayCosts()) {
+                spellProjs.SpawnFromAIM(CurrentPos, ability.AIMHandle, 5f, ProjHitbox);
+            }
         }
     }
     private void ProjHitbox(Collider2D other) {
@@ -391,10 +366,8 @@ public class Sample_Unit : Unit {
         Wave.TriggerWave();
     }
     private void UltimateHitbox(Collider2D other) {
-        if (other.TryGetComponent<IDamageable>(out var target)) {
-            if (target.IsPlayer != this.IsPlayer) {
-                target.ApplyDamage(Attack.Value * 3f);
-            }
+        if (other.TryGetEnemy(this, out var target)) {
+            target.ApplyDamage(Attack.Value * 3f);
         }
     }
 }

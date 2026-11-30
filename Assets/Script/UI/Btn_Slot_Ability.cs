@@ -18,6 +18,14 @@ public class Btn_Ability : MonoBehaviour, IPointerDownHandler, IDragHandler, IPo
     bool canAIM => ability != null && ability.Data.IsAim;
     public void Binding(Ability ability) {
         this.ability = ability;
+        if (this.ability == null) {
+            currentIcon = null;
+            Icon.sprite = null;
+            Icon.enabled = false;
+            cooldown.text = string.Empty;
+            return;
+        }
+        Icon.enabled = true;
         currentIcon = ability.CurrentIcon;
         Icon.sprite = currentIcon;
         if (dragHandle != null) {

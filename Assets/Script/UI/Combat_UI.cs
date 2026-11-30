@@ -40,61 +40,64 @@ public class Combat_UI : MonoBehaviour {
         Shop = transform.Find("BtnShop").GetComponent<Button>();
         Dialog = transform.Find("BtnDialog").GetComponent<Button>();
         BtnQuest = transform.Find("BtnQuest").GetComponent<Button>();
+        //
         Inventory.onClick.RemoveAllListeners();
         Shop.onClick.RemoveAllListeners();
         Dialog.onClick.RemoveAllListeners();
         BtnQuest.onClick.RemoveAllListeners();
         //
-    }
-    public void Bind(Unit newRuntime) {
-        // Rebind
-        if (runtime != null) {
-            runtime.Health.OnValue += OnHealthChanged;
-            runtime.Health.OnCapacity += OnHealthChanged;
-
-            runtime.Energy.OnValue += OnEnergyCHanged;
-            runtime.Energy.OnCapacity += OnEnergyCHanged;
-        }
-
-        runtime = newRuntime;
-        runtime.Health.OnValue += OnHealthChanged;
-        runtime.Health.OnCapacity += OnHealthChanged;
-        runtime.Energy.OnValue += OnEnergyCHanged;
-        runtime.Energy.OnCapacity += OnEnergyCHanged;
-        RefreshBindings();
-
-        UpdateHealth();
-        UpdateEnergy();
-        NotifyTime.OnTick += OnUpdate;
         Inventory.onClick.AddListener(() => GameNotify.OpenUI("Inventory"));
         Shop.onClick.AddListener(() => { GameNotify.OpenUI("Shop"); });
         Dialog.onClick.AddListener(() => { GameNotify.OpenUI("Dialog"); });
         BtnQuest.onClick.AddListener(() => { GameNotify.OpenUI("Quest"); });
     }
-    public void OnDestroy()
-    {
+    public void OnDestroy() {
         NotifyTime.OnTick -= OnUpdate;
+        Unbind();
+    }
+    private void Unbind() {
+        if (runtime != null) {
+            runtime.Health.OnValue -= OnHealthChanged;
+            runtime.Health.OnCapacity -= OnHealthChanged;
+
+            runtime.Energy.OnValue -= OnEnergyCHanged;
+            runtime.Energy.OnCapacity -= OnEnergyCHanged;
+            runtime.OnAbilityChanged -= RefreshBindings;
+        }
+    }
+    public void Bind(Unit newRuntime) {
+        Unbind();
+        if (newRuntime == null) return;
+        runtime = newRuntime;
+        runtime.Health.OnValue += OnHealthChanged;
+        runtime.Health.OnCapacity += OnHealthChanged;
+        runtime.Energy.OnValue += OnEnergyCHanged;
+        runtime.Energy.OnCapacity += OnEnergyCHanged;
+        runtime.OnAbilityChanged += RefreshBindings;
+        RefreshBindings();
+        UpdateHealth();
+        UpdateEnergy();
+        //
+        NotifyTime.OnTick -= OnUpdate;
+        NotifyTime.OnTick += OnUpdate;
     }
     private void OnHealthChanged(float a, float b) => UpdateHealth();
     private void OnEnergyCHanged(float a, float b) => UpdateEnergy();
-    private void UpdateHealth()
-    {
+    private void UpdateHealth() {
         HealthBar.fillAmount = runtime.Health.Ratio;
         HealthText.text =
             $"Health: {runtime.Health.Current:0}/{runtime.Health.CurrentTotal:0}";
     }
-
-    private void UpdateEnergy()
-    {
+    private void UpdateEnergy() {
         EnergyBar.fillAmount = runtime.Energy.Ratio;
         EnergyText.text =
             $"Energy: {runtime.Energy.Current:0}/{runtime.Energy.CurrentTotal:0}";
     }
     private void RefreshBindings() {
-        Basic.Binding(runtime.Basic);
-        Skill.Binding(runtime.Skill);
-        Spell.Binding(runtime.Spell);
-        Ultimate.Binding(runtime.Ultimate);
+        Basic.Binding(runtime.CurrentBasic);
+        Skill.Binding(runtime.CurrentSkill);
+        Spell.Binding(runtime.CurrentSpell);
+        Ultimate.Binding(runtime.CurrentUltimate);
     }
     public void OnUpdate(float dt) {
         Basic.OnUpdate(dt);
