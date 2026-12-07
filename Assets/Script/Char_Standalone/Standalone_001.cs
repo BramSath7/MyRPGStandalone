@@ -11,32 +11,28 @@ public class Adventurer : Unit {
         Energy = new GamePoint(100f);
         Attack = new GameStat(20f);
         //
-        var fireball = new Ability_Data() {
-            ID = "Fireball",
-            Cooldown = 5f,
-            CastTime = 0.5f,
-            MinRange = 1f,
-            MaxRange = 8f,
-        };
         Basic = new Ability { 
             Data = new Ability_Data {
                 Name = "Combine",
-                Cooldown = 0.2f,
+                Cooldown = 0.2f
             }, 
             Combo = new Ability_Combo {
                 MaxCombo = 3,
                 ComboWindow = 2f
-            }
+            },
         };
         Skill = new Ability {
             Data = new Ability_Data {
                 Name = "ChargeSlash",
                 Cooldown = 5f,
-                MaxRange = 10f,
             },
             Charge = new Ability_Charge {
                 MaxLevel = 3,
                 MaxTime = 3f,
+            },
+            Aim = new Ability_Aim
+            {
+                MaxRange = 10f
             }
         };
         Spell = new Ability { 
@@ -56,17 +52,20 @@ public class Adventurer : Unit {
             new Ability_Phase {
                 Animation = "Basic",
                 Scale = 1f,
-                Icon = Resources.Load<Sprite>("Icons/Combo_1"),
-                Hitboxes = LoadedUnit.abilityObjs[0].Hitboxes
+                Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_1"),
+                Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes
             },
             new Ability_Phase {
                 Animation = "Basic",
                 Scale = 1.2f,
-                Icon = Resources.Load<Sprite>("Icons/Combo_2")
+                Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_2"),
+                Hitboxes = LoadedUnit.abilityObjs[0].Combo[1].Hitboxes
             }
         };
-        foreach (var h in Basic.CurrentPhase.Hitboxes) {
-            h.OnHit += OnBasic;
+        foreach (var phase in Basic.Data.Phases) {
+            foreach (var hb in phase.Hitboxes) {
+                hb.OnHit += OnBasic;
+            }
         }
         //
         Skill.Data.Phases = new List<Ability_Phase>() {
@@ -90,6 +89,11 @@ public class Adventurer : Unit {
     public override void OnCombatEnd() {
         Basic.OnBeginCast -= BasicBegin;
         Basic.OnRelease -= BasicRelease;
+        foreach (var phase in Basic.Data.Phases) {
+            foreach (var hb in phase.Hitboxes) {
+                hb.OnHit -= OnBasic;
+            }
+        }
         Skill.Charge.OnLevelChanged -= SkillCharge;
         Skill.OnRelease -= SkillRelease;
         base.OnCombatEnd();
@@ -105,7 +109,7 @@ public class Adventurer : Unit {
     }
     private void BasicRelease(Ability a) {
         a.Combo.Advance();
-        Debug.Log("Basic Cast");
+        Debug.Log($"Basic Cast {a.Combo.Current}");
     }
     private void OnBasic(Collider2D other) {
         if (!other.TryGetComponent<IDamageable>(out var target)) return;

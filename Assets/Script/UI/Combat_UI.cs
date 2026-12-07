@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class Combat_UI : MonoBehaviour {
     public static Combat_UI instance;
-    private Unit runtime;
+    public Unit runtime;
     [Header("Ability")]
     public Btn_Ability Basic;
     public Btn_Ability Skill;
@@ -20,6 +20,7 @@ public class Combat_UI : MonoBehaviour {
     public Button Shop;
     public Button Dialog;
     public Button BtnQuest;
+    public Button BtnFacility;
     private void Awake() {
         instance = this;
         var pnlAbility = transform.Find("PnlAbility");
@@ -40,16 +41,19 @@ public class Combat_UI : MonoBehaviour {
         Shop = transform.Find("BtnShop").GetComponent<Button>();
         Dialog = transform.Find("BtnDialog").GetComponent<Button>();
         BtnQuest = transform.Find("BtnQuest").GetComponent<Button>();
+        BtnFacility = transform.Find("BtnFacility").GetComponent<Button>();
         //
         Inventory.onClick.RemoveAllListeners();
         Shop.onClick.RemoveAllListeners();
         Dialog.onClick.RemoveAllListeners();
         BtnQuest.onClick.RemoveAllListeners();
+        BtnFacility.onClick.RemoveAllListeners();
         //
         Inventory.onClick.AddListener(() => GameNotify.OpenUI("Inventory"));
         Shop.onClick.AddListener(() => { GameNotify.OpenUI("Shop"); });
         Dialog.onClick.AddListener(() => { GameNotify.OpenUI("Dialog"); });
         BtnQuest.onClick.AddListener(() => { GameNotify.OpenUI("Quest"); });
+        BtnFacility.onClick.AddListener(() => { GameNotify.OpenUI("Facility"); });
     }
     public void OnDestroy() {
         NotifyTime.OnTick -= OnUpdate;

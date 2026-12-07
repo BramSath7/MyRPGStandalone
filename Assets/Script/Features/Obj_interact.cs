@@ -2,15 +2,9 @@ using UnityEngine;
 
 public class Obj_interact : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private void OnTriggerEnter2D(Collider2D other) {
+        if (other.TryGetComponent<IHitable>(out var player)) {
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        }
     }
 }

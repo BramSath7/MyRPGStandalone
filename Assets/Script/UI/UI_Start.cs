@@ -15,7 +15,6 @@ public class UI_Start : MonoBehaviour {
     public Button btnSetting;
     public Button btnExit;
     private void Awake() {
-        GameCatalog.Instance?.InitializeFromResources("GameData");
         UnitReady.Add(new Adventurer());
         //
         var pnl = transform.Find("Pnl");

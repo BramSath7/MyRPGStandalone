@@ -13,7 +13,7 @@ public class GameSpawner : MonoBehaviour
     public float delayBetweenWaves = 2f;
 
     // Melacak mob yang sedang aktif di arena untuk mendeteksi kapan wave selesai
-    private readonly List<Standalone_Mob> activeMobs = new();
+    private readonly List<S_Obj_Mob> activeMobs = new();
     private bool isSpawningWave;
 
     public event System.Action<int> OnWaveStarted;
@@ -68,7 +68,7 @@ public class GameSpawner : MonoBehaviour
         // Daftarkan ke GamePool
         foreach (var kvp in maxMobNeeded) {
             var prefab = GameCatalog.Instance.GetPrefab(kvp.Key);
-            Game_Pool.Instance.RegisterPool<Standalone_Mob>(prefab, init: kvp.Value, limit: kvp.Value + 5);
+            Game_Pool.Instance.RegisterPool<S_Obj_Mob>(prefab, init: kvp.Value, limit: kvp.Value + 5);
         }
     }
 
@@ -109,12 +109,12 @@ public class GameSpawner : MonoBehaviour
 
     private void SpawnSingleMob(MobConfig mobCfg) {
         var prefab = GameCatalog.Instance.GetPrefab(mobCfg.ID);
-        var pool = Game_Pool.Instance.GetPool<Standalone_Mob>(prefab);
+        var pool = Game_Pool.Instance.GetPool<S_Obj_Mob>(prefab);
         if (pool == null) return;
 
         // Tentukan posisi spawn acak di dalam area field
         Vector2 spawnPos = GetRandomPositionInField();
-        Standalone_Mob mob = pool.Get(spawnPos, Quaternion.identity);
+        S_Obj_Mob mob = pool.Get(spawnPos, Quaternion.identity);
 
         // Ambil data dasar mob dari GameCatalog (jika ada ScriptableObject MobData)
         // MobData baseData = GameCatalog.Instance.GetAsset<MobData>(mobCfg.ID);
@@ -147,7 +147,7 @@ public class GameSpawner : MonoBehaviour
         mob.OnCombatStarted();
     }
 
-    private void HandleMobDeath(Standalone_Mob deadMob)
+    private void HandleMobDeath(S_Obj_Mob deadMob)
     {
         activeMobs.Remove(deadMob);
 

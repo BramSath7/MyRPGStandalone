@@ -3,6 +3,7 @@ using UnityEngine;
 public class Sample_Unit : Unit {
     [Header("Extra Signature")]
     private Object_Pool<Ability_Proj> spellProjs;
+    private Object_Pool<S_Obj_Mob> mobPools;
     private GameObject turretObj;
     private S_Obj_Armanent activeTurret;
     private S_Obj_Wave Wave;
@@ -191,12 +192,12 @@ public class Sample_Unit : Unit {
             new Ability_Phase {
                 Animation = "Basic",
                 Icon = Resources.Load<Sprite>("Icons/Combo_1"),
-                Hitboxes = LoadedUnit.abilityObjs[0].Hitboxes
+                Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes
             },
             new Ability_Phase {
                 Animation = "Basic",
                 Icon = Resources.Load<Sprite>("Icons/Combo_2"),
-                Hitboxes = LoadedUnit.abilityObjs[1].Hitboxes
+                Hitboxes = LoadedUnit.abilityObjs[1].Combo[1].Hitboxes
             }
         }, HandleBasicHitbox);
         //
@@ -204,14 +205,14 @@ public class Sample_Unit : Unit {
         RageBasic.Data.Phases = new List<Ability_Phase> {
             new Ability_Phase {
                 Animation = "Basic",
-                Hitboxes = LoadedUnit.abilityObjs[0].Hitboxes
+                Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes
             }
         };
         //
         Skill.Data.Phases = new List<Ability_Phase> {
             new Ability_Phase {
                 Animation = "Skill",
-                Hitboxes = LoadedUnit.abilityObjs[2].Hitboxes
+                Hitboxes = LoadedUnit.abilityObjs[2].Combo[0].Hitboxes
             }
         };
         Skill.OnRelease += SkillRelease;
@@ -245,8 +246,9 @@ public class Sample_Unit : Unit {
         Spell.OnRelease -= SpellRelease;
         Wave.OnWaveHit -= UltimateHitbox;
         Ultimate.OnRelease -= UltimateRelease;
-        //
+        // Combo Phase 
         foreach (var phase in Basic.Data.Phases) {
+            // Directional 
             foreach (var hb in phase.Hitboxes) {
                 hb.OnHit -= HandleBasicHitbox;
             }

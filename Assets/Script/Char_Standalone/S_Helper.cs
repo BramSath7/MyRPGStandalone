@@ -95,7 +95,7 @@ public static class S_Helper {
         proj.Init(targetPos, dir, speed);
         return proj;
     }
-    public static Ability_Proj SpawnFromAIM(this Object_Pool<Ability_Proj> pool, Vector3 spawnPos, Ability_Aim aim, float speed, Action<Collider2D> onHit = null) {
+    public static Ability_Proj SpawnFromAIM(this Object_Pool<Ability_Proj> pool, Vector3 spawnPos, Obj_Aim aim, float speed, Action<Collider2D> onHit = null) {
         return pool.SpawnProj(spawnPos, Quaternion.identity, aim.LockedPos, aim.LockedDir, speed, onHit);
     }
     //
@@ -114,7 +114,7 @@ public static class S_Helper {
         }
         return null;
     }
-    public static void FireFromAIM(this S_Obj_Armanent turret, Ability_Aim aim, float damage) {
+    public static void FireFromAIM(this S_Obj_Armanent turret, Obj_Aim aim, float damage) {
         if (!turret.IsAlive() || aim == null) return;
         turret.Fire(aim.LockedTarget, aim.LockedPos, aim.LockedDir, damage);
     }

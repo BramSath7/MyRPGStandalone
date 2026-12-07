@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5833764456609937931}
   - component: {fileID: 8712431792980655202}
   - component: {fileID: 6622642396128394239}
+  - component: {fileID: 3932724524498628629}
   - component: {fileID: 8777173941116872453}
   m_Layer: 0
   m_Name: Prop_Box
@@ -83,7 +84,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -342202711, guid: 634441007ed8c9a44aac6d7a20e13d4a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -260,6 +261,42 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!58 &3932724524498628629
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6562959612036453323}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 1
 --- !u!114 &8777173941116872453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,3 +313,4 @@ MonoBehaviour:
   MaxHit: 1
   Hit: {fileID: 0}
   Full: {fileID: 0}
+  currentHit: 0

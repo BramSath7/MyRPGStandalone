@@ -5,7 +5,7 @@ public class Obj_Prop : MonoBehaviour, IHitable {
     public int MaxHit = 1;
     public AudioClip Hit;
     public AudioClip Full;
-    private int currentHit;
+    public int currentHit;
     private Animator anim;
     private AudioSource aud;
     public void Awake() {

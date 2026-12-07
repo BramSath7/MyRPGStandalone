@@ -18,6 +18,8 @@ public class Game_UI : MonoBehaviour {
     public readonly Stack<GameObject> popupStack = new();
     private void Awake() {
         instance = this;
+        var loader = new ResourcesCatalogLoader();
+        loader.LoadFolder("GameData");
         UIRoot = transform.Find("RootUI");
         PopupRoot = transform.Find("RootPop");
         NotificationRoot = transform.Find("RootNotif");

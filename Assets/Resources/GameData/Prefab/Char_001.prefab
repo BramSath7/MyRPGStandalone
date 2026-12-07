@@ -117,12 +117,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1136652767646639688}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6575865430060227274}
+  m_Father: {fileID: 5973824317648566062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5790201377153481116
 MonoBehaviour:
@@ -143,7 +143,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1136652767646639688}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -170,7 +170,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -180,7 +180,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2, y: 1}
   m_EdgeRadius: 0
 --- !u!1 &1231445036210960587
 GameObject:
@@ -313,6 +313,41 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1309901543193777721
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5973824317648566062}
+  m_Layer: 0
+  m_Name: Directional
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5973824317648566062
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1309901543193777721}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 709845854557711984}
+  - {fileID: 8292551344860886913}
+  - {fileID: 5168891542072407871}
+  - {fileID: 4858222292733251710}
+  m_Father: {fileID: 6575865430060227274}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1318406516928171719
 GameObject:
   m_ObjectHideFlags: 0
@@ -456,10 +491,11 @@ MonoBehaviour:
   Handle: {fileID: 6049924117584666324}
   Highlight: {fileID: 0}
   Marker: {fileID: 0}
-  LockTarget: 1
   targetMask:
     serializedVersion: 2
     m_Bits: 6144
+  LockTarget: 1
+  MaxTargets: 1
 --- !u!1 &3056253489588923525
 GameObject:
   m_ObjectHideFlags: 0
@@ -913,9 +949,6 @@ MonoBehaviour:
     Attack:
       BaseFlat: 0
       BaseMulti: 1
-      Minimal: 0
-      Current: 0
-      Corrupt: 0
     Basic:
       Data:
         ID: 
@@ -924,20 +957,7 @@ MonoBehaviour:
         Cooldown: 0
         CastTime: 0
         Duration: 0
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        HideAimOnRelease: 0
-        HideAimOnCast: 0
-        HideAimOnEnd: 0
-        MaxCombo: 1
-        ComboWindow: 1.5
-        AutoCombo: 0
-        LoopCombo: 0
-        ChargeLimit: 0
-        ChargeMax: 1
-        StackLimit: 1
+        Interval: 0
         Phases: []
       Runtime:
         Level:
@@ -949,15 +969,36 @@ MonoBehaviour:
         IsActive: 0
         IsCharging: 0
         CooldownTimer: 0
-        ComboTimer: 0
         CastTimer: 0
-        ChargeTimer: 0
         DurationTimer: 0
-        CurrentCombo: 0
+        IntervalTimer: 0
         CurrentCharge: 0
-        StackCurrent: 0
-        LastChargeLevel: 0
         ScreenDelta: {x: 0, y: 0}
+      Combo:
+        MaxCombo: 1
+        ComboWindow: -1
+        LoopCombo: 0
+        AutoCombo: 0
+      Charge:
+        Enabled: 0
+        MaxLevel: 3
+        MaxTime: 3
+      Aim:
+        MinRange: 0
+        MaxRange: 0
+        LockTarget: 0
+        TargetingRadius: 1
+        AimOnly: 0
+        ResetOnRelease: 1
+        HideAimOnCast: 0
+        HideAimOnRelease: 0
+        HideAimOnEnd: 1
+        Handle: {fileID: 0}
+      Stock:
+        Max: 0
+        RechargeTime: 0
+        RemoveOnEmpty: 0
+        RefreshOnApply: 0
       Costs: []
       Conditions: []
       AIMHandle: {fileID: 0}
@@ -969,20 +1010,7 @@ MonoBehaviour:
         Cooldown: 0
         CastTime: 0
         Duration: 0
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        HideAimOnRelease: 0
-        HideAimOnCast: 0
-        HideAimOnEnd: 0
-        MaxCombo: 1
-        ComboWindow: 1.5
-        AutoCombo: 0
-        LoopCombo: 0
-        ChargeLimit: 0
-        ChargeMax: 1
-        StackLimit: 1
+        Interval: 0
         Phases: []
       Runtime:
         Level:
@@ -994,15 +1022,36 @@ MonoBehaviour:
         IsActive: 0
         IsCharging: 0
         CooldownTimer: 0
-        ComboTimer: 0
         CastTimer: 0
-        ChargeTimer: 0
         DurationTimer: 0
-        CurrentCombo: 0
+        IntervalTimer: 0
         CurrentCharge: 0
-        StackCurrent: 0
-        LastChargeLevel: 0
         ScreenDelta: {x: 0, y: 0}
+      Combo:
+        MaxCombo: 1
+        ComboWindow: -1
+        LoopCombo: 0
+        AutoCombo: 0
+      Charge:
+        Enabled: 0
+        MaxLevel: 3
+        MaxTime: 3
+      Aim:
+        MinRange: 0
+        MaxRange: 0
+        LockTarget: 0
+        TargetingRadius: 1
+        AimOnly: 0
+        ResetOnRelease: 1
+        HideAimOnCast: 0
+        HideAimOnRelease: 0
+        HideAimOnEnd: 1
+        Handle: {fileID: 0}
+      Stock:
+        Max: 0
+        RechargeTime: 0
+        RemoveOnEmpty: 0
+        RefreshOnApply: 0
       Costs: []
       Conditions: []
       AIMHandle: {fileID: 0}
@@ -1014,20 +1063,7 @@ MonoBehaviour:
         Cooldown: 0
         CastTime: 0
         Duration: 0
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        HideAimOnRelease: 0
-        HideAimOnCast: 0
-        HideAimOnEnd: 0
-        MaxCombo: 1
-        ComboWindow: 1.5
-        AutoCombo: 0
-        LoopCombo: 0
-        ChargeLimit: 0
-        ChargeMax: 1
-        StackLimit: 1
+        Interval: 0
         Phases: []
       Runtime:
         Level:
@@ -1039,15 +1075,36 @@ MonoBehaviour:
         IsActive: 0
         IsCharging: 0
         CooldownTimer: 0
-        ComboTimer: 0
         CastTimer: 0
-        ChargeTimer: 0
         DurationTimer: 0
-        CurrentCombo: 0
+        IntervalTimer: 0
         CurrentCharge: 0
-        StackCurrent: 0
-        LastChargeLevel: 0
         ScreenDelta: {x: 0, y: 0}
+      Combo:
+        MaxCombo: 1
+        ComboWindow: -1
+        LoopCombo: 0
+        AutoCombo: 0
+      Charge:
+        Enabled: 0
+        MaxLevel: 3
+        MaxTime: 3
+      Aim:
+        MinRange: 0
+        MaxRange: 0
+        LockTarget: 0
+        TargetingRadius: 1
+        AimOnly: 0
+        ResetOnRelease: 1
+        HideAimOnCast: 0
+        HideAimOnRelease: 0
+        HideAimOnEnd: 1
+        Handle: {fileID: 0}
+      Stock:
+        Max: 0
+        RechargeTime: 0
+        RemoveOnEmpty: 0
+        RefreshOnApply: 0
       Costs: []
       Conditions: []
       AIMHandle: {fileID: 0}
@@ -1059,20 +1116,7 @@ MonoBehaviour:
         Cooldown: 0
         CastTime: 0
         Duration: 0
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        HideAimOnRelease: 0
-        HideAimOnCast: 0
-        HideAimOnEnd: 0
-        MaxCombo: 1
-        ComboWindow: 1.5
-        AutoCombo: 0
-        LoopCombo: 0
-        ChargeLimit: 0
-        ChargeMax: 1
-        StackLimit: 1
+        Interval: 0
         Phases: []
       Runtime:
         Level:
@@ -1084,15 +1128,36 @@ MonoBehaviour:
         IsActive: 0
         IsCharging: 0
         CooldownTimer: 0
-        ComboTimer: 0
         CastTimer: 0
-        ChargeTimer: 0
         DurationTimer: 0
-        CurrentCombo: 0
+        IntervalTimer: 0
         CurrentCharge: 0
-        StackCurrent: 0
-        LastChargeLevel: 0
         ScreenDelta: {x: 0, y: 0}
+      Combo:
+        MaxCombo: 1
+        ComboWindow: -1
+        LoopCombo: 0
+        AutoCombo: 0
+      Charge:
+        Enabled: 0
+        MaxLevel: 3
+        MaxTime: 3
+      Aim:
+        MinRange: 0
+        MaxRange: 0
+        LockTarget: 0
+        TargetingRadius: 1
+        AimOnly: 0
+        ResetOnRelease: 1
+        HideAimOnCast: 0
+        HideAimOnRelease: 0
+        HideAimOnEnd: 1
+        Handle: {fileID: 0}
+      Stock:
+        Max: 0
+        RechargeTime: 0
+        RemoveOnEmpty: 0
+        RefreshOnApply: 0
       Costs: []
       Conditions: []
       AIMHandle: {fileID: 0}
@@ -1104,20 +1169,7 @@ MonoBehaviour:
         Cooldown: 0
         CastTime: 0
         Duration: 0
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        HideAimOnRelease: 0
-        HideAimOnCast: 0
-        HideAimOnEnd: 0
-        MaxCombo: 1
-        ComboWindow: 1.5
-        AutoCombo: 0
-        LoopCombo: 0
-        ChargeLimit: 0
-        ChargeMax: 1
-        StackLimit: 1
+        Interval: 0
         Phases: []
       Runtime:
         Level:
@@ -1129,15 +1181,36 @@ MonoBehaviour:
         IsActive: 0
         IsCharging: 0
         CooldownTimer: 0
-        ComboTimer: 0
         CastTimer: 0
-        ChargeTimer: 0
         DurationTimer: 0
-        CurrentCombo: 0
+        IntervalTimer: 0
         CurrentCharge: 0
-        StackCurrent: 0
-        LastChargeLevel: 0
         ScreenDelta: {x: 0, y: 0}
+      Combo:
+        MaxCombo: 1
+        ComboWindow: -1
+        LoopCombo: 0
+        AutoCombo: 0
+      Charge:
+        Enabled: 0
+        MaxLevel: 3
+        MaxTime: 3
+      Aim:
+        MinRange: 0
+        MaxRange: 0
+        LockTarget: 0
+        TargetingRadius: 1
+        AimOnly: 0
+        ResetOnRelease: 1
+        HideAimOnCast: 0
+        HideAimOnRelease: 0
+        HideAimOnEnd: 1
+        Handle: {fileID: 0}
+      Stock:
+        Max: 0
+        RechargeTime: 0
+        RemoveOnEmpty: 0
+        RefreshOnApply: 0
       Costs: []
       Conditions: []
       AIMHandle: {fileID: 0}
@@ -1149,20 +1222,7 @@ MonoBehaviour:
         Cooldown: 0
         CastTime: 0
         Duration: 0
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        HideAimOnRelease: 0
-        HideAimOnCast: 0
-        HideAimOnEnd: 0
-        MaxCombo: 1
-        ComboWindow: 1.5
-        AutoCombo: 0
-        LoopCombo: 0
-        ChargeLimit: 0
-        ChargeMax: 1
-        StackLimit: 1
+        Interval: 0
         Phases: []
       Runtime:
         Level:
@@ -1174,15 +1234,36 @@ MonoBehaviour:
         IsActive: 0
         IsCharging: 0
         CooldownTimer: 0
-        ComboTimer: 0
         CastTimer: 0
-        ChargeTimer: 0
         DurationTimer: 0
-        CurrentCombo: 0
+        IntervalTimer: 0
         CurrentCharge: 0
-        StackCurrent: 0
-        LastChargeLevel: 0
         ScreenDelta: {x: 0, y: 0}
+      Combo:
+        MaxCombo: 1
+        ComboWindow: -1
+        LoopCombo: 0
+        AutoCombo: 0
+      Charge:
+        Enabled: 0
+        MaxLevel: 3
+        MaxTime: 3
+      Aim:
+        MinRange: 0
+        MaxRange: 0
+        LockTarget: 0
+        TargetingRadius: 1
+        AimOnly: 0
+        ResetOnRelease: 1
+        HideAimOnCast: 0
+        HideAimOnRelease: 0
+        HideAimOnEnd: 1
+        Handle: {fileID: 0}
+      Stock:
+        Max: 0
+        RechargeTime: 0
+        RemoveOnEmpty: 0
+        RefreshOnApply: 0
       Costs: []
       Conditions: []
       AIMHandle: {fileID: 0}
@@ -1194,20 +1275,7 @@ MonoBehaviour:
         Cooldown: 0
         CastTime: 0
         Duration: 0
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        HideAimOnRelease: 0
-        HideAimOnCast: 0
-        HideAimOnEnd: 0
-        MaxCombo: 1
-        ComboWindow: 1.5
-        AutoCombo: 0
-        LoopCombo: 0
-        ChargeLimit: 0
-        ChargeMax: 1
-        StackLimit: 1
+        Interval: 0
         Phases: []
       Runtime:
         Level:
@@ -1219,19 +1287,92 @@ MonoBehaviour:
         IsActive: 0
         IsCharging: 0
         CooldownTimer: 0
-        ComboTimer: 0
         CastTimer: 0
-        ChargeTimer: 0
         DurationTimer: 0
-        CurrentCombo: 0
+        IntervalTimer: 0
         CurrentCharge: 0
-        StackCurrent: 0
-        LastChargeLevel: 0
         ScreenDelta: {x: 0, y: 0}
+      Combo:
+        MaxCombo: 1
+        ComboWindow: -1
+        LoopCombo: 0
+        AutoCombo: 0
+      Charge:
+        Enabled: 0
+        MaxLevel: 3
+        MaxTime: 3
+      Aim:
+        MinRange: 0
+        MaxRange: 0
+        LockTarget: 0
+        TargetingRadius: 1
+        AimOnly: 0
+        ResetOnRelease: 1
+        HideAimOnCast: 0
+        HideAimOnRelease: 0
+        HideAimOnEnd: 1
+        Handle: {fileID: 0}
+      Stock:
+        Max: 0
+        RechargeTime: 0
+        RemoveOnEmpty: 0
+        RefreshOnApply: 0
       Costs: []
       Conditions: []
       AIMHandle: {fileID: 0}
-    Mode: 0
+    OverrideUltimate:
+      Data:
+        ID: 
+        Name: 
+        Desc: TestDesc
+        Cooldown: 0
+        CastTime: 0
+        Duration: 0
+        Interval: 0
+        Phases: []
+      Runtime:
+        Level:
+          CurrentLevel: 1
+          MaxLevel: 100
+          CurrentExp: 0
+        Holding: 0
+        IsCasting: 0
+        IsActive: 0
+        IsCharging: 0
+        CooldownTimer: 0
+        CastTimer: 0
+        DurationTimer: 0
+        IntervalTimer: 0
+        CurrentCharge: 0
+        ScreenDelta: {x: 0, y: 0}
+      Combo:
+        MaxCombo: 1
+        ComboWindow: -1
+        LoopCombo: 0
+        AutoCombo: 0
+      Charge:
+        Enabled: 0
+        MaxLevel: 3
+        MaxTime: 3
+      Aim:
+        MinRange: 0
+        MaxRange: 0
+        LockTarget: 0
+        TargetingRadius: 1
+        AimOnly: 0
+        ResetOnRelease: 1
+        HideAimOnCast: 0
+        HideAimOnRelease: 0
+        HideAimOnEnd: 1
+        Handle: {fileID: 0}
+      Stock:
+        Max: 0
+        RechargeTime: 0
+        RemoveOnEmpty: 0
+        RefreshOnApply: 0
+      Costs: []
+      Conditions: []
+      AIMHandle: {fileID: 0}
     IsInitialized: 0
     IsPlayer: 0
     IsAI: 0
@@ -1248,19 +1389,23 @@ MonoBehaviour:
   InputDir: {x: 0, y: 0}
   abilityObjs:
   - Group: Basic
-    Hitboxes:
-    - {fileID: 4003735880737977167}
-    - {fileID: 7563691378762079931}
-    - {fileID: 6853093506405227113}
-    - {fileID: 5790201377153481116}
+    Combo:
+    - Hitboxes:
+      - {fileID: 4003735880737977167}
+      - {fileID: 7563691378762079931}
+      - {fileID: 6853093506405227113}
+      - {fileID: 5790201377153481116}
+    - Hitboxes:
+      - {fileID: 4003735880737977167}
+      - {fileID: 7563691378762079931}
+      - {fileID: 6853093506405227113}
+      - {fileID: 5790201377153481116}
     AIM: {fileID: 1974326149746372352}
+    Wave: {fileID: 0}
   - Group: Skill
-    Hitboxes:
-    - {fileID: 6017401565622008886}
-    - {fileID: 4752942476827525538}
-    - {fileID: 75605052005784308}
-    - {fileID: 6265154122584945823}
+    Combo: []
     AIM: {fileID: 6759131560599767260}
+    Wave: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -1381,12 +1526,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4251216373971911861}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6575865430060227274}
+  m_Father: {fileID: 5973824317648566062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7563691378762079931
 MonoBehaviour:
@@ -1407,7 +1552,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4251216373971911861}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1434,7 +1579,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -1, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1444,7 +1589,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 2}
   m_EdgeRadius: 0
 --- !u!1 &4853815287340774565
 GameObject:
@@ -1563,12 +1708,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5329502031126722469}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6575865430060227274}
+  m_Father: {fileID: 5973824317648566062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4003735880737977167
 MonoBehaviour:
@@ -1589,7 +1734,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5329502031126722469}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1616,7 +1761,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1626,7 +1771,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2, y: 1}
   m_EdgeRadius: 0
 --- !u!1 &5495676934046319979
 GameObject:
@@ -1654,12 +1799,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5495676934046319979}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6575865430060227274}
+  m_Father: {fileID: 5973824317648566062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6853093506405227113
 MonoBehaviour:
@@ -1680,7 +1825,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5495676934046319979}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1707,7 +1852,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 1, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1717,7 +1862,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 2}
   m_EdgeRadius: 0
 --- !u!1 &5634708724807691527
 GameObject:
@@ -2091,10 +2236,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8386691979983282873}
-  - {fileID: 709845854557711984}
-  - {fileID: 8292551344860886913}
-  - {fileID: 5168891542072407871}
-  - {fileID: 4858222292733251710}
+  - {fileID: 5973824317648566062}
   - {fileID: 6279317368467294294}
   - {fileID: 139602007501660123}
   m_Father: {fileID: 1512186564392852237}
@@ -2114,10 +2256,11 @@ MonoBehaviour:
   Handle: {fileID: 6279317368467294294}
   Highlight: {fileID: 0}
   Marker: {fileID: 0}
-  LockTarget: 1
   targetMask:
     serializedVersion: 2
     m_Bits: 6144
+  LockTarget: 1
+  MaxTargets: 1
 --- !u!1 &8553838811543289845
 GameObject:
   m_ObjectHideFlags: 0

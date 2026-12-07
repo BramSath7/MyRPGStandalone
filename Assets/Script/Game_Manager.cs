@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -62,30 +61,13 @@ public class GameManager : MonoBehaviour {
     private void Init() {
         SetState(GameState.Loading);
         SetLoadingUI(true);
-        GameCatalog.Instance.InitializeFromResources("GameData");
-
-        if (SceneManager.sceneCount == 1)
-        {
+        if (SceneManager.sceneCount == 1) {
             GoToLobby();
         }
-        else
-        {
+        else {
             SetLoadingUI(false);
         }
     }
-    private async Task InitializeGame()
-    {
-        try
-        {
-            await GameCatalog.Instance.InitAsync("Prefabs");
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"[GameManager] Gagal memuat GameCatalog: {e}");
-        }
-        Init();
-    }
-
     private IEnumerator TransitionRoutine(GameState targetState, string targetWorldScene, string targetHudScene) {
         isTransitioning = true;
 

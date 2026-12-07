@@ -12,15 +12,15 @@ TagManager:
   - Water
   - UI
   - 
-  - 
   - Map
+  - Conveyor
+  - Building
   - IconMap
-  - 
+  - Item
   - Player
   - Enemy
   - Interactable
   - Projectile
-  - 
   - 
   - 
   - 

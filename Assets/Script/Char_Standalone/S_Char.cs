@@ -75,44 +75,7 @@ public class Unit {
             OnHitCTX?.Invoke(ctx);
         }
     }
-    //
-    public void SetSkill(Ability overrideBasic = null,Ability overrideSkill = null, Ability overrideSpell = null, Ability overrideUlt = null) {
-        if (overrideBasic != null) OverrideBasic = overrideBasic;
-        if (overrideSkill != null) OverrideSkill = overrideSkill;
-        if (overrideSpell != null) OverrideSpell = overrideSpell;
-        if (overrideUlt != null) OverrideUltimate = overrideUlt;
-        OnAbilityChanged?.Invoke();
-    }
     public void NotifyAbilityChanged() => OnAbilityChanged?.Invoke();
-}
-//
-[System.Serializable]
-public class Unit_Status {
-    public CharState CurrentState;
-    public ControllState CurrentCC;
-    public bool CanMove() {
-        
-        return true;
-    }
-    public void SetCC(ControllState newState) {
-        CurrentCC = newState;
-    }
-}
-//
-public enum CharState { 
-    Idle, Moving, Died, 
-    Casting
-}
-public enum ControllState {
-    None, Imobilized, 
-}
-//
-public enum AbilityState {
-    None,
-    Casting,
-    Charging,
-    Active,
-    Cooldown
 }
 public enum Rarity {
     Common, Rare, Unique, Epic, Legend, Myth

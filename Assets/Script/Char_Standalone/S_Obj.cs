@@ -107,7 +107,11 @@ public class Object_Character : MonoBehaviour, IDamageable {
 [System.Serializable]
 public class AbilityObj {
     public string Group;
-    public List<Hitbox_Ability> Hitboxes = new();
-    public Ability_Aim AIM;
+    public List<Obj_Hitboxes> Combo = new();
+    public Obj_Aim AIM;
     public S_Obj_Wave Wave;
+}
+[System.Serializable]
+public class Obj_Hitboxes {
+    public List<Hitbox_Ability> Hitboxes = new();
 }
