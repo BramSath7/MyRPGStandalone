@@ -7,90 +7,56 @@ public class Sample_Unit : Unit {
     private GameObject turretObj;
     private S_Obj_Armanent activeTurret;
     private S_Obj_Wave Wave;
+    //
     public float RageThreshold = 0.5f;
     public float AttackPerStack = 3f;
     public GamePoint Syntesis;
     public Ability RageBasic;
     public Ability ElectricSpell;
+    //
     private Buff_Inst Buff_Enhancer;
     private Buff_Inst Buff_ElectricShock;
     private Buff_Inst Buff_ElectricWorm;
     //
     private float currentSkillDamage = 0f;
     private bool hasHitTargetThisSwing = false;
+    System.Action<Context_Damage> OnHitBonusListener = null;
+    System.Action<Context_Damage> shockEffect = null;
+    //
     public override void OnInstance(int level = 1) {
         Name = "000_LoserLord";
         LevelProgress = new Level() { CurrentLevel = level };
-        Health = new GamePoint(500);
-        Energy = new GamePoint(15);
-        Attack = new GamePoint(35);
         Syntesis = new GamePoint(10);
+        var baseStat = new BaseStat { STR = 15, INT = 10, Agi = 9, Vit = 7 };
+        Stats.InitBase(baseStat);
+        Stats.Add(Syntesis, "Syntesis");
         // Signature Ability
-        Basic = new() {
-            Data = new Ability_Data {
-                ID = "slash",
-                Name = "Slash",
-                Cooldown = 0.75f,
-            },
-            Combo = new Ability_Combo {
-                ComboWindow = -1f,
-                MaxCombo = 3,
-            }
+        Abilities.Basic = new() {
+            Data = new Ability_Data { ID = "slash", Name = "Slash", Cooldown = 0.75f, },
+            Combo = new Ability_Combo {ComboWindow = -1f, MaxCombo = 3, }
         };
         RageBasic = new Ability() {
-            Data = new Ability_Data {
-                ID = "rage_slash",
-                Name = "Rage Slash",
-            },
-            Combo = new Ability_Combo {
-                ComboWindow = 3f,
-                MaxCombo = 3,
-            }
+            Data = new Ability_Data { ID = "rage_slash", Name = "Rage Slash", },
+            Combo = new Ability_Combo { ComboWindow = 3f, MaxCombo = 3, }
         };
-        Skill = new() {
-            Data = new Ability_Data {
-                ID = "",
-                Name = "",
-                Desc = "",
-                Cooldown = 3f
-            },
-            Charge = new Ability_Charge {
-                Enabled = true,
-                MaxTime = 3f, 
-                MaxLevel = 3
-            }
+        Abilities.Skill = new() {
+            Data = new Ability_Data { ID = "", Name = "", Desc = "", Cooldown = 3f },
+            Charge = new Ability_Charge { Enabled = true, MaxTime = 3f, MaxLevel = 3 }
         };
-        Spell = new() {
-            Data = new Ability_Data {
-                ID = "stack_manipulate",
-                Name = "Stack To Regen",
-
-            },
+        Abilities.Spell = new() {
+            Data = new Ability_Data { ID = "stack_manipulate", Name = "Stack To Regen", },
             Costs = new List<Ability_Cost> {
-                new Cost_Stack(){
-                    minConsume = 5
-                }
+                new Cost_Stack(){ minConsume = 5 }
             },
-            Stock = new GameStock {
-                Max = 30
-            },
+            Stock = new GameStock { Max = 30 },
         };
-        ElectricSpell = new Ability()
-        {
-
+        ElectricSpell = new Ability() {
+            Data = new Ability_Data { ID = "electric_spell", Name = "Electric Spell", Cooldown = 1.5f }
         };
-        Ultimate = new() {
-            Data = new Ability_Data {
-                ID = "electric_shock",
-                Name = "Electric Shock",
-                Cooldown = 2f,
-                Duration = -1f
-            },
+        Abilities.Ultimate = new() {
+            Data = new Ability_Data { ID = "electric_shock", Name = "Electric Shock", Cooldown = 2f, Duration = -1f },
             Costs = new List<Ability_Cost> {
-                new Cost_Special {
-                    StatRef = Syntesis,
-                    amount = 5,
-                }
+                new Cost_Special { StatRef = Syntesis, amount = 5 }
             }
         };
         CreateSignature();
@@ -98,30 +64,34 @@ public class Sample_Unit : Unit {
     private void CreateSignature() {
         #region 
         void updateAttackMod(int currentStack) {
-            Attack.SetStatModifier(Buff_Enhancer.ID, currentSkillDamage * AttackPerStack);
+            Attack.SetStatModifier(Buff_Enhancer.ID, currentStack * AttackPerStack);
         };
         System.Action<float, float> hpListener = (oldHp, newHp) => {
             if (Health.Ratio <= RageThreshold) {
-                OverrideBasic = RageBasic;
+                if (Abilities.OverrideBasic != RageBasic) {
+                    Abilities.SetSkill(overrideBasic: RageBasic, overrideSpell: Abilities.OverrideSpell);
+                }
             }
-            else if (OverrideBasic == RageBasic) {
-                OverrideBasic = null;
+            else if (Abilities.OverrideBasic == RageBasic) {
+                Abilities.SetSkill(overrideBasic:null, overrideSkill:Abilities.OverrideSpell);
             }
         };
-        System.Action<MobRuntime> killListener = mob => {
-            Buff_Enhancer.Stack.Add();
-        };
-        System.Action<Context_Damage> OnHit = (ctx) => {
-            if (ctx.Source != "Basic") return;
-            float bonusDmg = (Attack.Value * 0.2f) + (Buff_Enhancer.Stack.Current * 0.1f);
-            CalcDamage(ctx.Target, bonusDmg, DamageType.Dark, "", true);
-        };
+        System.Action<MobRuntime> killListener = (mob) => Buff_Enhancer.Stack.Add();
+        if (Buff_ElectricShock.IsActive) {
+            shockEffect = ctx => {
+                float bonusDmg = (Attack.Value * 0.2f) + (Buff_Enhancer.Stack.Current * 0.1f);
+                CalcDmg(new Context_Damage {
+                    Target = ctx.Target,
+                    Source = "BonusHit",
+                    Type = DamageType.Dark,
+                    BaseDamage = bonusDmg,
+                    Additional = true
+                });
+            };
+        }
         #endregion 
         #region Enhancer
-        Buff_Enhancer = new Buff_Inst {
-            ID = "Enhancer",
-            Owner = this,
-        };
+        Buff_Enhancer = new Buff_Inst { ID = "Enhancer", Owner = this };
         Buff_Enhancer.Stack.Max = 50;
         Buff_Enhancer.OnAdd += e => {
             updateAttackMod(e.Stack.Current);
@@ -132,34 +102,24 @@ public class Sample_Unit : Unit {
         Buff_Enhancer.Stack.OnChanged += (oldStack, newStack) => updateAttackMod(newStack);
         Buff_Enhancer.OnRemove += e => {
             Attack.RemoveModifier(e.ID);
-            if (OverrideBasic == RageBasic) {
-                OverrideBasic = null;
+            if (Abilities.OverrideBasic == RageBasic) {
+                Abilities.SetSkill(overrideBasic: null, overrideSpell: Abilities.OverrideSpell);
             }
             Health.OnValue -= hpListener;
             GameNotify.OnEnemyKilled -= killListener;
         };
         #endregion
         #region Shock
-        Buff_ElectricWorm = new Buff_Inst {
-            ID = "ElectricWorm",
-            Owner = this,
-            Duration = -1f, 
-            Interval = 1f
-        };
+        Buff_ElectricWorm = new Buff_Inst { ID = "ElectricWorm", Owner = this, Interval = 1f };
         Buff_ElectricWorm.OnTrigger += e => { 
             if (IsAlive) {
                 float healAmount = 5f * Syntesis.Current;
                 Health.Regen(healAmount);
             }
         };
-        Buff_ElectricShock = new Buff_Inst {
-            ID = "ElectricShock",
-            Owner = this,
-            Duration = -1f,
-            Interval = 2f
-        };
+        Buff_ElectricShock = new Buff_Inst { ID = "ElectricShock", Owner = this, Interval = 2f };
         Buff_ElectricShock.OnTrigger += e => {
-            if (Ultimate.TryPayCosts()) {
+            if (Abilities.Ultimate.TryPayCosts()) {
                 ElectricShock();
             } else {
                 e.SetActive(false);
@@ -167,17 +127,17 @@ public class Sample_Unit : Unit {
         };
         Buff_ElectricShock.OnEnable += e => {
             Buff_ElectricWorm.SetActive(false);
-            //OverrideSpell = ElectricSpell;
+            Abilities.SetSkill(overrideBasic:Abilities.OverrideBasic, overrideSpell: ElectricSpell);
             ElectricShock();
-            this.OnHitCTX += OnHit;
+            S_Helper.OnHit += OnHitBonusListener;
         };
         Buff_ElectricShock.OnDisable += e => {
-            //if (OverrideSpell == ElectricSpell) {
-            //    OverrideSpell = null;
-            //}
-            this.OnHitCTX -= OnHit;
+            if (Abilities.OverrideSpell == ElectricSpell) {
+                Abilities.SetSkill(overrideBasic: Abilities.OverrideBasic, overrideSpell: null);
+            }
+            S_Helper.OnHit -= OnHitBonusListener;
             Buff_ElectricWorm.SetActive(true);
-            Ultimate.StartCooldown(); 
+            Abilities.Ultimate.StartCooldown(); 
         };
         Buff_ElectricShock.SetActive(false);
         Buff_ElectricWorm.SetActive(true);
@@ -187,79 +147,70 @@ public class Sample_Unit : Unit {
         Buff.Add(Buff_ElectricWorm);
     }
     public override void OnCombatStart() {
-        Basic.OnRelease += BasicRelease;
-        Basic.SetupPhase(new List<Ability_Phase> {
-            new Ability_Phase {
-                Animation = "Basic",
-                Icon = Resources.Load<Sprite>("Icons/Combo_1"),
-                Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes
-            },
-            new Ability_Phase {
-                Animation = "Basic",
-                Icon = Resources.Load<Sprite>("Icons/Combo_2"),
-                Hitboxes = LoadedUnit.abilityObjs[1].Combo[1].Hitboxes
-            }
+        Abilities.Basic.OnRelease += BasicRelease;
+        Abilities.Basic.SetupPhase(new List<Ability_Phase> {
+            new Ability_Phase { Animation = "Basic",
+                Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_1"),
+                Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes },
+            new Ability_Phase { Animation = "Basic",
+                Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_2"),
+                Hitboxes = LoadedUnit.abilityObjs[0].Combo[1].Hitboxes }
         }, HandleBasicHitbox);
         //
         RageBasic.OnRelease += BasicRelease;
-        RageBasic.Data.Phases = new List<Ability_Phase> {
-            new Ability_Phase {
-                Animation = "Basic",
-                Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes
-            }
-        };
+        RageBasic.SetupPhase(new List<Ability_Phase> { 
+            new Ability_Phase { Animation = "Basic",
+                Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes }
+        }, HandleBasicHitbox);
         //
-        Skill.Data.Phases = new List<Ability_Phase> {
-            new Ability_Phase {
-                Animation = "Skill",
-                Hitboxes = LoadedUnit.abilityObjs[2].Combo[0].Hitboxes
-            }
+        Abilities.Skill.Data.Phases = new List<Ability_Phase> {
+            new Ability_Phase { Animation = "Skill",
+                Hitboxes = LoadedUnit.abilityObjs[2].Combo[0].Hitboxes }
         };
-        Skill.OnRelease += SkillRelease;
+        Abilities.Skill.OnRelease += SkillRelease;
+        foreach (var hb in Abilities.Skill.Data.Phases[0].Hitboxes) {
+            hb.OnHit += SkillHitbox;
+        }
         //
-        Spell.AIMHandle = LoadedUnit.abilityObjs[3].AIM;
-        Spell.AIMHandle.Binding(this);
-        Spell.OnRelease += SpellRelease;
+        Abilities.Spell.AIMHandle = LoadedUnit.abilityObjs[3].AIM;
+        Abilities.Spell.AIMHandle.Binding(this);
+        Abilities.Spell.OnRelease += SpellRelease;
+
         ElectricSpell.AIMHandle = LoadedUnit.abilityObjs[3].AIM;
+        ElectricSpell.AIMHandle.Binding(this);
+        ElectricSpell.OnRelease += SpellRelease;
         //
         Wave = LoadedUnit.abilityObjs[4].Wave;
         Wave.OnWaveHit += UltimateHitbox;
-        Ultimate.OnRelease += UltimateRelease;
+        Abilities.Ultimate.OnRelease += UltimateRelease;
         //
-        foreach (var phase in Basic.Data.Phases) {
-            foreach (var hb in phase.Hitboxes) {
-                hb.OnHit += HandleBasicHitbox;
-            }
-        }
-        foreach (var hb in Skill.Data.Phases[0].Hitboxes) {
-            hb.OnHit += SkillHitbox;
-        }
         turretObj = GameCatalog.Instance.GetPrefab("Obj_Armanent");
         GameObject prefab = GameCatalog.Instance.GetPrefab("Obj_Proj");
         spellProjs = Game_Pool.Instance?.GetPool<Ability_Proj>(prefab);
         Buff_Enhancer.Stack.Remove();
     }
     public override void OnCombatEnd() {
-        Basic.OnRelease -= BasicRelease;
+        Abilities.Basic.OnRelease -= BasicRelease;
         RageBasic.OnRelease -= BasicRelease;
-        Skill.OnRelease -= SkillRelease;
-        Spell.OnRelease -= SpellRelease;
-        Wave.OnWaveHit -= UltimateHitbox;
-        Ultimate.OnRelease -= UltimateRelease;
-        // Combo Phase 
-        foreach (var phase in Basic.Data.Phases) {
-            // Directional 
-            foreach (var hb in phase.Hitboxes) {
-                hb.OnHit -= HandleBasicHitbox;
-            }
+        Abilities.Skill.OnRelease -= SkillRelease;
+        Abilities.Spell.OnRelease -= SpellRelease;
+        ElectricSpell.OnRelease -= SpellRelease;
+        Abilities.Ultimate.OnRelease -= UltimateRelease;
+
+        if (Wave != null) Wave.OnWaveHit -= UltimateHitbox;
+        foreach (var phase in Abilities.Basic.Data.Phases) {
+            foreach (var hb in phase.Hitboxes) hb.OnHit -= HandleBasicHitbox;
         }
-        foreach (var hb in Skill.Data.Phases[0].Hitboxes) {
+        foreach (var hb in Abilities.Skill.Data.Phases[0].Hitboxes) {
             hb.OnHit -= SkillHitbox;
         }
-        activeTurret.Despawn();
-        activeTurret = null;
+        Abilities.Ultimate.OnRelease -= UltimateRelease;
+        if (activeTurret != null) {
+            activeTurret.Despawn();
+            activeTurret = null;
+        }
         //
-        Buff_Enhancer.Stack.Remove();
+        Buff_Enhancer.Stack.ClearCurrent();
 
     }
     //
@@ -273,22 +224,23 @@ public class Sample_Unit : Unit {
         }
     }
     private void HandleBasicHitbox(Collider2D other) {
-        if (OverrideBasic == RageBasic) {
+        if (Abilities.OverrideBasic == RageBasic) {
             RageBasicHitbox(other);
         } else { 
             BasicHitbox(other); 
         }
     }
     private void BasicHitbox(Collider2D other) {
-        if (other.TryGetEnemy(this, out var opponent)) {
-            CalcDamage(opponent, Attack.Value, DamageType.Lightning, "Basic");
-            if (!hasHitTargetThisSwing) {
-                hasHitTargetThisSwing = true;
-                Basic.Combo.Advance();
-            }
-            Syntesis.Regen(1);
+        if (!other.TryGetEnemy(this, out var opponent)) return;
+
+        CalcDmg(new Context_Damage { Target = opponent, Source = "Basic", Type = DamageType.Lightning, BaseDamage = Attack.Value }, shockEffect);
+        if (!hasHitTargetThisSwing) {
+            hasHitTargetThisSwing = true;
+            Abilities.Basic.Combo.Advance();
         }
+        Syntesis.Regen(1);
     }
+
     private void RageBasicHitbox(Collider2D other) {
         if (other.TryGetEnemy(this, out var opponent)) {
             opponent.ApplyDamage(Attack.Value * 2f);
@@ -310,11 +262,11 @@ public class Sample_Unit : Unit {
     private void SkillRelease(Ability ability) {
         int chargeLevel = Mathf.Max(1, ability.Charge.CurrentLevel);
         float chargeMulti = 1f + (chargeLevel * 0.4f);  // per level +0.4 / 40%
-        int consumed = Basic.Combo.Consume();
+        int consumed = Abilities.CurrentBasic.Combo.Consume();
         float comboBonusMulti = consumed * 0.4f;        // +40% per combo
         currentSkillDamage = Attack.Value * (chargeMulti + comboBonusMulti);
         if (consumed > 0) {
-            Spell.Stock.Add(consumed * 2);
+            Abilities.Spell.Stock.Add(consumed * 2);
         }
         LoadedUnit.HandleAnim(CurrentDir, "Skill", chargeLevel -1);
     }

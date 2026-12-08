@@ -5,37 +5,20 @@ using UnityEngine;
 public class Unit {
     public string Name;
     public Level LevelProgress = new();
+    public Unit_Stat Stats = new();
+    public Unit_Status Status = new();
+    public Unit_Buff Buff = new();
+    public Unit_Ability Abilities = new();
     [Header("Stats")]
     public GamePoint Health;
     public GamePoint Energy;
     public GameStat Attack;
     //
-    public Unit_Buff Buff = new();
-    //
-    [Header("Abilities")]
-    public Ability Basic;
-    public Ability Skill;
-    public Ability Spell;
-    public Ability Ultimate;
-    public Ability OverrideBasic;
-    public Ability OverrideSkill;
-    public Ability OverrideSpell;
-    public Ability OverrideUltimate;
-    //
-    public Ability CurrentBasic => OverrideBasic != null ? OverrideBasic : Basic;
-    public Ability CurrentSkill => OverrideSkill != null ? OverrideSkill : Skill;
-    public Ability CurrentSpell => OverrideSpell != null ? OverrideSpell : Spell;
-    public Ability CurrentUltimate => OverrideUltimate != null ? OverrideUltimate : Ultimate;
-    public event System.Action OnAbilityChanged;
-    //
     public bool IsInitialized;
     public bool IsPlayer;
-    public bool IsAlive => !Health.IsEmpty;
+    public bool IsAlive => !Stats.Get<GamePoint>("Health").IsEmpty;
     public bool IsAI;
-    public bool CanMove => 
-        (CurrentState == CharState.Idle || 
-        CurrentState == CharState.Moving)
-        && !IsImobilized;
+    public bool CanMove => Status.CanMove() && !IsImobilized;
     public bool IsImobilized = false;
     // Object
     public Object_Character LoadedUnit;
@@ -48,34 +31,21 @@ public class Unit {
     public virtual void OnCombatEnd() { IsInitialized = false; }
     public void Update(float dt) {
         if (!IsInitialized) return;
-        Health.Tick(dt);
-        Energy.Tick(dt);
-        //
-        Buff.Update(dt);
-        //
-        Basic.Update(dt);
-        Skill.Update(dt); 
-        Spell.Update(dt); 
-        Ultimate.Update(dt);
+        Stats?.Update(dt);
+        Buff?.Update(dt);
+        Abilities?.Update(dt);
     }
     //
-    public event System.Action<Context_Damage> OnHitCTX;
-    public void CalcDamage(IDamageable target, float amount, DamageType type, string source, bool OnHitProc = false) {
-        target.ApplyDamage(amount); // Main Dmg
-        // proc ? 
-        if (!OnHitProc) {
-            var ctx = new Context_Damage {
-                Attacker = this,
-                Target = target,
-                BaseDamage = amount,
-                Type = type,
-                Source = source,
-                Additional = OnHitProc
-            };
-            OnHitCTX?.Invoke(ctx);
+    public void CalcDmg(Context_Damage primary, params System.Action<Context_Damage>[] additionals) {
+        if (primary == null || primary.Target == null) return;
+        if (primary.Attacker == null) primary.Attacker = this;
+        primary = primary.Target.HandleDamage(primary);
+        if (additionals != null && additionals.Length > 0 && !primary.Target.IsDead) {
+            for (int i = 0; i < additionals.Length; i++) {
+                additionals[i]?.Invoke(primary);
+            }
         }
     }
-    public void NotifyAbilityChanged() => OnAbilityChanged?.Invoke();
 }
 public enum Rarity {
     Common, Rare, Unique, Epic, Legend, Myth

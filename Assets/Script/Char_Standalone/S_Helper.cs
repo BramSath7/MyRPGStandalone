@@ -3,9 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public static class S_Helper {
-    public static void BuildChainGraph(this Unit unit, Dictionary<string, ChainBranch> chain, string label, ChainBranch branch) {
-        chain[label] = branch; 
+    public static event System.Action<Context_Damage> OnHit;
+    public static void ApplyOnHit(this Context_Damage ctx) {
+        if (ctx == null || ctx.Additional) return;
+        OnHit?.Invoke(ctx);
     }
+    // ShieldCalc
+    // 
+    public static event System.Action<Context_Damage> OnBlocked;
+    public static void ApplyBlocked(this Unit broadcaster, Context_Damage blocked) 
+        => OnBlocked?.Invoke(blocked);
+    //
     public static Ability CreateAbility(this Unit unit, string id, string name, float cooldown = 0f) {
         return new Ability {
             Data = new Ability_Data {

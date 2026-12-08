@@ -66,7 +66,7 @@ public class Combat_UI : MonoBehaviour {
 
             runtime.Energy.OnValue -= OnEnergyCHanged;
             runtime.Energy.OnCapacity -= OnEnergyCHanged;
-            runtime.OnAbilityChanged -= RefreshBindings;
+            runtime.Abilities.OnChanged -= RefreshBindings;
         }
     }
     public void Bind(Unit newRuntime) {
@@ -77,7 +77,7 @@ public class Combat_UI : MonoBehaviour {
         runtime.Health.OnCapacity += OnHealthChanged;
         runtime.Energy.OnValue += OnEnergyCHanged;
         runtime.Energy.OnCapacity += OnEnergyCHanged;
-        runtime.OnAbilityChanged += RefreshBindings;
+        runtime.Abilities.OnChanged += RefreshBindings;
         RefreshBindings();
         UpdateHealth();
         UpdateEnergy();
@@ -98,10 +98,10 @@ public class Combat_UI : MonoBehaviour {
             $"Energy: {runtime.Energy.Current:0}/{runtime.Energy.CurrentTotal:0}";
     }
     private void RefreshBindings() {
-        Basic.Binding(runtime.CurrentBasic);
-        Skill.Binding(runtime.CurrentSkill);
-        Spell.Binding(runtime.CurrentSpell);
-        Ultimate.Binding(runtime.CurrentUltimate);
+        Basic.Binding(runtime.Abilities.CurrentBasic);
+        Skill.Binding(runtime.Abilities.CurrentSkill);
+        Spell.Binding(runtime.Abilities.CurrentSpell);
+        Ultimate.Binding(runtime.Abilities.CurrentUltimate);
     }
     public void OnUpdate(float dt) {
         Basic.OnUpdate(dt);

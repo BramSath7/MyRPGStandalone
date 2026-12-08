@@ -1,62 +1,24 @@
 using System.Collections.Generic;
 
+[System.Serializable]
 public class Unit_Chain {
     private readonly Unit Owner;
-    private readonly Buff_Inst windowBuff;
+    private readonly float windowDuration;
     private readonly Dictionary<string, ChainBranch> branches = new();
-    private readonly HashSet<Ability> registeredAbilities = new();
-    private string pendingAbilityID = null;
-    private bool HasTriggeredThisCast = false;
-    private bool isResetting = false; // Pengaman agar Reset tidak terpanggil ganda
 
-    public ChainTrigger TriggerMode { get; set; } = ChainTrigger.OnRelease;
+    private Buff_Inst windowBuff;
+    private bool isResetting = false;
+
     public string currentNodeID { get; private set; } = "ROOT";
 
     public Unit_Chain(Unit owner, float windowDuration = 3f) {
         this.Owner = owner;
-        this.windowBuff = new Buff_Inst {
-            ID = "AbilityChain_Window",
-            Owner = owner,
-            Duration = windowDuration
-        };
-        windowBuff.OnDisable += _ => Reset();
-        windowBuff.SetActive(false);
-        owner.Buff.Add(windowBuff);
+        this.windowDuration = windowDuration;
     }
 
-    public void Reset()
-    {
-        if (isResetting) return;
-        isResetting = true;
-
-        currentNodeID = "ROOT";
-        pendingAbilityID = null;
-        HasTriggeredThisCast = false;
-
-        Owner.OverrideBasic = null;
-        Owner.OverrideSkill = null;
-        Owner.OverrideSpell = null;
-        Owner.OverrideUltimate = null;
-        Owner.NotifyAbilityChanged(); // Beri tahu UI untuk kembali ke ability awal
-
-        if (windowBuff.IsActive) {
-            windowBuff.SetActive(false);
-        }
-
-        isResetting = false;
-    }
-
-    public Unit_Chain Link(Ability source, Ability nextBasic = null, Ability nextSkill = null, Ability nextSpell = null, Ability nextUltimate = null)
-    {
-        if (source == null || source.Data == null) return this;
-        Register(source);
-        if (nextBasic != null) Register(nextBasic);
-        if (nextSkill != null) Register(nextSkill);
-        if (nextSpell != null) Register(nextSpell);
-        if (nextUltimate != null) Register(nextUltimate);
-
-        branches[source.Data.ID] = new ChainBranch
-        {
+    public Unit_Chain Link(string fromNodeID, string triggerName, Ability nextBasic = null, Ability nextSkill = null, Ability nextSpell = null, Ability nextUltimate = null) {
+        branches[fromNodeID] = new ChainBranch {
+            RequiredTrigger = triggerName,
             NextBasic = nextBasic,
             NextSkill = nextSkill,
             NextSpell = nextSpell,
@@ -65,64 +27,65 @@ public class Unit_Chain {
         return this;
     }
 
-    private void Register(Ability ability) {
-        if (registeredAbilities.Add(ability)) {
-            // Sesuaikan nama event di class Ability (misal: OnReleased / OnCast)
-            ability.OnRelease += HandleAbilityReleased;
+    public void TriggerSignal(string triggerName, string sourceID = null) {
+        string lookupKey = !string.IsNullOrEmpty(sourceID) ? sourceID : currentNodeID;
+
+        if (branches.TryGetValue(lookupKey, out var branch)) {
+            if (branch.RequiredTrigger == triggerName) {
+                Advance(lookupKey, branch);
+            }
         }
-    }
-
-    private void HandleAbilityReleased(Ability ability) {
-        string id = ability.Data.ID;
-        pendingAbilityID = id;
-        HasTriggeredThisCast = false;
-        if (TriggerMode == ChainTrigger.OnRelease) {
-            Advance(id);
-        }
-    }
-
-    public void NotifyHit() {
-        // Cegah error jika pendingAbilityID masih null
-        if (string.IsNullOrEmpty(pendingAbilityID)) return;
-
-        if (TriggerMode == ChainTrigger.OnHit && !HasTriggeredThisCast) {
-            HasTriggeredThisCast = true;
-            Advance(pendingAbilityID);
-        }
-    }
-
-    public void Advance(string executedAbilityID) {
-        if (!string.IsNullOrEmpty(executedAbilityID) && branches.TryGetValue(executedAbilityID, out var branch)) {
-            currentNodeID = executedAbilityID;
-            Owner.OverrideBasic = branch.NextBasic;
-            Owner.OverrideSkill = branch.NextSkill;
-            Owner.OverrideSpell = branch.NextSpell;
-            Owner.OverrideUltimate = branch.NextUltimate;
-            Owner.NotifyAbilityChanged(); // Update UI ke ability combo berikutnya
-
-            // Restart timer buff tanpa memicu Reset()
-            isResetting = true;
-            windowBuff.SetActive(false);
-            windowBuff.SetActive(true);
-            isResetting = false;
-        }
-        else {
+        else if (currentNodeID != "ROOT") {
             Reset();
         }
     }
 
-    public void Dispose() {
-        foreach (var ab in registeredAbilities) {
-            if (ab != null) {
-                ab.OnRelease -= HandleAbilityReleased; // Lepas event
-            }
+    public void Advance(string nextNode, ChainBranch branch) {
+        currentNodeID = nextNode;
+
+        Owner.Abilities.SetSkill(
+            branch.NextBasic,
+            branch.NextSkill,
+            branch.NextSpell,
+            branch.NextUltimate
+        );
+
+        // 1. Hapus buff timer kombo tahap sebelumnya tanpa memicu Reset()
+        if (windowBuff != null) {
+            isResetting = true;
+            Owner.Buff.Remove(windowBuff);
+            isResetting = false;
         }
-        registeredAbilities.Clear();
-        Reset();
+
+        // 2. Pasang buff timer baru (Unit_Buff.Add otomatis memanggil Initialize())
+        windowBuff = new Buff_Inst {
+            ID = "AbilityChain_Window",
+            Owner = Owner,
+            Duration = windowDuration
+        };
+        windowBuff.OnRemove += _ => Reset();
+        Owner.Buff.Add(windowBuff);
+    }
+
+    public void Reset() {
+        if (isResetting) return;
+        isResetting = true;
+
+        currentNodeID = "ROOT";
+        Owner.Abilities.SetSkill();
+
+        if (windowBuff != null) {
+            Owner.Buff.Remove(windowBuff);
+            windowBuff = null;
+        }
+
+        isResetting = false;
     }
 }
 
+[System.Serializable]
 public class ChainBranch {
+    public string RequiredTrigger;
     public Ability NextBasic = null;
     public Ability NextSkill = null;
     public Ability NextSpell = null;

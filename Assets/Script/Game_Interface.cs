@@ -9,11 +9,11 @@ public interface IHitable {
     void OnHit(int dmg = 1);
 }
 // Object version 
-public interface IDamageable
-{
+public interface IDamageable {
     bool IsPlayer { get; }
     bool IsDead { get;  }
-    void ApplyDamage(float damage);
+    float ApplyDamage(float damage);
+    Context_Damage HandleDamage(Context_Damage ctx);
 }
 public enum AbilityType { Passive, Basic, Skill, Spell, Ultimate, Additional, FollowUp, Counter }
 public enum DamageType { Physical, Fire, Ice, Earth, Lightning, Light, Dark }
@@ -23,10 +23,12 @@ public class Context_Damage {
     public string Source;
     public DamageType Type;
     public float BaseDamage;
+    public bool IsCrit;
     public bool IgnoreShield;
     public bool DEFPen;
-    public float FinalDmg;
-    public bool Additional;
+    public float FinalDmg = 0f;
+    public bool Additional = false;
+    public int Depth;
 }
 public interface IHealable
 {

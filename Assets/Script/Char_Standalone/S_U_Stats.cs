@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public class Unit_Stat {
     public Dictionary<string, GameStat> Stats = new();
     public event System.Action OnDerivedRecalc;
-    public void InitBase(BaseStat savedBase, BaseStat jobMulti) {
+    public void InitBase(BaseStat savedBase, BaseStat jobMulti = null) {
         SyncStat("Str", () => new GameStat(savedBase.STR) { BaseMulti = jobMulti.STR });
         SyncStat("Int", () => new GameStat(savedBase.INT) { BaseMulti = jobMulti.INT });
         SyncStat("Agi", () => new GameStat(savedBase.Agi) { BaseMulti = jobMulti.Agi });
@@ -15,7 +15,7 @@ public class Unit_Stat {
         SyncStat("Speed", () => new GameStat(0f));
         //
         RecalculateDerived();
-        Get<GamePoint>("Health")?.Reset();
+        Get<GamePoint>("Health")?.Refresh();
     }
     // levelup call
     public void UpdateBaseJob(BaseStat savedBase, BaseStat jobMulti) {
@@ -70,6 +70,7 @@ public class Unit_Stat {
     }
     //
     public void Add<T>(string key) where T : GameStat, new() => Stats[key] = new T();
+    public void Add(GameStat refStat, string key) => Stats[key] = refStat;
     public void Remove(string key) => Stats.Remove(key);
     public bool Has(string key) => Stats.ContainsKey(key) && Stats[key] != null;
     public GameStat Get(string key) => Stats.TryGetValue(key, out var stat) ? stat : null;

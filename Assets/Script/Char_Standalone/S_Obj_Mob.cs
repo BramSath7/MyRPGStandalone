@@ -209,18 +209,19 @@ public class S_Obj_Mob : MonoBehaviour, IDamageable, IHealable, ITargetable {
     protected virtual void TriggerAttack() => anim?.SetTrigger("Attack");
     protected virtual void TriggerDeath() => anim?.SetTrigger("Death");
     //
-    public void ApplyDamage(float damage)
-    {
-        if (IsDead) return;
+    public Context_Damage HandleDamage(Context_Damage damage) => null;
+    public float ApplyDamage(float damage) {
+        if (IsDead) return 0f;
 
         Runtime.Health -= damage;
         DamageTaken?.Invoke(damage);
 
-        if (Runtime.Health <= 0)
-        {
+        if (Runtime.Health <= 0) {
             Runtime.Health = 0;
             HandleDeath();
+            return 0f;
         }
+        return Runtime.Health;
     }
     public void ApplyHeal(float heal)
     {

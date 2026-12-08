@@ -11,7 +11,7 @@ public class Adventurer : Unit {
         Energy = new GamePoint(100f);
         Attack = new GameStat(20f);
         //
-        Basic = new Ability { 
+        Abilities.Basic = new Ability { 
             Data = new Ability_Data {
                 Name = "Combine",
                 Cooldown = 0.2f
@@ -21,7 +21,7 @@ public class Adventurer : Unit {
                 ComboWindow = 2f
             },
         };
-        Skill = new Ability {
+        Abilities.Skill = new Ability {
             Data = new Ability_Data {
                 Name = "ChargeSlash",
                 Cooldown = 5f,
@@ -35,20 +35,20 @@ public class Adventurer : Unit {
                 MaxRange = 10f
             }
         };
-        Spell = new Ability { 
+        Abilities.Spell = new Ability { 
             Data = new Ability_Data
             {
 
             },
 
         };
-        Ultimate = new Ability { };
+        Abilities.Ultimate = new Ability { };
     }
     // After Object Loaded or in combat
     public override void OnCombatStart() {
-        Basic.OnBeginCast += BasicBegin;
-        Basic.OnRelease += BasicRelease;
-        Basic.Data.Phases = new List<Ability_Phase>() {
+        Abilities.Basic.OnBeginCast += BasicBegin;
+        Abilities.Basic.OnRelease += BasicRelease;
+        Abilities.Basic.Data.Phases = new List<Ability_Phase>() {
             new Ability_Phase {
                 Animation = "Basic",
                 Scale = 1f,
@@ -62,22 +62,22 @@ public class Adventurer : Unit {
                 Hitboxes = LoadedUnit.abilityObjs[0].Combo[1].Hitboxes
             }
         };
-        foreach (var phase in Basic.Data.Phases) {
+        foreach (var phase in Abilities.Basic.Data.Phases) {
             foreach (var hb in phase.Hitboxes) {
                 hb.OnHit += OnBasic;
             }
         }
         //
-        Skill.Data.Phases = new List<Ability_Phase>() {
+        Abilities.Skill.Data.Phases = new List<Ability_Phase>() {
             new Ability_Phase(){
                 Animation = "",
                 Scale = 1f
             }
         };
-        Skill.Charge.OnLevelChanged += SkillCharge;
-        Skill.OnRelease += SkillRelease;
-        Skill.AIMHandle = LoadedUnit.abilityObjs[1].AIM;
-        Skill.AIMHandle.Binding(this);
+        Abilities.Skill.Charge.OnLevelChanged += SkillCharge;
+        Abilities.Skill.OnRelease += SkillRelease;
+        Abilities.Skill.AIMHandle = LoadedUnit.abilityObjs[1].AIM;
+        Abilities.Skill.AIMHandle.Binding(this);
         //
         GameObject prefab = GameCatalog.Instance.GetPrefab("Obj_Proj");
         spellPool = Game_Pool.Instance?.GetPool<Ability_Proj>(prefab);
@@ -87,15 +87,15 @@ public class Adventurer : Unit {
         base.OnCombatStart();
     }
     public override void OnCombatEnd() {
-        Basic.OnBeginCast -= BasicBegin;
-        Basic.OnRelease -= BasicRelease;
-        foreach (var phase in Basic.Data.Phases) {
+        Abilities.Basic.OnBeginCast -= BasicBegin;
+        Abilities.Basic.OnRelease -= BasicRelease;
+        foreach (var phase in Abilities.Basic.Data.Phases) {
             foreach (var hb in phase.Hitboxes) {
                 hb.OnHit -= OnBasic;
             }
         }
-        Skill.Charge.OnLevelChanged -= SkillCharge;
-        Skill.OnRelease -= SkillRelease;
+        Abilities.Skill.Charge.OnLevelChanged -= SkillCharge;
+        Abilities.Skill.OnRelease -= SkillRelease;
         base.OnCombatEnd();
     }
     //
@@ -124,7 +124,7 @@ public class Adventurer : Unit {
     }
     private void SkillRelease(Ability a) {
         // play anim
-        Basic.Combo.SetForced(2);
+        Abilities.Basic.Combo.SetForced(2);
         float bonus = 1f + (a.Runtime.CurrentCharge * 0.5f);
         Debug.Log($"Released Lv {a.Runtime.CurrentCharge}");
     }

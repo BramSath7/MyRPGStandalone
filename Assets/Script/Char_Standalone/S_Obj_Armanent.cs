@@ -62,7 +62,7 @@ public class S_Obj_Armanent : MonoBehaviour, IDamageable {
         if (Anim != null) Anim.SetTrigger("Fire");
         if (Aud != null && ClipFire != null) Aud.PlayOneShot(ClipFire);
     }
-
+    public Context_Damage HandleDamage(Context_Damage ctx) => null;
     private void HandleProjHit(Collider2D other, float dmg) {
         if (other.TryGetComponent<IDamageable>(out var damageable)) {
             if (damageable.IsPlayer != Owner.IsPlayer) {
@@ -98,7 +98,6 @@ public class S_Obj_Armanent : MonoBehaviour, IDamageable {
         }
     }
     //
-    public void ApplyDamage(float dmg) {
-        Health.ModifyCorrupt(dmg);
-    }
+    public float ApplyDamage(float dmg) => Health.ModifyCurrent(dmg);
+
 }

@@ -147,7 +147,7 @@ public class GamePoint: GameStat {
     public void Cleanse() {
         SetCurrent(Minimal);
     }
-    public bool HasValue(float value) => Current >= value;
+    public bool HasValue(float value = 0f) => Current >= value;
     public bool HasPercent(float ratio) => Ratio >= ratio;
     //
     public virtual void Tick(float dt) {
@@ -210,7 +210,7 @@ public class GameStack {
         if (Current == 0) OnZeroReached?.Invoke();
     }
 
-    public void Clear() => Remove(Current);
+    public void ClearCurrent() => Remove(Current);
 
     public float CalculateValue(float baseValue, float scaledValue = 1f, float stackPercent = 0f) {
         if (Current <= 0) return 0f;

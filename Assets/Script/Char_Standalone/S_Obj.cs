@@ -91,8 +91,50 @@ public class Object_Character : MonoBehaviour, IDamageable {
         }
     }
     // 
-    public void ApplyDamage(float damage) {
-
+    public float ApplyDamage(float damage) {
+        if (IsDead || damage <= 0f) return 0f;
+        return Runtime.Health.ModifyCurrent(damage);
+    }
+    public Context_Damage HandleDamage(Context_Damage applied) {
+        if (IsDead || applied == null || applied.BaseDamage <= 0f)
+            return applied;
+        if (Runtime.Stats.Has("Invulnerablility")) {
+            applied.FinalDmg = 0f;
+            Runtime.ApplyBlocked(applied);
+            return applied;
+        }
+        var blockStat = Runtime.Stats.Get<GamePoint>("Block");
+        if (blockStat != null && blockStat.HasValue()) {
+            blockStat.ModifyCurrent(-1);
+            applied.FinalDmg = 0f;
+            Runtime.ApplyBlocked(applied);
+            return applied;
+        }
+        float incomingDmg = applied.BaseDamage;
+        if (!applied.DEFPen) {
+            var defStat = Runtime.Stats.Get("DEF");
+            float defValue = defStat != null ? Mathf.Max(0f, defStat.Value) : 0f;
+            float multiplier = 100f / (100f + defValue);
+            incomingDmg = Mathf.Max(1f, incomingDmg * multiplier);
+        }
+        if (!applied.IgnoreShield) {
+            var shieldStat = Runtime.Stats.Get<GamePoint>("Shield");
+            if (shieldStat != null && shieldStat.Current > 0f) {
+                float absorbed = Mathf.Abs(shieldStat.ModifyCurrent(-incomingDmg));
+                incomingDmg = Mathf.Max(0f, incomingDmg - absorbed);
+            }
+        }
+        if (incomingDmg > 0f) {
+            float healthLost = Runtime.Stats.Get<GamePoint>("Health").ModifyCurrent(-incomingDmg);
+            applied.FinalDmg = Mathf.Abs(healthLost);
+        }
+        else {
+            applied.FinalDmg = 0f;
+        }
+        if (applied.FinalDmg > 0f) {
+            applied.ApplyOnHit();
+        }
+        return applied;
     }
     public void ApplyBuff(Buff_Inst eff) => Runtime.Buff.Add(eff);
     // Dash 
