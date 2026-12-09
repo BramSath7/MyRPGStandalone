@@ -162,60 +162,8 @@ public class Ability_Charge {
         }
     }
 }
-//
-[System.Serializable]
-public class Ability_Aim {
-    [Header("Range && Targeting")]
-    public float MinRange;
-    public float MaxRange;
-    public bool LockTarget;
-    public float TargetingRadius = 1f;
-    [Header("Behaviour")]
-    public bool Enabled => MaxRange > 0f;
-    public bool AimOnly;
-    public bool ResetOnRelease = true;
-    //
-    public bool HideAimOnCast = false;
-    public bool HideAimOnRelease = false;
-    public bool HideAimOnEnd = true;
-    [Header("Ref")]
-    public Obj_Aim Handle;
-    [System.NonSerialized] public Vector2 ScreenDelta;
-    public event System.Action<Vector2> OnDrag;
-    public Vector2 GetDirection(Vector2 fallbackDir) {
-        return Enabled && Handle != null ? Handle.LockedDir : fallbackDir;
-    }
-    public void Begin()     {
-        if (!Enabled || Handle == null) return;
-        if (ResetOnRelease) {
-            ScreenDelta = Vector2.zero;
-            Handle.ResetAIM();
-        }
-        Handle.SetVisible(true);
-        Handle.LockTarget = LockTarget;
-    }
-    public void UpdateDrag(Vector2 delta, bool isHolding) {
-        if (!Enabled || !isHolding) return;
-        ScreenDelta = delta;
-        Handle?.UpdateAIM(delta, MinRange, MaxRange, TargetingRadius);
-        if (isHolding) { OnDrag?.Invoke(delta); }
-    }
-    public void End(bool forceReset = false) {
-        if (ResetOnRelease || forceReset) {
-            ScreenDelta = Vector2.zero;
-            Handle?.ResetAIM();
-        }
-        if (Handle != null) {
-            Handle.LockTarget = false;
-            Handle.SetVisible(false);
-        }
-    }
-}
-//
 [System.Serializable]
 public class Ability_Runtime {
-    public Level Level = new();
-
     public bool Holding;
     public bool IsCasting;
     public bool IsActive;

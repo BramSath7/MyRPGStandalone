@@ -1,6 +1,65 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+//
+[System.Serializable]
+public class Ability_Aim
+{
+    [Header("Range && Targeting")]
+    public float MinRange;
+    public float MaxRange;
+    public bool LockTarget;
+    public float TargetingRadius = 1f;
+    [Header("Behaviour")]
+    public bool Enabled => MaxRange > 0f;
+    public bool AimOnly;
+    public bool ResetOnRelease = true;
+    //
+    public bool HideAimOnCast = false;
+    public bool HideAimOnRelease = false;
+    public bool HideAimOnEnd = true;
+    [Header("Ref")]
+    public Obj_Aim Handle;
+    [System.NonSerialized] public Vector2 ScreenDelta;
+    public event System.Action<Vector2> OnDrag;
+    public Vector2 GetDirection(Vector2 fallbackDir)
+    {
+        return Enabled && Handle != null ? Handle.LockedDir : fallbackDir;
+    }
+    public void Begin()
+    {
+        if (!Enabled || Handle == null) return;
+        if (ResetOnRelease)
+        {
+            ScreenDelta = Vector2.zero;
+            Handle.ResetAIM();
+        }
+        Handle.SetVisible(true);
+        Handle.LockTarget = LockTarget;
+    }
+    public void UpdateDrag(Vector2 delta, bool isHolding)
+    {
+        if (!Enabled || !isHolding) return;
+        ScreenDelta = delta;
+        Handle?.UpdateAIM(delta, MinRange, MaxRange, TargetingRadius);
+        if (isHolding) { OnDrag?.Invoke(delta); }
+    }
+    public void End(bool forceReset = false)
+    {
+        if (ResetOnRelease || forceReset)
+        {
+            ScreenDelta = Vector2.zero;
+            Handle?.ResetAIM();
+        }
+        if (Handle != null)
+        {
+            Handle.LockTarget = false;
+            Handle.SetVisible(false);
+        }
+    }
+}
+//
+
 [System.Serializable]
 public class Ability_Object {
     private readonly Dictionary<string, Object_Pool<Ability_Proj>> _projPools = new();
@@ -19,19 +78,35 @@ public class Ability_Object {
     }
     public Ability_Proj GetActiveProj(int index = 0) =>
         (index >= 0 && index < _activeProjs.Count) ? _activeProjs[index].obj : null;
+    // Di dalam Ability_Object.cs:
     public Ability_Proj SpawnProj(string key, Vector3 pos, Quaternion rot, Transform parent = null) {
         if (!_projPools.TryGetValue(key, out var pool)) return null;
         var obj = pool.Get(pos, rot, parent, true);
         _activeProjs.Add((pool, obj));
+
+        obj.OnRelease = (p) => {
+            pool.Release(p);
+            _activeProjs.RemoveAll(x => x.obj == p);
+        };
+
         return obj;
     }
-    public void ReleaseProj(string key, Ability_Proj obj) {
+
+    public void ReleaseProj(Ability_Proj obj) {
         if (obj == null) return;
-        if (_projPools.TryGetValue(key, out var pool))
-        {
-            pool.Release(obj);
-            _activeProjs.RemoveAll(x => x.obj == obj);
+        int idx = _activeProjs.FindIndex(x => x.obj == obj);
+        if (idx != -1) {
+            obj.OnRelease = null; // Cegah pemanggilan ganda saat pool.Release() men-disable objek
+            _activeProjs[idx].pool.Release(obj);
+            _activeProjs.RemoveAt(idx);
         }
+    }
+    // Tambahkan di dalam class Ability_Object:
+    public void ReleaseAllProjs() {
+        for (int i = _activeProjs.Count - 1; i >= 0; i--) {
+            _activeProjs[i].pool.Release(_activeProjs[i].obj);
+        }
+        _activeProjs.Clear();
     }
 
     // --- 2. ARMAMENT ---

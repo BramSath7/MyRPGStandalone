@@ -9,6 +9,7 @@ public class Ability_Proj : MonoBehaviour
     public ProjMode Mode = ProjMode.Linear;
     public float Speed = 10f;          // Kecepatan gerak (Linear/Homing) atau kecepatan sudut derajat/detik (Orbit)
     public float MaxRadius = 15f;      // Jarak maksimal dari startPos (khusus Linear/Homing)
+    private float DefaultMaxRadius;
     public float MaxDuration = 5f;     // Durasi maksimal sebelum OnTimer dipanggil
     public float TurnSpeed = 360f;     // Kecepatan belok (Homing)
 
@@ -42,6 +43,7 @@ public class Ability_Proj : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        DefaultMaxRadius = MaxRadius;
     }
 
     // Init standar untuk Linear & Homing
@@ -96,10 +98,8 @@ public class Ability_Proj : MonoBehaviour
         transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 
-    private void Cleanup()
-    {
-        if (IsInit)
-        {
+    private void Cleanup() {
+        if (IsInit) {
             NotifyTime.OnTick -= Tick;
             IsInit = false;
         }
@@ -110,6 +110,7 @@ public class Ability_Proj : MonoBehaviour
         LockedTarget = null;
         DespawnOnHit = true;
         lastHitTimes.Clear();
+        MaxRadius = DefaultMaxRadius;
     }
 
     private void Despawn()

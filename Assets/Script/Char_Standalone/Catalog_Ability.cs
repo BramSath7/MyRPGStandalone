@@ -34,10 +34,8 @@ public class AbilityCatalog {
         Register("fireball", (owner) => {
             var ab = new Ability{ 
                 Owner = owner, 
-                Data = new Ability_Data {
-                    ID = "fireball",
-                    Cooldown = 3f
-                }
+                Data = new Ability_Data { ID = "fireball"},
+                Stock = new GameStock { Max = 1, RechargeTime = 3f }
             };
             foreach (var p in ab.Data.Phases) {
                 p.Hitboxes = owner.LoadedUnit.GetHitboxes("fireball");
@@ -51,10 +49,8 @@ public class AbilityCatalog {
         Register("dash", (owner) => {
             var ab = new Ability {
                 Owner = owner,
-                Data = new Ability_Data {
-                    Cooldown = 5f,
-                    Duration = 0.2f,
-                }
+                Data = new Ability_Data { Duration = 0.2f },
+                Stock = new GameStock { Max = 1, RechargeTime = 5f }
             };
 
             ab.OnActiveUpdate += (self) => { };

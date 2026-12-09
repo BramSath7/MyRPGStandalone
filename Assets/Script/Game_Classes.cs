@@ -2,9 +2,9 @@ using UnityEngine;
 
 [System.Serializable]
 public class Level {
-    public int CurrentLevel = 1;
+    public int CurrentLevel { get; private set; } = 1;
     public int MaxLevel = 100;
-    public float CurrentExp = 0;
+    public float CurrentExp { get; private set; } = 0;
     public float ReqExp => 100f * Mathf.Pow(CurrentLevel, 1.5f);
     public event System.Action<int> OnLevelChanged;
     public event System.Action<float, float> OnExpChanged;

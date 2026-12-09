@@ -5,6 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class Ability {
     [System.NonSerialized] public Unit Owner;
+    public Level level = new();
     public Ability_Data Data = new();
     public Ability_Runtime Runtime = new();
     public Ability_Combo Combo = new();
@@ -20,7 +21,7 @@ public class Ability {
     [SubclassSelector]
     public List<Ability_Condition> Conditions = new();
     #region Properties
-    public bool IsCooldown => Runtime.CooldownTimer > 0f;
+    public bool IsCooldown => Stock.RemainingTime > 0f;
     public bool CanCast => !Runtime.IsCasting && !Runtime.IsActive && !IsCooldown && CheckConditions();
     public Vector2 AIMDir => Aim.GetDirection(Owner.CurrentDir);
     public float CastProgress => Data.CastTime > 0f ? 1f - (Runtime.CastTimer / Data.CastTime) : 1f;
@@ -169,9 +170,9 @@ public class Ability {
         if (NotifyTime.Update(ref Runtime.CooldownTimer, dt)) {
             OnCooldownEnd?.Invoke(this);
         }
-        Combo.Update(dt);
-        Charge.Update(dt);
-        Stock.Update(dt);
+        Combo?.Update(dt);
+        Charge?.Update(dt);
+        Stock?.Update(dt);
 
         if (Runtime.IsCasting) {
             Runtime.CastTimer -= dt;

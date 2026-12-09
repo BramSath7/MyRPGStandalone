@@ -3,13 +3,16 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Btn_Ability : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler {
+public class Btn_Ability : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+{
     public Ability ability;
 
     [Header("UI References")]
     [SerializeField] private Image Icon;
     [SerializeField] private TextMeshProUGUI cooldown;
-    [SerializeField] private CanvasGroup canvasGroup; // Opsional: untuk meredupkan tombol saat !CanCast
+    [SerializeField] private TextMeshProUGUI chargeText; // Opsional: untuk menampilkan angka charge (misal: "2") jika Max > 1
+    [SerializeField] private Image cooldownFill;        // Opsional: radial fill image untuk visual cooldown/recharge
+    [SerializeField] private CanvasGroup canvasGroup;   // Opsional: meredupkan tombol saat !CanCast
 
     [Header("Drag")]
     [SerializeField] private float dragRadius = 50f;
@@ -17,41 +20,41 @@ public class Btn_Ability : MonoBehaviour, IPointerDownHandler, IDragHandler, IPo
 
     private Vector2 startPos;
     public Sprite currentIcon;
-    private bool isPressed; // Pengaman agar OnDrag & OnPointerUp hanya jalan jika OnPointerDown valid
+    private bool isPressed;
 
     public bool dragging { get; private set; }
-    private bool canAIM => ability != null && ability.Aim.Enabled;
+    private bool canAIM => ability != null && ability.Aim != null && ability.Aim.Enabled;
 
-    public void Binding(Ability newAbility)
-    {
-        // Lepas event dari ability lama jika ada
+    public void Binding(Ability newAbility) {
         UnbindEvents();
 
         this.ability = newAbility;
         isPressed = false;
         dragging = false;
 
-        if (this.ability == null)
-        {
+        if (this.ability == null) {
             currentIcon = null;
-            Icon.sprite = null;
-            Icon.enabled = false;
-            cooldown.text = string.Empty;
+            if (Icon != null) { Icon.sprite = null; Icon.enabled = false; }
+            if (cooldown != null) cooldown.text = string.Empty;
+            if (chargeText != null) chargeText.text = string.Empty;
+            if (cooldownFill != null) cooldownFill.fillAmount = 0f;
             ResetDragHandle();
             return;
         }
 
-        // Pasang event dari Ability agar UI langsung bereaksi saat status berubah
+        // Pasang event dari Ability dan GameStock
         this.ability.OnCancel += HandleAbilityCancel;
-        this.ability.OnCooldownEnd += HandleCooldownEnd;
+        if (this.ability.Stock != null) {
+            this.ability.Stock.OnChanged += HandleStockChanged;
+        }
 
-        Icon.enabled = true;
+        if (Icon != null) Icon.enabled = true;
         RefreshVisuals(forceIconUpdate: true);
+        UpdateChargeDisplay();
         ResetDragHandle();
     }
 
-    private void OnDestroy()
-    {
+    private void OnDestroy() {
         UnbindEvents();
     }
 
@@ -60,12 +63,14 @@ public class Btn_Ability : MonoBehaviour, IPointerDownHandler, IDragHandler, IPo
         if (ability != null)
         {
             ability.OnCancel -= HandleAbilityCancel;
-            ability.OnCooldownEnd -= HandleCooldownEnd;
+            if (ability.Stock != null)
+            {
+                ability.Stock.OnChanged -= HandleStockChanged;
+            }
         }
     }
 
-    public void OnPointerDown(PointerEventData eventData)
-    {
+    public void OnPointerDown(PointerEventData eventData) {
         if (ability == null || !ability.CanCast) return;
 
         isPressed = true;
@@ -74,8 +79,7 @@ public class Btn_Ability : MonoBehaviour, IPointerDownHandler, IDragHandler, IPo
 
         ability.Press();
 
-        if (canAIM && dragHandle != null)
-        {
+        if (canAIM && dragHandle != null) {
             dragHandle.gameObject.SetActive(true);
             dragHandle.anchoredPosition = Vector2.zero;
         }
@@ -104,49 +108,68 @@ public class Btn_Ability : MonoBehaviour, IPointerDownHandler, IDragHandler, IPo
         ResetDragHandle();
     }
 
-    // Dipanggil oleh HUD Manager setiap frame (atau ubah nama menjadi Update() jika berdiri sendiri)
-    public void OnUpdate(float dt)
-    {
+    public void OnUpdate(float dt) {
         if (ability == null) return;
         RefreshVisuals(forceIconUpdate: false);
     }
 
-    private void RefreshVisuals(bool forceIconUpdate)
-    {
-        // 1. Sinkronisasi Teks Cooldown
-        cooldown.text = ability.IsCooldown ? ability.Runtime.CooldownTimer.ToString("0.0") : string.Empty;
+    private void RefreshVisuals(bool forceIconUpdate) {
+        var stock = ability.Stock;
+
+        // 1. Sinkronisasi Teks Cooldown & Radial Fill dari GameStock
+        if (stock != null && stock.IsEnabled && !stock.IsFull) {
+            // Tampilkan teks countdown hanya saat charge habis (0) agar tidak mengganggu saat multi-charge masih bisa dipakai
+            if (cooldown != null) {
+                cooldown.text = stock.IsEmpty ? stock.RemainingTime.ToString("0.0") : string.Empty;
+            }
+            if (cooldownFill != null) {
+                cooldownFill.fillAmount = 1f - stock.RechargeProgress;
+            }
+        }
+        else {
+            if (cooldown != null) cooldown.text = string.Empty;
+            if (cooldownFill != null) cooldownFill.fillAmount = 0f;
+        }
 
         // 2. Sinkronisasi Ikon Combo / Phase
         Sprite targetIcon = ability.CurrentIcon;
         if (forceIconUpdate || currentIcon != targetIcon) {
             currentIcon = targetIcon;
-            Icon.sprite = currentIcon;
-            Icon.enabled = currentIcon != null;
+            if (Icon != null) {
+                Icon.sprite = currentIcon;
+                Icon.enabled = currentIcon != null;
+            }
         }
 
-        // 3. Sinkronisasi Status CanCast (Redupkan tombol jika sedang cooldown / mana kurang)
+        // 3. Sinkronisasi Status CanCast (Pastikan ability.CanCast sudah mengecek Stock.HasEnough(1))
         if (canvasGroup != null) {
             canvasGroup.alpha = ability.CanCast ? 1f : 0.5f;
         }
     }
 
-    private void HandleAbilityCancel(Ability ab)
-    {
-        // Jika skill dibatalkan paksa (misal terkena stun), reset posisi drag handle
+    private void UpdateChargeDisplay() {
+        if (chargeText == null || ability == null || ability.Stock == null) return;
+        // Hanya tampilkan angka stok jika skill bertipe multi-charge (Max > 1)
+        if (ability.Stock.Max > 1) {
+            chargeText.text = ability.Stock.Current.ToString();
+        }
+        else {
+            chargeText.text = string.Empty;
+        }
+    }
+
+    private void HandleStockChanged(int oldVal, int newVal) {
+        UpdateChargeDisplay();
+    }
+
+    private void HandleAbilityCancel(Ability ab) {
         isPressed = false;
         dragging = false;
         ResetDragHandle();
     }
 
-    private void HandleCooldownEnd(Ability ab)
-    {
-        cooldown.text = string.Empty;
-    }
-
-    private void ResetDragHandle()
-    {
-        if (dragHandle != null)
-        {
+    private void ResetDragHandle() {
+        if (dragHandle != null) {
             dragHandle.gameObject.SetActive(false);
             dragHandle.anchoredPosition = Vector2.zero;
         }

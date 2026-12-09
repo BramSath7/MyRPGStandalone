@@ -241,9 +241,10 @@ public class GameStock {
 
     public int Current { get; private set; } = 0;
     public float RechargeProgress => RechargeTime > 0f ? Mathf.Clamp01(rechargeTimer / RechargeTime) : 0f;
+    public float RemainingTime => RechargeTime > 0f ? Mathf.Max(0f, RechargeTime - rechargeTimer):0f;
     public bool IsEnabled => Max > 0;
-    public bool IsEmpty => Current <= 0;
-    public bool IsFull => Current >= Max;
+    public bool IsEmpty => IsEnabled && Current <= 0;
+    public bool IsFull => !IsEnabled || Current >= Max;
 
     private float rechargeTimer = 0f;
 
@@ -258,10 +259,10 @@ public class GameStock {
         }
         Current = initialCharge < 0 ? Max : Mathf.Clamp(initialCharge, 0, Max);
     }
-    public void Update(float dt) {
+    public void Update(float dt, float speedMulti = 1f) {
         if (!IsEnabled || RechargeTime <= 0f || IsFull) return;
 
-        rechargeTimer += dt;
+        rechargeTimer += dt * Mathf.Max(0f, speedMulti);
         if (rechargeTimer >= RechargeTime) {
             rechargeTimer -= RechargeTime;
             Add(1);
@@ -277,7 +278,8 @@ public class GameStock {
         if (old != Current) OnChanged?.Invoke(old, Current);
     }
     public bool Consume(int amount = 1) {
-        if (!IsEnabled || amount <= 0 || Current < amount) return false;
+        if (!IsEnabled) return true;
+        if (amount <= 0 || Current < amount) return false;
 
         int old = Current;
         Current -= amount;
@@ -295,5 +297,9 @@ public class GameStock {
         Current = Max;
         rechargeTimer = 0f;
         OnChanged?.Invoke(old, Current);
+    }
+    public void ClearEvents() {
+        OnChanged = null;
+        OnEmpty = null;
     }
 }

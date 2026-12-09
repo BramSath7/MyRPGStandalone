@@ -9,37 +9,24 @@ public class Adventurer : Unit {
         Name = "LoserLord";
         Stats.InitBase(new BaseStat(15,9,6,8));
         Abilities.Basic = new Ability { 
-            Data = new Ability_Data {
-                Name = "Combine",
-                Cooldown = 0.2f
-            }, 
-            Combo = new Ability_Combo {
-                MaxCombo = 3,
-                ComboWindow = 2f
-            },
+            Data = new Ability_Data { Name = "Combine" }, 
+            Combo = new Ability_Combo { MaxCombo = 3, ComboWindow = 2f },
+            Stock = new GameStock { Max = 1, RechargeTime = 0.25f }
         };
+        Abilities.Basic.Attach(this);
         Abilities.Skill = new Ability {
-            Data = new Ability_Data {
-                Name = "ChargeSlash",
-                Cooldown = 5f,
-            },
-            Charge = new Ability_Charge {
-                MaxLevel = 3,
-                MaxTime = 3f,
-            },
-            Aim = new Ability_Aim
-            {
-                MaxRange = 10f
-            }
+            Data = new Ability_Data { Name = "ChargeSlash", },
+            Charge = new Ability_Charge { MaxLevel = 3, MaxTime = 3f, },
+            Aim = new Ability_Aim { MaxRange = 10f },
+            Stock = new GameStock { Max = 1, RechargeTime = 5f }
         };
+        Abilities.Skill.Attach(this);
         Abilities.Spell = new Ability { 
-            Data = new Ability_Data
-            {
-
-            },
-
+            Data = new Ability_Data { },
         };
+        Abilities.Spell.Attach(this);
         Abilities.Ultimate = new Ability { };
+        Abilities.Ultimate.Attach(this);
     }
     // After Object Loaded or in combat
     public override void OnCombatStart() {
@@ -172,33 +159,3 @@ public class Adventurer : Unit {
 
     }
 }
-// Instant Slash
-// Coodown 
-// OnRelease  
-// OnActiveStart 
-
-// Fire Ball 
-// Cooldown     |   CastTime
-// CastStart    |   CastEnd         |   Cooldown
-
-// Charge Shot
-// ChargeLimit  |   ChargeMax
-// Charge       |   ChargeLevel
-// Release 
-
-// Combo 
-// MaxCombo     |   ComboWindow
-// ComboStart   |   ComboChanged    |   ComboEnd
-// Release 
-
-// Aura 
-// Duration 
-// ActiveStart  |   ActiveUpdate    |   ActiveEnd
-
-// Dash 
-// Cooldown 
-// Release 
-// ActiveStart  |   ActiveEnd
-
-// Summon 
-// OnRelease

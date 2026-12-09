@@ -13,7 +13,7 @@ public class ChainLord : Unit {
     private string LastMeeleAbilityID;
     public override void OnInstance(int level = 1) {
         Name = "002_ChainMaster";
-        LevelProgress = new Level() { CurrentLevel = level };
+        LevelProgress.SetLevel(level);
         Chain = new Unit_Chain(this, 3f);
 
         // Jalur 1: Dimulai dari Basic Attack

@@ -34,6 +34,7 @@ public class S_Obj_Armanent : MonoBehaviour, IDamageable {
         IsCharged = false;
         fireTimer = 0f;
         UpdateVisual();
+        NotifyTime.OnTick += OnUpdate;
     }
     public void Fire(ITargetable lockedTarget = null, Vector2 fallbackPos = default, Vector2 fallbackDir = default, float damage = 10f) {
         if (IsDead || ProjPool == null) return;
@@ -95,6 +96,12 @@ public class S_Obj_Armanent : MonoBehaviour, IDamageable {
         if (Owner != null && other.gameObject == Owner.LoadedUnit) {
             IsCharged = false;
             UpdateVisual();
+        }
+    }
+    private void OnDestroy() {
+        if (Owner != null) {
+            NotifyTime.OnTick -= OnUpdate;
+            Owner = null;
         }
     }
     //

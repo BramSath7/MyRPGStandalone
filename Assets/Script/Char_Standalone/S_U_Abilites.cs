@@ -2,10 +2,10 @@ using System.Collections.Generic;
 
 [System.Serializable]
 public class Unit_Ability {
-    public Ability Basic;
-    public Ability Skill;
-    public Ability Spell;
-    public Ability Ultimate;
+    public Ability Basic = new();
+    public Ability Skill = new();
+    public Ability Spell = new();
+    public Ability Ultimate = new();
 
     public Ability OverrideBasic;
     public Ability OverrideSkill;
@@ -26,10 +26,21 @@ public class Unit_Ability {
     [System.NonSerialized] private Unit Owner;
     public Unit_Ability(Unit owner) { Owner = owner; }
     public void SetSkill(Ability overrideBasic = null, Ability overrideSkill = null, Ability overrideSpell = null, Ability overrideUlt = null) {
+        overrideBasic?.Detach();
+        overrideSkill?.Detach();
+        overrideSpell?.Detach();
+        overrideUlt?.Detach();
+        
         OverrideBasic = overrideBasic;
         OverrideSkill = overrideSkill;
         OverrideSpell = overrideSpell;
         OverrideUltimate = overrideUlt;
+
+        overrideBasic?.Attach(Owner);
+        overrideSkill?.Attach(Owner);
+        overrideSpell?.Attach(Owner);
+        overrideUlt?.Attach(Owner);
+
         OnChanged?.Invoke();
     }
 
@@ -71,10 +82,12 @@ public class Unit_Ability {
         if (activeSlot.Count >= MaxActiveSlots) return;
 
         activeSlot.Add(ability);
+        ability.Attach(Owner);
         OnChanged?.Invoke();
     }
     public void RemoveFromActiveSlot(Ability ability) {
         if (ability != null && activeSlot.Remove(ability)) {
+            ability.Detach();
             OnChanged?.Invoke();
         }
     }

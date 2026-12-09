@@ -24,39 +24,38 @@ public class Sample_Unit : Unit {
     //
     public override void OnInstance(int level = 1) {
         Name = "000_LoserLord";
-        LevelProgress = new Level() { CurrentLevel = level };
+        LevelProgress.SetLevel(level);
         Syntesis = new GamePoint(10);
         var baseStat = new BaseStat { STR = 15, INT = 10, Agi = 9, Vit = 7 };
         Stats.InitBase(baseStat);
         Stats.Add(Syntesis, "Syntesis");
         // Signature Ability
         Abilities.Basic = new() {
-            Data = new Ability_Data { ID = "slash", Name = "Slash", Cooldown = 0.75f, },
-            Combo = new Ability_Combo {ComboWindow = -1f, MaxCombo = 3, }
+            Data = new Ability_Data { ID = "slash", Name = "Slash"},
+            Combo = new Ability_Combo {ComboWindow = -1f, MaxCombo = 3, },
+            Stock = new GameStock { Max = 1, RechargeTime = 0.75f }
         };
         RageBasic = new Ability() {
             Data = new Ability_Data { ID = "rage_slash", Name = "Rage Slash", },
             Combo = new Ability_Combo { ComboWindow = 3f, MaxCombo = 3, }
         };
         Abilities.Skill = new() {
-            Data = new Ability_Data { ID = "", Name = "", Desc = "", Cooldown = 3f },
-            Charge = new Ability_Charge { Enabled = true, MaxTime = 3f, MaxLevel = 3 }
+            Data = new Ability_Data { ID = "", Name = "", Desc = "" },
+            Charge = new Ability_Charge { Enabled = true, MaxTime = 3f, MaxLevel = 3 },
+            Stock = new GameStock { Max = 1, RechargeTime = 3f }
         };
         Abilities.Spell = new() {
             Data = new Ability_Data { ID = "stack_manipulate", Name = "Stack To Regen", },
-            Costs = new List<Ability_Cost> {
-                new Cost_Stack(){ minConsume = 5 }
-            },
-            Stock = new GameStock { Max = 30 },
+            Costs = new List<Ability_Cost> { new Cost_Stack(){ minConsume = 5 } },
+            Stock = new GameStock { Max = 30, RechargeTime = 3f },
         };
         ElectricSpell = new Ability() {
-            Data = new Ability_Data { ID = "electric_spell", Name = "Electric Spell", Cooldown = 1.5f }
+            Data = new Ability_Data { ID = "electric_spell", Name = "Electric Spell" },
+            Stock = new GameStock { Max = 1, RechargeTime = 0.75f }
         };
         Abilities.Ultimate = new() {
-            Data = new Ability_Data { ID = "electric_shock", Name = "Electric Shock", Cooldown = 2f, Duration = -1f },
-            Costs = new List<Ability_Cost> {
-                new Cost_Special { StatRef = Syntesis, amount = 5 }
-            }
+            Data = new Ability_Data { ID = "electric_shock", Name = "Electric Shock", Duration = -1f },
+            Costs = new List<Ability_Cost> { new Cost_Special { StatRef = Syntesis, amount = 5 } }
         };
         CreateSignature();
     }
@@ -152,7 +151,7 @@ public class Sample_Unit : Unit {
             }
             S_Helper_Calc.OnHit -= HitListener;
             Buff_ElectricWorm.SetActive(true);
-            Abilities.Ultimate.StartCooldown(); 
+            Abilities.Ultimate.Stock.Consume(); 
         };
         Buff_ElectricShock.SetActive(false);
         Buff_ElectricWorm.SetActive(true);

@@ -43,12 +43,7 @@ public class Unit_Chain {
     public void Advance(string nextNode, ChainBranch branch) {
         currentNodeID = nextNode;
 
-        Owner.Abilities.SetSkill(
-            branch.NextBasic,
-            branch.NextSkill,
-            branch.NextSpell,
-            branch.NextUltimate
-        );
+        Owner.Abilities.SetSkill(branch.NextBasic, branch.NextSkill, branch.NextSpell, branch.NextUltimate);
 
         // 1. Hapus buff timer kombo tahap sebelumnya tanpa memicu Reset()
         if (windowBuff != null) {
@@ -82,6 +77,7 @@ public class Unit_Chain {
 [System.Serializable]
 public class ChainBranch {
     public string RequiredTrigger;
+    public ChainTrigger Type;
     public Ability NextBasic = null;
     public Ability NextSkill = null;
     public Ability NextSpell = null;
