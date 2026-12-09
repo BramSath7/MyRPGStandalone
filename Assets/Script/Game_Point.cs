@@ -165,6 +165,15 @@ public class PointModifier {
 
     public float Flat;
     public float Percent;
+    public PointModifier(string sourceID, float value = 0f, bool percent = false) {
+        SourceID = sourceID;
+        if (percent) {
+            Percent = value;
+        }
+        else {
+            Flat = value;
+        }
+    }
 }
 [Serializable]
 public class GameStack {

@@ -7,10 +7,7 @@ public class Adventurer : Unit {
     private Object_Pool<Ability_Proj> spellPool;
     public Adventurer() {
         Name = "LoserLord";
-        Health = new GamePoint(500f);
-        Energy = new GamePoint(100f);
-        Attack = new GameStat(20f);
-        //
+        Stats.InitBase(new BaseStat(15,9,6,8));
         Abilities.Basic = new Ability { 
             Data = new Ability_Data {
                 Name = "Combine",
@@ -81,8 +78,6 @@ public class Adventurer : Unit {
         //
         GameObject prefab = GameCatalog.Instance.GetPrefab("Obj_Proj");
         spellPool = Game_Pool.Instance?.GetPool<Ability_Proj>(prefab);
-
-        Health.Refresh();
         //
         base.OnCombatStart();
     }
@@ -114,7 +109,7 @@ public class Adventurer : Unit {
     private void OnBasic(Collider2D other) {
         if (!other.TryGetComponent<IDamageable>(out var target)) return;
         if (target.IsPlayer == IsPlayer) return;
-        float damage = Attack.Value;
+        float damage = Stats.Get("Attack").Value;
         target.ApplyDamage(damage);
     }
     //

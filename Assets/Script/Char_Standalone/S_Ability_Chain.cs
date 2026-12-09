@@ -58,11 +58,7 @@ public class Unit_Chain {
         }
 
         // 2. Pasang buff timer baru (Unit_Buff.Add otomatis memanggil Initialize())
-        windowBuff = new Buff_Inst {
-            ID = "AbilityChain_Window",
-            Owner = Owner,
-            Duration = windowDuration
-        };
+        windowBuff = new Buff_Inst(Owner, "AbilityChain_Window", windowDuration);
         windowBuff.OnRemove += _ => Reset();
         Owner.Buff.Add(windowBuff);
     }

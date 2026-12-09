@@ -37,7 +37,6 @@ public interface IHealable
 }
 public interface IBuffHolder
 {
-    Char_Buff Buffs { get; }
 }
 public interface IBuffable
 {
@@ -55,11 +54,9 @@ public interface IMobilizable
 // Container version
 public interface IStatHolder
 {
-    Char_Stats Stats { get; }
 }
 public interface IAbilityContainer
 {
-    Char_Ability Ability { get; }
 }
 public interface IEffectReceiver
 {

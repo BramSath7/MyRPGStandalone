@@ -9,11 +9,6 @@ public class Unit {
     public Unit_Status Status = new();
     public Unit_Buff Buff = new();
     public Unit_Ability Abilities = new();
-    [Header("Stats")]
-    public GamePoint Health;
-    public GamePoint Energy;
-    public GameStat Attack;
-    //
     public bool IsInitialized;
     public bool IsPlayer;
     public bool IsAlive => !Stats.Get<GamePoint>("Health").IsEmpty;
@@ -36,16 +31,21 @@ public class Unit {
         Abilities?.Update(dt);
     }
     //
-    public void CalcDmg(Context_Damage primary, params System.Action<Context_Damage>[] additionals) {
-        if (primary == null || primary.Target == null) return;
+    public Context_Damage CalcDmg(Context_Damage primary) {
+        if (primary  == null || primary.Target == null) return null;
         if (primary.Attacker == null) primary.Attacker = this;
-        primary = primary.Target.HandleDamage(primary);
+        return primary.Target.HandleDamage(primary);
+    }
+    public Context_Damage CalcDmg(Context_Damage primary, params System.Action<Context_Damage>[] additionals) {
+        primary = CalcDmg(primary);
         if (additionals != null && additionals.Length > 0 && !primary.Target.IsDead) {
             for (int i = 0; i < additionals.Length; i++) {
                 additionals[i]?.Invoke(primary);
             }
         }
+        return primary;
     }
+
 }
 public enum Rarity {
     Common, Rare, Unique, Epic, Legend, Myth

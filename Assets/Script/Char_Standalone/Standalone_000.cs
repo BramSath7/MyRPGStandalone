@@ -20,7 +20,6 @@ public class Sample_Unit : Unit {
     //
     private float currentSkillDamage = 0f;
     private bool hasHitTargetThisSwing = false;
-    System.Action<Context_Damage> OnHitBonusListener = null;
     System.Action<Context_Damage> shockEffect = null;
     //
     public override void OnInstance(int level = 1) {
@@ -62,11 +61,13 @@ public class Sample_Unit : Unit {
         CreateSignature();
     }
     private void CreateSignature() {
+        var Health = Stats.Get<GamePoint>("Health");
+        var Attack = Stats.Get("Attack");
         #region 
         void updateAttackMod(int currentStack) {
-            Attack.SetStatModifier(Buff_Enhancer.ID, currentStack * AttackPerStack);
+            Stats.Get("Attack").SetMod(Buff_Enhancer.ID, currentStack * AttackPerStack);
         };
-        System.Action<float, float> hpListener = (oldHp, newHp) => {
+        void hpListener(float oldHp, float newHp){
             if (Health.Ratio <= RageThreshold) {
                 if (Abilities.OverrideBasic != RageBasic) {
                     Abilities.SetSkill(overrideBasic: RageBasic, overrideSpell: Abilities.OverrideSpell);
@@ -76,10 +77,23 @@ public class Sample_Unit : Unit {
                 Abilities.SetSkill(overrideBasic:null, overrideSkill:Abilities.OverrideSpell);
             }
         };
-        System.Action<MobRuntime> killListener = (mob) => Buff_Enhancer.Stack.Add();
+        void killListener(MobRuntime mob) => Buff_Enhancer.Stack.Add();
+        void HitListener(Context_Damage ctx) {
+            if (ctx.Attacker == this) {
+                var bonusHit = new Context_Damage {
+                    Attacker = this,
+                    Target = ctx.Target,
+                    Source = "BonusBuff",
+                    Type = ctx.Type,
+                    BaseDamage = ctx.FinalDmg * 0.25f,
+                    Additional = true
+                };
+                this.CalcDmg(bonusHit);
+            }
+        };
         if (Buff_ElectricShock.IsActive) {
             shockEffect = ctx => {
-                float bonusDmg = (Attack.Value * 0.2f) + (Buff_Enhancer.Stack.Current * 0.1f);
+                float bonusDmg = (Stats.Get("Attack").Value * 0.2f) + (Buff_Enhancer.Stack.Current * 0.1f);
                 CalcDmg(new Context_Damage {
                     Target = ctx.Target,
                     Source = "BonusHit",
@@ -89,9 +103,10 @@ public class Sample_Unit : Unit {
                 });
             };
         }
+
         #endregion 
         #region Enhancer
-        Buff_Enhancer = new Buff_Inst { ID = "Enhancer", Owner = this };
+        Buff_Enhancer = new(this, "Enhancer");
         Buff_Enhancer.Stack.Max = 50;
         Buff_Enhancer.OnAdd += e => {
             updateAttackMod(e.Stack.Current);
@@ -101,7 +116,7 @@ public class Sample_Unit : Unit {
         };
         Buff_Enhancer.Stack.OnChanged += (oldStack, newStack) => updateAttackMod(newStack);
         Buff_Enhancer.OnRemove += e => {
-            Attack.RemoveModifier(e.ID);
+            Stats.Get("Attack").RemoveModifier(e.ID);
             if (Abilities.OverrideBasic == RageBasic) {
                 Abilities.SetSkill(overrideBasic: null, overrideSpell: Abilities.OverrideSpell);
             }
@@ -110,14 +125,14 @@ public class Sample_Unit : Unit {
         };
         #endregion
         #region Shock
-        Buff_ElectricWorm = new Buff_Inst { ID = "ElectricWorm", Owner = this, Interval = 1f };
+        Buff_ElectricWorm = new(this, "ElectricWorm", interval: 1f);
         Buff_ElectricWorm.OnTrigger += e => { 
             if (IsAlive) {
                 float healAmount = 5f * Syntesis.Current;
                 Health.Regen(healAmount);
             }
         };
-        Buff_ElectricShock = new Buff_Inst { ID = "ElectricShock", Owner = this, Interval = 2f };
+        Buff_ElectricShock = new(this, "ElectricShock", interval: 2f);
         Buff_ElectricShock.OnTrigger += e => {
             if (Abilities.Ultimate.TryPayCosts()) {
                 ElectricShock();
@@ -129,13 +144,13 @@ public class Sample_Unit : Unit {
             Buff_ElectricWorm.SetActive(false);
             Abilities.SetSkill(overrideBasic:Abilities.OverrideBasic, overrideSpell: ElectricSpell);
             ElectricShock();
-            S_Helper.OnHit += OnHitBonusListener;
+            S_Helper_Calc.OnHit += HitListener;
         };
         Buff_ElectricShock.OnDisable += e => {
             if (Abilities.OverrideSpell == ElectricSpell) {
                 Abilities.SetSkill(overrideBasic: Abilities.OverrideBasic, overrideSpell: null);
             }
-            S_Helper.OnHit -= OnHitBonusListener;
+            S_Helper_Calc.OnHit -= HitListener;
             Buff_ElectricWorm.SetActive(true);
             Abilities.Ultimate.StartCooldown(); 
         };
@@ -232,8 +247,12 @@ public class Sample_Unit : Unit {
     }
     private void BasicHitbox(Collider2D other) {
         if (!other.TryGetEnemy(this, out var opponent)) return;
-
-        CalcDmg(new Context_Damage { Target = opponent, Source = "Basic", Type = DamageType.Lightning, BaseDamage = Attack.Value }, shockEffect);
+        var ctx = new Context_Damage() {
+            Target = opponent, Source = "Basic", Type = DamageType.Lightning,
+            BaseDamage = Stats.Get("Attack").Value
+        };
+        // pasti additional
+        CalcDmg(ctx, shockEffect);
         if (!hasHitTargetThisSwing) {
             hasHitTargetThisSwing = true;
             Abilities.Basic.Combo.Advance();
@@ -243,19 +262,12 @@ public class Sample_Unit : Unit {
 
     private void RageBasicHitbox(Collider2D other) {
         if (other.TryGetEnemy(this, out var opponent)) {
-            opponent.ApplyDamage(Attack.Value * 2f);
+            opponent.ApplyDamage(Stats.Get("Attack").Value * 2f);
             if (!hasHitTargetThisSwing) {
                 hasHitTargetThisSwing = true;
                 RageBasic.Combo.Advance();
             }
             Syntesis.Regen(3);
-        }
-        if (other.TryGetBuffableEnemy(this, out var buffable)) {
-            var buff = new Buff_Inst() {
-
-            };
-            buffable.ApplyBuff(buff);
-            Buff_Enhancer.Stack.Add();
         }
     }
     //
@@ -264,7 +276,7 @@ public class Sample_Unit : Unit {
         float chargeMulti = 1f + (chargeLevel * 0.4f);  // per level +0.4 / 40%
         int consumed = Abilities.CurrentBasic.Combo.Consume();
         float comboBonusMulti = consumed * 0.4f;        // +40% per combo
-        currentSkillDamage = Attack.Value * (chargeMulti + comboBonusMulti);
+        currentSkillDamage = Stats.Get("Attack").Value * (chargeMulti + comboBonusMulti);
         if (consumed > 0) {
             Abilities.Spell.Stock.Add(consumed * 2);
         }
@@ -290,8 +302,7 @@ public class Sample_Unit : Unit {
                 (t) => { if (activeTurret == t) activeTurret = null; },
                 () => { Syntesis.Regen(1f); });
         }
-        else { activeTurret.FireFromAIM(ability.AIMHandle, Attack.Value * 1.5f); }
-        // juga ikutan menembak 
+        else { activeTurret.FireFromAIM(ability.AIMHandle, Stats.Get("Attack").Value * 1.5f); }
         if (ability.Stock.HasEnough(5)) {
             if (ability.TryPayCosts()) {
                 spellProjs.SpawnFromAIM(CurrentPos, ability.AIMHandle, 5f, ProjHitbox);
@@ -301,7 +312,7 @@ public class Sample_Unit : Unit {
     private void ProjHitbox(Collider2D other) {
         if (other.TryGetComponent<IDamageable>(out var damageable)) {
             if (damageable.IsPlayer != this.IsPlayer) {
-                damageable.ApplyDamage(Attack.Value * 1.3f);
+                damageable.ApplyDamage(Stats.Get("Attack").Value * 1.3f);
                 Syntesis.Regen(1f);
             }
         }
@@ -321,7 +332,7 @@ public class Sample_Unit : Unit {
     }
     private void UltimateHitbox(Collider2D other) {
         if (other.TryGetEnemy(this, out var target)) {
-            target.ApplyDamage(Attack.Value * 3f);
+            target.ApplyDamage(Stats.Get("Attack").Value * 3f);
         }
     }
 }

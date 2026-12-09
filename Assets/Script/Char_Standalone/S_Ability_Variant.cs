@@ -5,11 +5,11 @@ public class Cost_Energy: Ability_Cost {
     public string stackId;
     public float reqStack = 0f;
     public override bool CanPay(Ability ability) {
-        var energy = ability.Owner.Energy;
+        var energy = ability.Owner.Stats.Get<GamePoint>("Energy");
         return energy.HasValue(reqStack);
     }
     public override void Pay(Ability ability) {
-        var energy = ability.Owner.Energy.ModifyCurrent(reqStack);
+        ability.Owner.Stats.Get<GamePoint>("Energy").ModifyCurrent(reqStack);
     }
 }
 [System.Serializable]

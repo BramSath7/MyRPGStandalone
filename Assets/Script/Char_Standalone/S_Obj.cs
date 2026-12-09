@@ -93,7 +93,7 @@ public class Object_Character : MonoBehaviour, IDamageable {
     // 
     public float ApplyDamage(float damage) {
         if (IsDead || damage <= 0f) return 0f;
-        return Runtime.Health.ModifyCurrent(damage);
+        return Runtime.Stats.Get<GamePoint>("Health").ModifyCurrent(damage);
     }
     public Context_Damage HandleDamage(Context_Damage applied) {
         if (IsDead || applied == null || applied.BaseDamage <= 0f)
@@ -117,11 +117,12 @@ public class Object_Character : MonoBehaviour, IDamageable {
             float multiplier = 100f / (100f + defValue);
             incomingDmg = Mathf.Max(1f, incomingDmg * multiplier);
         }
+        float absorb = 0f;
         if (!applied.IgnoreShield) {
             var shieldStat = Runtime.Stats.Get<GamePoint>("Shield");
             if (shieldStat != null && shieldStat.Current > 0f) {
-                float absorbed = Mathf.Abs(shieldStat.ModifyCurrent(-incomingDmg));
-                incomingDmg = Mathf.Max(0f, incomingDmg - absorbed);
+                absorb = Mathf.Abs(shieldStat.ModifyCurrent(-incomingDmg));
+                incomingDmg = Mathf.Max(0f, incomingDmg - absorb);
             }
         }
         if (incomingDmg > 0f) {
@@ -131,7 +132,7 @@ public class Object_Character : MonoBehaviour, IDamageable {
         else {
             applied.FinalDmg = 0f;
         }
-        if (applied.FinalDmg > 0f) {
+        if (applied.FinalDmg > 0f|| absorb > 0f) {
             applied.ApplyOnHit();
         }
         return applied;

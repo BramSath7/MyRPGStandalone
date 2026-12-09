@@ -5,19 +5,32 @@ public class Unit_Stat {
     public Dictionary<string, GameStat> Stats = new();
     public event System.Action OnDerivedRecalc;
     public void InitBase(BaseStat savedBase, BaseStat jobMulti = null) {
-        SyncStat("Str", () => new GameStat(savedBase.STR) { BaseMulti = jobMulti.STR });
-        SyncStat("Int", () => new GameStat(savedBase.INT) { BaseMulti = jobMulti.INT });
-        SyncStat("Agi", () => new GameStat(savedBase.Agi) { BaseMulti = jobMulti.Agi });
-        SyncStat("Vit", () => new GameStat(savedBase.Vit) { BaseMulti = jobMulti.Vit });
-        //
+        SyncStat("Str", () => new GameStat(savedBase.STR) { BaseMulti = jobMulti?.STR ?? 1f });
+        SyncStat("Int", () => new GameStat(savedBase.INT) { BaseMulti = jobMulti?.INT ?? 1f });
+        SyncStat("Agi", () => new GameStat(savedBase.Agi) { BaseMulti = jobMulti?.Agi ?? 1f });
+        SyncStat("Vit", () => new GameStat(savedBase.Vit) { BaseMulti = jobMulti?.Vit ?? 1f });
+
         SyncStat("Health", () => new GamePoint(0f));
+        SyncStat("Stamina", ()=> new GamePoint(0f));
         SyncStat("Attack", () => new GameStat(0f));
         SyncStat("Speed", () => new GameStat(0f));
-        //
+
         RecalculateDerived();
-        Get<GamePoint>("Health")?.Refresh();
+        Get<GamePoint>("Health")?.Reset();
     }
-    // levelup call
+    public void RecalculateDerived() {
+        float str = GetValue("Str");
+        float intel = GetValue("Int");
+        float agi = GetValue("Agi");
+        float vit = GetValue("Vit");
+
+        UpdateDerivedBase("Health", (str * 10f) + (vit * 15f));
+        UpdateDerivedBase("Stamina", (agi * 1.2f) + (vit * 1.1f));
+        UpdateDerivedBase("Attack", (str * 1.1f) + (intel * 1.1f));
+        UpdateDerivedBase("Speed", 5f +(agi * 0.2f));
+        OnDerivedRecalc?.Invoke();
+    }
+    //
     public void UpdateBaseJob(BaseStat savedBase, BaseStat jobMulti) {
         SetPrimary("Str", savedBase.STR, jobMulti.STR);
         SetPrimary("Int", savedBase.INT, jobMulti.INT);
@@ -38,18 +51,6 @@ public class Unit_Stat {
         stat.BaseMulti = baseMulti;
         stat.Refresh();
     }
-    // levelup / debuff
-    public void RecalculateDerived() {
-        float str = GetValue("Str");
-        float intel = GetValue("Int");
-        float agi = GetValue("Agi");
-        float vit = GetValue("Vit");
-
-        UpdateDerivedBase("Health", (str * 1.1f) + (vit * 1.9f));
-        UpdateDerivedBase("Attack", (str * 1.1f) + (intel * 1.9f));
-        UpdateDerivedBase("Speed", 5f +(agi * 0.2f));
-        OnDerivedRecalc?.Invoke();
-    }
     public void AddMod(string key, PointModifier mod) {
         var stat = Get(key);
         if (stat == null) return;
@@ -62,9 +63,7 @@ public class Unit_Stat {
         stat.RemoveModifier(id);
         if (IsPrimary(key)) { RecalculateDerived(); }
     }
-    private bool IsPrimary(string key) => 
-        key == "Str" || key == "Int" || 
-        key == "Agi" || key == "Vit";
+    private bool IsPrimary(string key) => key == "Str" || key == "Int" || key == "Agi" || key == "Vit";
     private void SyncStat(string key, System.Func<GameStat> factory) {
         if (!Has(key)) { Stats[key] = factory(); }
     }
@@ -88,6 +87,13 @@ public class Unit_Stat {
 [System.Serializable]
 public class BaseStat {
     public float STR, INT, Agi, Vit = 1f;
+    public BaseStat() { }
+    public BaseStat(float str, float intelegence, float agility, float vitality) {
+        STR = str;
+        INT = intelegence;
+        Agi = agility;
+        Vit = vitality;
+    }
 }
 public class StickStat {
     public string ID;
