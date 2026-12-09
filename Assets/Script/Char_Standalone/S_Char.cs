@@ -8,7 +8,7 @@ public class Unit {
     public Unit_Stat Stats = new();
     public Unit_Status Status = new();
     public Unit_Buff Buff = new();
-    public Unit_Ability Abilities = new();
+    public Unit_Ability Abilities;
     public bool IsInitialized;
     public bool IsPlayer;
     public bool IsAlive => !Stats.Get<GamePoint>("Health").IsEmpty;
@@ -20,10 +20,21 @@ public class Unit {
     public Vector2 CurrentPos;
     public Vector2 CurrentDir;
     public CharState CurrentState = CharState.Idle;
+    public event System.Action OnStart;
+    public event System.Action OnEnd;
+    public Unit() {
+        Abilities = new(this);
+    }
     //
     public virtual void OnInstance(int level = 1) { }
-    public virtual void OnCombatStart() { IsInitialized = true; }
-    public virtual void OnCombatEnd() { IsInitialized = false; }
+    public virtual void OnCombatStart() {
+        OnStart?.Invoke();
+        IsInitialized = true; 
+    }
+    public virtual void OnCombatEnd() {
+        OnEnd?.Invoke();
+        IsInitialized = false;     
+    }
     public void Update(float dt) {
         if (!IsInitialized) return;
         Stats?.Update(dt);

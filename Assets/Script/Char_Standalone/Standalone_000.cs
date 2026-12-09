@@ -232,7 +232,7 @@ public class Sample_Unit : Unit {
     private void BasicRelease(Ability ability) {
         int combo = ability.Combo.GetCombo();
         hasHitTargetThisSwing = false;
-        LoadedUnit.HandleAnim(CurrentDir, "Basic", combo);
+        LoadedUnit.AnimBody(CurrentDir, "Basic", combo);
         if (combo >= ability.Combo.MaxCombo - 1) {
             Buff_Enhancer.Stack.Add();
             ability.Combo.Reset();
@@ -280,7 +280,7 @@ public class Sample_Unit : Unit {
         if (consumed > 0) {
             Abilities.Spell.Stock.Add(consumed * 2);
         }
-        LoadedUnit.HandleAnim(CurrentDir, "Skill", chargeLevel -1);
+        LoadedUnit.AnimBody(CurrentDir, "Skill", chargeLevel -1);
     }
     private void SkillHitbox(Collider2D other) {
         if (other.TryGetEnemy(this, out var oponent)) {

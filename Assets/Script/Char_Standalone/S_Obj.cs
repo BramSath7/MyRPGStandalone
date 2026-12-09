@@ -4,7 +4,7 @@ using UnityEngine;
 public class Object_Character : MonoBehaviour, IDamageable {
     public Unit Runtime;
     public Rigidbody2D rb;
-    public Animator anim;
+    public Animator animBody;
     public AudioSource walk;
     public AudioSource Ability;
     public Vector2 FaceDir;
@@ -18,7 +18,7 @@ public class Object_Character : MonoBehaviour, IDamageable {
     public float Fixed {  get; set; }
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
-        anim = GetComponent<Animator>();
+        animBody = GetComponent<Animator>();
         walk = GetComponent<AudioSource>();
         Ability = transform.Find("Ability").GetComponent<AudioSource>();
     }
@@ -73,22 +73,24 @@ public class Object_Character : MonoBehaviour, IDamageable {
         } else {
             Runtime.CurrentState = CharState.Idle;
         }
-        HandleAnim(FaceDir);
+        AnimBody(FaceDir);
     }
     //
-    public void HandleAnim(Vector2 newDir, string trigger = null, int comboIndex = -1) {
-        anim.SetFloat("MoveX", newDir.x);
-        anim.SetFloat("MoveY", newDir.y);
-        //
-        anim.SetBool("IsMoving", Runtime.CurrentState == CharState.Moving);
-        anim.SetBool("IsDead", Runtime.CurrentState == CharState.Died);
-        anim.SetBool("IsCasting", Runtime.CurrentState == CharState.Casting);
+    public void AnimBody(Vector2 newDir, string trigger = null, int comboIndex = -1) {
+        animBody.SetFloat("MoveX", newDir.x);
+        animBody.SetFloat("MoveY", newDir.y);
+        animBody.SetBool("IsMoving", Runtime.CurrentState == CharState.Moving);
+        animBody.SetBool("IsDead", Runtime.CurrentState == CharState.Died);
+        animBody.SetBool("IsCasting", Runtime.CurrentState == CharState.Casting);
         if (comboIndex >= 0) {
-            anim.SetInteger("ComboIndex", comboIndex);
+            animBody.SetInteger("ComboIndex", comboIndex);
         }
         if (!string.IsNullOrEmpty(trigger)) {
-            anim?.SetTrigger(trigger);
+            animBody?.SetTrigger(trigger);
         }
+    }
+    public void AnimAbility(AudioClip clip) {
+        Ability.PlayOneShot(clip);
     }
     // 
     public float ApplyDamage(float damage) {
@@ -139,11 +141,26 @@ public class Object_Character : MonoBehaviour, IDamageable {
     }
     public void ApplyBuff(Buff_Inst eff) => Runtime.Buff.Add(eff);
     // Dash 
-    public void ApplyForce(Vector2 dir, float dist) {
+    public void HandleForce(Vector2 dir, float dist) {
         Vector2 newPos = rb.position + dir * dist;
         rb.MovePosition(newPos);
         Runtime.CurrentPos = newPos;
         Runtime.CurrentDir = dir.normalized;
+    }
+    public List<Hitbox_Ability> GetHitboxes(string group, int comboIndex = 0) {
+        if (!colliderMap.TryGetValue(group, out var abObj)) return null;
+        if (comboIndex < 0 || comboIndex >= abObj.Combo.Count) return null;
+
+        return abObj.Combo[comboIndex].Hitboxes;
+    }
+    public List<Hitbox_Ability> GetAllHitboxes(string group) {
+        if (!colliderMap.TryGetValue(group, out var abObj)) return null;
+
+        List<Hitbox_Ability> result = new();
+        for (int i = 0; i < abObj.Combo.Count; i++) {
+            result.AddRange(abObj.Combo[i].Hitboxes);
+        }
+        return result;
     }
 }
 

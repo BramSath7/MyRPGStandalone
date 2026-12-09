@@ -227,5 +227,4 @@ public class Ability_Runtime {
     public float IntervalTimer;
 
     public int CurrentCharge;
-    public Vector2 ScreenDelta;
 }

@@ -10,6 +10,7 @@ public class Ability {
     public Ability_Combo Combo = new();
     public Ability_Charge Charge = new();
     public Ability_Aim Aim = new();
+    public Ability_Object Objs = new();
     public GameStock Stock = new();
     //
     [SerializeReference]
@@ -35,6 +36,11 @@ public class Ability {
     public Obj_Aim AIMHandle;
     #endregion
     #region Events
+    public event System.Action<Ability> OnAttach;
+    public event System.Action<Ability> OnDetach;
+    public event System.Action<Ability> OnCombatStart;
+    public event System.Action<Ability> OnCombatEnd;
+    //
     public event System.Action<Ability> OnBeginCast;
     public event System.Action<Ability> OnRelease;
     public event System.Action<Ability> OnCastStart;
@@ -46,7 +52,27 @@ public class Ability {
     public event System.Action<Ability> OnCooldownStart;
     public event System.Action<Ability> OnCooldownEnd;
     public event System.Action<Ability> OnCancel;
-    //
+
+    public void Attach(Unit owner) {
+        Owner = owner;
+        Owner.OnStart += CombatStart;
+        Owner.OnEnd += CombatEnd;
+        OnAttach?.Invoke(this);
+        if (Owner.IsInitialized) CombatStart();
+    }
+    public void Detach() {
+        if (Owner == null) return;
+        OnDetach?.Invoke(this);
+        Objs.UnbindAll();
+        Owner.OnStart -= CombatStart;
+        Owner.OnEnd -= CombatEnd;
+        Owner = null;
+    }
+    public void CombatStart() => OnCombatStart?.Invoke(this);
+    public void CombatEnd() {
+        Objs.ReleaseAllActive();
+        OnCombatEnd?.Invoke(this);
+    }
     #endregion
     #region Condition
     public bool CheckConditions() {
@@ -185,4 +211,3 @@ public class Ability {
         OnCancel?.Invoke(this);
     }
 }
-//

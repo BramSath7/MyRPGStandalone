@@ -98,7 +98,7 @@ public class Adventurer : Unit {
         int combo = a.Combo.GetCombo();
         switch (combo) {
             case 0:
-                LoadedUnit.HandleAnim(CurrentDir,"Basic");
+                LoadedUnit.AnimBody(CurrentDir,"Basic");
                 break;
         }
     }
