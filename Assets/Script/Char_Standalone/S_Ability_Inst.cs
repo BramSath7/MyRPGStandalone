@@ -7,12 +7,13 @@ public class Ability {
     [System.NonSerialized] public Unit Owner;
     public Level level = new();
     public Ability_Data Data = new();
-    public Ability_Runtime Runtime = new();
     public Ability_Combo Combo = new();
     public Ability_Charge Charge = new();
     public Ability_Aim Aim = new();
-    public Ability_Object Objs = new();
     public GameStock Stock = new();
+    //
+    public Ability_Runtime Runtime = new();
+    public Ability_Object Objs = new();
     //
     [SerializeReference]
     [SubclassSelector]

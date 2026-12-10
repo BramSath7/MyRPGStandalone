@@ -1,8 +1,7 @@
 public enum ObjectiveMode { Continue, Or, And }
 public enum ObjectiveState { Inactive, Active, Completed, Failed }
 public enum CollectionSource { NPC, Market }
-public enum MobElemental
-{
+public enum MobElemental {
     Slime, Foxian,
     Undine,
     Cinderling, Wisper,
@@ -18,3 +17,5 @@ public enum DialogueExpression
     EnterLeft, EnterRight, ExitLeft, ExitRight,
 }
 public enum DialogueBranch { }
+//
+public enum ElementType { Heat, Cold, Life, Death, Physical }

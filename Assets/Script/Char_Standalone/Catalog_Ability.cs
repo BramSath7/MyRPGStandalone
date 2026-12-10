@@ -14,13 +14,15 @@ public class AbilityCatalog {
     public virtual void Init() {
         if (_isInitialized) return;
         _isInitialized = true;
+        
+
+
         Register("Slash", (owner) => {
             var ab = new Ability {
-                Owner = owner,
                 Data = new Ability_Data {
                     Phases = new List<Ability_Phase> {
                         new Ability_Phase {
-                            Hitboxes = owner.LoadedUnit.GetHitboxes("")
+                          
                         }
                     }
                 },
@@ -28,27 +30,28 @@ public class AbilityCatalog {
                     MaxCombo = 3
                 }
             };
-            ab.OnCombatStart += (a) => { };
+            ab.OnCombatStart += (a) => {
+                a.Data.Phases[0].Hitboxes = a.Owner.LoadedUnit.GetHitboxes("");
+            };
             return ab;
         });
         Register("fireball", (owner) => {
             var ab = new Ability{ 
-                Owner = owner, 
                 Data = new Ability_Data { ID = "fireball"},
                 Stock = new GameStock { Max = 1, RechargeTime = 3f }
             };
-            foreach (var p in ab.Data.Phases) {
-                p.Hitboxes = owner.LoadedUnit.GetHitboxes("fireball");
-            }
+            ab.OnCombatStart += (self) => {
+                foreach (var p in ab.Data.Phases) {
+                    p.Hitboxes = owner.LoadedUnit.GetHitboxes("fireball");
+                }
+            };
             ab.OnRelease += (self) => {
                 Debug.Log($"{self.Owner.Name} menembakkan Fireball ke arah {self.AIMDir}!");
             };
             return ab;
         });
-
         Register("dash", (owner) => {
             var ab = new Ability {
-                Owner = owner,
                 Data = new Ability_Data { Duration = 0.2f },
                 Stock = new GameStock { Max = 1, RechargeTime = 5f }
             };
