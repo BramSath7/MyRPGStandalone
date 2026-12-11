@@ -14,24 +14,46 @@ public class AbilityCatalog {
     public virtual void Init() {
         if (_isInitialized) return;
         _isInitialized = true;
-        
-
-
         Register("Slash", () => {
             var ab = new Ability {
                 Data = new Ability_Data {
                     Phases = new List<Ability_Phase> {
-                        new Ability_Phase {
-                          Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_1"),
-
-                        }
-                    }
+                        new Ability_Phase { Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_1"), }
+                    },
                 },
                 Combo = new Ability_Combo { MaxCombo = 3 }
+            };
+            ab.OnAttach += (a) => {
+                a.Data.Element = a.Owner.Element;
+            };
+            System.Action<Collider2D> hitboxListener = (other) => {
+                if (other.TryGetEnemy(ab.Owner, out var enemy)) {
+                    var context = new Context_Damage {
+                        Attacker = ab.Owner,
+                        Target = enemy,
+                        BaseDamage = ab.Owner.Stats.Get("Attack").Value * 1.5f,
+                    };
+                    ab.Owner.CalcDmg(context);
+                }
             };
             ab.OnCombatStart += (self) => {
                 if (self.Owner?.LoadedUnit != null && self.Data.Phases.Count>0)
                     self.Data.Phases[0].Hitboxes = self.Owner.LoadedUnit.GetHitboxes("");
+                foreach (var phase in self.Data.Phases) {
+                    foreach (var hb in phase.Hitboxes) {
+                        hb.OnHit += hitboxListener;
+                    }
+                }
+            };
+            ab.OnCombatEnd += (self) => {
+                foreach (var phase in self.Data.Phases) {
+                    foreach (var hb in phase.Hitboxes) {
+                        hb.OnHit -= hitboxListener;
+                    }
+                }
+            };
+            ab.OnRelease += (self) => {
+                self.Owner.LoadedUnit.AnimBody(self.Owner.CurrentDir, "Slash");
             };
             return ab;
         });
@@ -41,7 +63,7 @@ public class AbilityCatalog {
                 Stock = new GameStock { Max = 1, RechargeTime = 3f }
             };
             ab.OnCombatStart += (self) => {
-                foreach (var p in ab.Data.Phases) {
+                foreach (var p in self.Data.Phases) {
                     p.Hitboxes = self.Owner.LoadedUnit.GetHitboxes("fireball");
                 }
             };

@@ -5,6 +5,7 @@ using UnityEngine;
 public class Unit {
     public string Name;
     public Level LevelProgress = new();
+    public ElementType Element;
     public Unit_Stat Stats = new();
     public Unit_Status Status = new();
     public Unit_Buff Buff = new();

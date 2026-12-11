@@ -15,27 +15,36 @@ public interface IDamageable {
     float ApplyDamage(float damage);
     Context_Damage HandleDamage(Context_Damage ctx);
 }
-public enum AbilityType { Passive, Basic, Skill, Spell, Ultimate, Additional, FollowUp, Counter }
-public enum DamageType { Physical, Fire, Ice, Earth, Lightning, Light, Dark }
+
 public class Context_Damage {
     public Unit Attacker;
     public IDamageable Target;
+    //
+    public ActionType ActionType;
+    public DamageType DamageType;
+    public ElementType Element;
     public string Source;
-    public DamageType Type;
+    //
     public float BaseDamage;
-    public bool IsCrit;
+    public float ElementalMulti = 1f;
+    public float BonusMulti = 1f;
+    public float CritMulti = 1.5f;
+    public float FinalMulti = 1f;
+    // Flag
+    public bool CritCheck;
     public bool IgnoreShield;
     public bool DEFPen;
-    public float FinalDmg = 0f;
+    public bool TrueCheck;
+    // Loop 
     public bool Additional = false;
     public int Depth;
+    // 
+    public float RawDamage => BaseDamage * ElementalMulti * BonusMulti * (CritCheck ? CritMulti : 1.5f) * FinalMulti;
+    public float FinalDmg = 0f;
 }
 public interface IHealable {
     bool IsPlayer { get; }
     void ApplyHeal(float heal);
-}
-public interface IBuffHolder
-{
 }
 public interface IBuffable {
     bool IsPlayer { get; }

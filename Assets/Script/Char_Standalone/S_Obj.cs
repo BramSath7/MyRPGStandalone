@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Object_Character : MonoBehaviour, IDamageable {
+public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
     public Unit Runtime;
     public Rigidbody2D rb;
     public Animator animBody;
@@ -9,6 +9,10 @@ public class Object_Character : MonoBehaviour, IDamageable {
     public AudioSource Ability;
     public Vector2 FaceDir;
     public Vector2 InputDir;
+    Vector2 ITargetable.Position => transform.position;
+    bool ITargetable.IsValid => gameObject.activeSelf;
+    bool IDamageable.IsPlayer => Runtime?.IsPlayer ?? false;
+    bool IDamageable.IsDead => !Runtime.IsAlive;
     public bool IsPlayer => Runtime?.IsPlayer ?? false;
     public bool IsDead => !Runtime.IsAlive; 
     public List<AbilityObj> abilityObjs;
@@ -112,7 +116,7 @@ public class Object_Character : MonoBehaviour, IDamageable {
             Runtime.ApplyBlocked(applied);
             return applied;
         }
-        float incomingDmg = applied.BaseDamage;
+        float incomingDmg = applied.RawDamage;
         if (!applied.DEFPen) {
             var defStat = Runtime.Stats.Get("DEF");
             float defValue = defStat != null ? Mathf.Max(0f, defStat.Value) : 0f;

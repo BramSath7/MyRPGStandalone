@@ -20,7 +20,7 @@ public static class S_Helper_Calc {
                 Attacker = owner,
                 Target = ctx.Target,
                 Source = "BonusHit",
-                Type = DamageType.Lightning,
+                Element = owner.Element,
                 BaseDamage = valueRate,
                 Additional = true,
                 Depth = ctx.Depth + 1
@@ -36,7 +36,7 @@ public static class S_Helper_Calc {
                 Attacker = owner,
                 Target = ctx.Attacker.LoadedUnit,
                 Source = "Reflect",
-                Type = DamageType.Dark,
+                Element = owner.Element,
                 BaseDamage = ctx.FinalDmg * rate,
                 Additional = true,
                 Depth = ctx.Depth + 1

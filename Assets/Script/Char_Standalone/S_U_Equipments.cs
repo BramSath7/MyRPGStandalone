@@ -1,8 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
+[System.Serializable]
+public class Unit_Equip {
+    public Dictionary<EquipType, S_Equip> equip;
+    public void Add(EquipType type, S_Equip equip, Unit owner) {
 
-public class S_U_Equipments {
-    public Dictionary<EquipType,S_Equip> equip;
+    }
+    public void Remove(EquipType type) {
+
+    }
 }
 
 public enum EquipType { 
@@ -10,13 +16,13 @@ public enum EquipType {
 }
 public enum EqupHead { }
 
+[System.Serializable]
 public class S_Equip {
     public EquipType Type;
-    public void OnAttach() {
-
-    }
-    public void OnDetach()
-    {
-
-    }
+    [System.NonSerialized] public Unit Owner;
+    public S_Equip(Unit owner) => Owner = owner;
+    public event System.Action<S_Equip> OnCombatStart;
+    public event System.Action<S_Equip> OnCombatEnd;
+    public void Start() => OnCombatStart?.Invoke(this);
+    public void End() => OnCombatEnd?.Invoke(this);
 }

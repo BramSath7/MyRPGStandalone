@@ -82,7 +82,7 @@ public class Sample_Unit : Unit {
                     Attacker = this,
                     Target = ctx.Target,
                     Source = "BonusBuff",
-                    Type = ctx.Type,
+                    DamageType = ctx.DamageType,
                     BaseDamage = ctx.FinalDmg * 0.25f,
                     Additional = true
                 };
@@ -93,9 +93,10 @@ public class Sample_Unit : Unit {
             shockEffect = ctx => {
                 float bonusDmg = (Stats.Get("Attack").Value * 0.2f) + (Buff_Enhancer.Stack.Current * 0.1f);
                 CalcDmg(new Context_Damage {
+                    Attacker = this,
                     Target = ctx.Target,
                     Source = "BonusHit",
-                    Type = DamageType.Dark,
+                    Element = this.Element,
                     BaseDamage = bonusDmg,
                     Additional = true
                 });
@@ -246,7 +247,7 @@ public class Sample_Unit : Unit {
     private void BasicHitbox(Collider2D other) {
         if (!other.TryGetEnemy(this, out var opponent)) return;
         var ctx = new Context_Damage() {
-            Target = opponent, Source = "Basic", Type = DamageType.Lightning,
+            Target = opponent, Source = "Basic", Element = this.Element,
             BaseDamage = Stats.Get("Attack").Value
         };
         // pasti additional

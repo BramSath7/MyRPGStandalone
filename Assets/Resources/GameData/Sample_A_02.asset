@@ -20,7 +20,36 @@ MonoBehaviour:
   Cooldown: 1
   LoopCombo: 0
   ComboResetTime: 1.5
-  Combos: []
+  Combos:
+  - stepName: 
+    Aim:
+      AimID: 
+      MinRange: 0
+      MaxRange: 0
+      HandleRadius: 0
+      AutoLockNearest: 0
+    Charge:
+      CanCharge: 0
+      LevelCharge: 0
+      MinChargeTime: 0
+      MaxChargeTime: 0
+      AutoReleaseOnMax: 0
+      AllowCancel: 0
+    PhaseWithEffect:
+    - Phase: 6
+      Effects:
+      - rid: 5314195044078190680
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5314195044078190680
+      type: {class: ProjEffectConfig, ns: , asm: Assembly-CSharp}
+      data:
+        ProjKey: mainProj
+        ProjID: 
+        ProjInit: 3
+        ProjLimit: 10
+        Speed: 10
+        RadiusByOwnerSpeed: 0
+        MaxRadius: 15
+        DamageMultiplier: 1
