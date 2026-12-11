@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86b943929719a964e86b67ec27d2f377, type: 3}
+  m_Name: Sample_A_01
+  m_EditorClassIdentifier: Assembly-CSharp::Module_Ability
+  AbilityID: 
+  AbilityName: 
+  MaxLevel: 1
+  CastTime: 0
+  Duration: 0
+  Element: 4
+  MaxStock: 1
+  RechargeTime: 0
+  CanChannel: 0
+  MaxChannelTime: 0
+  MaxChannelLevel: 0
+  Phases: []
+  minRangeAim: 0
+  maxRangeAim: 0
+  LockTarget: 0
+  Costs: []
+  Conditions: []
+  references:
+    version: 2
+    RefIds: []

@@ -30,16 +30,14 @@ public class Context_Damage {
     public bool Additional = false;
     public int Depth;
 }
-public interface IHealable
-{
+public interface IHealable {
     bool IsPlayer { get; }
     void ApplyHeal(float heal);
 }
 public interface IBuffHolder
 {
 }
-public interface IBuffable
-{
+public interface IBuffable {
     bool IsPlayer { get; }
     void ApplyBuff(Buff_Inst inst);
 }

@@ -139,7 +139,7 @@ public class Object_Character : MonoBehaviour, IDamageable {
         }
         return applied;
     }
-    public void ApplyBuff(Buff_Inst eff) => Runtime.Buff.Add(eff);
+    public void ApplyBuff(Buff_Inst eff) => Runtime.HandleBuff(eff);
     // Dash 
     public void HandleForce(Vector2 dir, float dist) {
         Vector2 newPos = rb.position + dir * dist;
@@ -169,7 +169,6 @@ public class AbilityObj {
     public string Group;
     public List<Obj_Hitboxes> Combo = new();
     public Obj_Aim AIM;
-    public S_Obj_Wave Wave;
 }
 [System.Serializable]
 public class Obj_Hitboxes {

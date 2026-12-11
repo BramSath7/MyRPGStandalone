@@ -3,7 +3,6 @@ using UnityEngine;
 public class Sample_Unit : Unit {
     [Header("Extra Signature")]
     private Object_Pool<Ability_Proj> spellProjs;
-    private Object_Pool<S_Obj_Mob> mobPools;
     private GameObject turretObj;
     private S_Obj_Armanent activeTurret;
     private S_Obj_Wave Wave;
@@ -105,7 +104,7 @@ public class Sample_Unit : Unit {
 
         #endregion 
         #region Enhancer
-        Buff_Enhancer = new(this, "Enhancer");
+        Buff_Enhancer = new("Enhancer");
         Buff_Enhancer.Stack.Max = 50;
         Buff_Enhancer.OnAdd += e => {
             updateAttackMod(e.Stack.Current);
@@ -124,14 +123,14 @@ public class Sample_Unit : Unit {
         };
         #endregion
         #region Shock
-        Buff_ElectricWorm = new(this, "ElectricWorm", interval: 1f);
+        Buff_ElectricWorm = new("ElectricWorm", interval: 1f);
         Buff_ElectricWorm.OnTrigger += e => { 
             if (IsAlive) {
                 float healAmount = 5f * Syntesis.Current;
                 Health.Regen(healAmount);
             }
         };
-        Buff_ElectricShock = new(this, "ElectricShock", interval: 2f);
+        Buff_ElectricShock = new("ElectricShock", interval: 2f);
         Buff_ElectricShock.OnTrigger += e => {
             if (Abilities.Ultimate.TryPayCosts()) {
                 ElectricShock();
@@ -156,45 +155,45 @@ public class Sample_Unit : Unit {
         Buff_ElectricShock.SetActive(false);
         Buff_ElectricWorm.SetActive(true);
         #endregion
-        Buff.Add(Buff_Enhancer);
-        Buff.Add(Buff_ElectricShock);
-        Buff.Add(Buff_ElectricWorm);
+        this.HandleBuff(Buff_Enhancer);
+        this.HandleBuff(Buff_ElectricShock);
+        this.HandleBuff(Buff_ElectricWorm);
     }
     public override void OnCombatStart() {
         Abilities.Basic.OnRelease += BasicRelease;
         Abilities.Basic.SetupPhase(new List<Ability_Phase> {
             new Ability_Phase { Animation = "Basic",
                 Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_1"),
-                Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes },
+                Hitboxes = Abilities.Basic.BindObj.Combo[0].Hitboxes },
             new Ability_Phase { Animation = "Basic",
                 Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_2"),
-                Hitboxes = LoadedUnit.abilityObjs[0].Combo[1].Hitboxes }
+                Hitboxes = Abilities.Basic.BindObj.Combo[1].Hitboxes }
         }, HandleBasicHitbox);
         //
         RageBasic.OnRelease += BasicRelease;
         RageBasic.SetupPhase(new List<Ability_Phase> { 
             new Ability_Phase { Animation = "Basic",
-                Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes }
+                Hitboxes = RageBasic.BindObj.Combo[0].Hitboxes }
         }, HandleBasicHitbox);
         //
         Abilities.Skill.Data.Phases = new List<Ability_Phase> {
             new Ability_Phase { Animation = "Skill",
-                Hitboxes = LoadedUnit.abilityObjs[2].Combo[0].Hitboxes }
+                Hitboxes = Abilities.Skill.BindObj.Combo[0].Hitboxes }
         };
         Abilities.Skill.OnRelease += SkillRelease;
         foreach (var hb in Abilities.Skill.Data.Phases[0].Hitboxes) {
             hb.OnHit += SkillHitbox;
         }
         //
-        Abilities.Spell.AIMHandle = LoadedUnit.abilityObjs[3].AIM;
-        Abilities.Spell.AIMHandle.Binding(this);
+        Abilities.Spell.Aim.Handle = Abilities.Spell.BindObj.AIM;
+        Abilities.Spell.Aim.Handle.Binding(this);
         Abilities.Spell.OnRelease += SpellRelease;
 
-        ElectricSpell.AIMHandle = LoadedUnit.abilityObjs[3].AIM;
-        ElectricSpell.AIMHandle.Binding(this);
+        ElectricSpell.Aim.Handle = ElectricSpell.BindObj.AIM;
+        ElectricSpell.Aim.Handle.Binding(this);
         ElectricSpell.OnRelease += SpellRelease;
         //
-        Wave = LoadedUnit.abilityObjs[4].Wave;
+        Wave = Abilities.Ultimate.BindObj.Wave;
         Wave.OnWaveHit += UltimateHitbox;
         Abilities.Ultimate.OnRelease += UltimateRelease;
         //
@@ -297,14 +296,14 @@ public class Sample_Unit : Unit {
             return;
         }
         if (!activeTurret.IsAlive()) {
-            activeTurret = turretObj.SummonTurret(this, ability.AIMHandle.LockedPos, 150f, 
+            activeTurret = turretObj.SummonTurret(this, ability.Aim.Handle.LockedPos, 150f, 
                 (t) => { if (activeTurret == t) activeTurret = null; },
                 () => { Syntesis.Regen(1f); });
         }
-        else { activeTurret.FireFromAIM(ability.AIMHandle, Stats.Get("Attack").Value * 1.5f); }
+        else { activeTurret.FireFromAIM(ability.Aim.Handle, Stats.Get("Attack").Value * 1.5f); }
         if (ability.Stock.HasEnough(5)) {
             if (ability.TryPayCosts()) {
-                spellProjs.SpawnFromAIM(CurrentPos, ability.AIMHandle, 5f, ProjHitbox);
+                spellProjs.SpawnFromAIM(CurrentPos, ability.Aim.Handle, 5f, ProjHitbox);
             }
         }
     }

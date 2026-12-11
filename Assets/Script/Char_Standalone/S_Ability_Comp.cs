@@ -11,7 +11,6 @@ public class Ability_Data {
     public string Desc = "TestDesc";
     public ElementType Element;
     [Header("Timing")]
-    public float Cooldown = 0f;
     public float CastTime = 0f;
     public float Duration = 0f;
     public float Interval  = 0f;
@@ -44,7 +43,7 @@ public class Ability_Combo {
     public bool LoopCombo = false;
     public bool AutoCombo = false;
     //
-    public int Current { get; private set; } = 0;
+    public int Current = 0;
     public int? ForcedCombo { get; private set; } = null;
     public float Timer { get; private set; } = 0f;
     //
@@ -170,7 +169,6 @@ public class Ability_Runtime {
     public bool IsActive;
     public bool IsCharging;
 
-    public float CooldownTimer;
     public float CastTimer;
     public float DurationTimer;
     public float IntervalTimer;

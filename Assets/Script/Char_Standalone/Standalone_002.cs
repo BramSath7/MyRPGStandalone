@@ -17,7 +17,6 @@ public class ChainLord : Unit {
     public Ability AuraBlast;   // Basic > Spell > Ultimate 
     public Ability StepStrike;  // Skill > Skill > Basic 
     //
-    public Unit_Chain Chain;
     public override void OnInstance(int level = 1) {
         Name = "002_ChainMaster";
         LevelProgress.SetLevel(level);

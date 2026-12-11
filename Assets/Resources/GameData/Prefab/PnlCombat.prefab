@@ -1900,43 +1900,29 @@ MonoBehaviour:
   runtime:
     Name: 
     LevelProgress:
-      CurrentLevel: 1
       MaxLevel: 100
-      CurrentExp: 0
     Status:
       CurrentState: 0
       CurrentCC: 0
     Abilities:
       Basic:
+        level:
+          MaxLevel: 100
         Data:
           ID: 
           Name: 
           Desc: TestDesc
-          Cooldown: 0
+          Element: 0
           CastTime: 0
           Duration: 0
           Interval: 0
           Phases: []
-        Runtime:
-          Level:
-            CurrentLevel: 1
-            MaxLevel: 100
-            CurrentExp: 0
-          Holding: 0
-          IsCasting: 0
-          IsActive: 0
-          IsCharging: 0
-          CooldownTimer: 0
-          CastTimer: 0
-          DurationTimer: 0
-          IntervalTimer: 0
-          CurrentCharge: 0
-          ScreenDelta: {x: 0, y: 0}
         Combo:
           MaxCombo: 1
           ComboWindow: -1
           LoopCombo: 0
           AutoCombo: 0
+          Current: 0
         Charge:
           Enabled: 0
           MaxLevel: 3
@@ -1957,39 +1943,37 @@ MonoBehaviour:
           RechargeTime: 0
           RemoveOnEmpty: 0
           RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
         Costs: []
         Conditions: []
         AIMHandle: {fileID: 0}
       Skill:
+        level:
+          MaxLevel: 100
         Data:
           ID: 
           Name: 
           Desc: TestDesc
-          Cooldown: 0
+          Element: 0
           CastTime: 0
           Duration: 0
           Interval: 0
           Phases: []
-        Runtime:
-          Level:
-            CurrentLevel: 1
-            MaxLevel: 100
-            CurrentExp: 0
-          Holding: 0
-          IsCasting: 0
-          IsActive: 0
-          IsCharging: 0
-          CooldownTimer: 0
-          CastTimer: 0
-          DurationTimer: 0
-          IntervalTimer: 0
-          CurrentCharge: 0
-          ScreenDelta: {x: 0, y: 0}
         Combo:
           MaxCombo: 1
           ComboWindow: -1
           LoopCombo: 0
           AutoCombo: 0
+          Current: 0
         Charge:
           Enabled: 0
           MaxLevel: 3
@@ -2010,39 +1994,37 @@ MonoBehaviour:
           RechargeTime: 0
           RemoveOnEmpty: 0
           RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
         Costs: []
         Conditions: []
         AIMHandle: {fileID: 0}
       Spell:
+        level:
+          MaxLevel: 100
         Data:
           ID: 
           Name: 
           Desc: TestDesc
-          Cooldown: 0
+          Element: 0
           CastTime: 0
           Duration: 0
           Interval: 0
           Phases: []
-        Runtime:
-          Level:
-            CurrentLevel: 1
-            MaxLevel: 100
-            CurrentExp: 0
-          Holding: 0
-          IsCasting: 0
-          IsActive: 0
-          IsCharging: 0
-          CooldownTimer: 0
-          CastTimer: 0
-          DurationTimer: 0
-          IntervalTimer: 0
-          CurrentCharge: 0
-          ScreenDelta: {x: 0, y: 0}
         Combo:
           MaxCombo: 1
           ComboWindow: -1
           LoopCombo: 0
           AutoCombo: 0
+          Current: 0
         Charge:
           Enabled: 0
           MaxLevel: 3
@@ -2063,39 +2045,37 @@ MonoBehaviour:
           RechargeTime: 0
           RemoveOnEmpty: 0
           RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
         Costs: []
         Conditions: []
         AIMHandle: {fileID: 0}
       Ultimate:
+        level:
+          MaxLevel: 100
         Data:
           ID: 
           Name: 
           Desc: TestDesc
-          Cooldown: 0
+          Element: 0
           CastTime: 0
           Duration: 0
           Interval: 0
           Phases: []
-        Runtime:
-          Level:
-            CurrentLevel: 1
-            MaxLevel: 100
-            CurrentExp: 0
-          Holding: 0
-          IsCasting: 0
-          IsActive: 0
-          IsCharging: 0
-          CooldownTimer: 0
-          CastTimer: 0
-          DurationTimer: 0
-          IntervalTimer: 0
-          CurrentCharge: 0
-          ScreenDelta: {x: 0, y: 0}
         Combo:
           MaxCombo: 1
           ComboWindow: -1
           LoopCombo: 0
           AutoCombo: 0
+          Current: 0
         Charge:
           Enabled: 0
           MaxLevel: 3
@@ -2116,39 +2096,37 @@ MonoBehaviour:
           RechargeTime: 0
           RemoveOnEmpty: 0
           RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
         Costs: []
         Conditions: []
         AIMHandle: {fileID: 0}
       OverrideBasic:
+        level:
+          MaxLevel: 100
         Data:
           ID: 
           Name: 
           Desc: TestDesc
-          Cooldown: 0
+          Element: 0
           CastTime: 0
           Duration: 0
           Interval: 0
           Phases: []
-        Runtime:
-          Level:
-            CurrentLevel: 1
-            MaxLevel: 100
-            CurrentExp: 0
-          Holding: 0
-          IsCasting: 0
-          IsActive: 0
-          IsCharging: 0
-          CooldownTimer: 0
-          CastTimer: 0
-          DurationTimer: 0
-          IntervalTimer: 0
-          CurrentCharge: 0
-          ScreenDelta: {x: 0, y: 0}
         Combo:
           MaxCombo: 1
           ComboWindow: -1
           LoopCombo: 0
           AutoCombo: 0
+          Current: 0
         Charge:
           Enabled: 0
           MaxLevel: 3
@@ -2169,39 +2147,37 @@ MonoBehaviour:
           RechargeTime: 0
           RemoveOnEmpty: 0
           RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
         Costs: []
         Conditions: []
         AIMHandle: {fileID: 0}
       OverrideSkill:
+        level:
+          MaxLevel: 100
         Data:
           ID: 
           Name: 
           Desc: TestDesc
-          Cooldown: 0
+          Element: 0
           CastTime: 0
           Duration: 0
           Interval: 0
           Phases: []
-        Runtime:
-          Level:
-            CurrentLevel: 1
-            MaxLevel: 100
-            CurrentExp: 0
-          Holding: 0
-          IsCasting: 0
-          IsActive: 0
-          IsCharging: 0
-          CooldownTimer: 0
-          CastTimer: 0
-          DurationTimer: 0
-          IntervalTimer: 0
-          CurrentCharge: 0
-          ScreenDelta: {x: 0, y: 0}
         Combo:
           MaxCombo: 1
           ComboWindow: -1
           LoopCombo: 0
           AutoCombo: 0
+          Current: 0
         Charge:
           Enabled: 0
           MaxLevel: 3
@@ -2222,39 +2198,37 @@ MonoBehaviour:
           RechargeTime: 0
           RemoveOnEmpty: 0
           RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
         Costs: []
         Conditions: []
         AIMHandle: {fileID: 0}
       OverrideSpell:
+        level:
+          MaxLevel: 100
         Data:
           ID: 
           Name: 
           Desc: TestDesc
-          Cooldown: 0
+          Element: 0
           CastTime: 0
           Duration: 0
           Interval: 0
           Phases: []
-        Runtime:
-          Level:
-            CurrentLevel: 1
-            MaxLevel: 100
-            CurrentExp: 0
-          Holding: 0
-          IsCasting: 0
-          IsActive: 0
-          IsCharging: 0
-          CooldownTimer: 0
-          CastTimer: 0
-          DurationTimer: 0
-          IntervalTimer: 0
-          CurrentCharge: 0
-          ScreenDelta: {x: 0, y: 0}
         Combo:
           MaxCombo: 1
           ComboWindow: -1
           LoopCombo: 0
           AutoCombo: 0
+          Current: 0
         Charge:
           Enabled: 0
           MaxLevel: 3
@@ -2275,39 +2249,37 @@ MonoBehaviour:
           RechargeTime: 0
           RemoveOnEmpty: 0
           RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
         Costs: []
         Conditions: []
         AIMHandle: {fileID: 0}
       OverrideUltimate:
+        level:
+          MaxLevel: 100
         Data:
           ID: 
           Name: 
           Desc: TestDesc
-          Cooldown: 0
+          Element: 0
           CastTime: 0
           Duration: 0
           Interval: 0
           Phases: []
-        Runtime:
-          Level:
-            CurrentLevel: 1
-            MaxLevel: 100
-            CurrentExp: 0
-          Holding: 0
-          IsCasting: 0
-          IsActive: 0
-          IsCharging: 0
-          CooldownTimer: 0
-          CastTimer: 0
-          DurationTimer: 0
-          IntervalTimer: 0
-          CurrentCharge: 0
-          ScreenDelta: {x: 0, y: 0}
         Combo:
           MaxCombo: 1
           ComboWindow: -1
           LoopCombo: 0
           AutoCombo: 0
+          Current: 0
         Charge:
           Enabled: 0
           MaxLevel: 3
@@ -2328,26 +2300,21 @@ MonoBehaviour:
           RechargeTime: 0
           RemoveOnEmpty: 0
           RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
         Costs: []
         Conditions: []
         AIMHandle: {fileID: 0}
-      abilities: []
       activeSlot: []
-    Health:
-      BaseFlat: 0
-      BaseMulti: 1
-      Minimal: 0
-      Current: 0
-      Corrupt: 0
-    Energy:
-      BaseFlat: 0
-      BaseMulti: 1
-      Minimal: 0
-      Current: 0
-      Corrupt: 0
-    Attack:
-      BaseFlat: 0
-      BaseMulti: 1
+      MaxActiveSlots: 3
     IsInitialized: 0
     IsPlayer: 0
     IsAI: 0
@@ -3186,35 +3153,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    level:
+      MaxLevel: 100
     Data:
       ID: 
       Name: 
       Desc: TestDesc
-      Cooldown: 0
+      Element: 0
       CastTime: 0
       Duration: 0
       Interval: 0
       Phases: []
-    Runtime:
-      Level:
-        CurrentLevel: 1
-        MaxLevel: 100
-        CurrentExp: 0
-      Holding: 0
-      IsCasting: 0
-      IsActive: 0
-      IsCharging: 0
-      CooldownTimer: 0
-      CastTimer: 0
-      DurationTimer: 0
-      IntervalTimer: 0
-      CurrentCharge: 0
-      ScreenDelta: {x: 0, y: 0}
     Combo:
       MaxCombo: 1
       ComboWindow: -1
       LoopCombo: 0
       AutoCombo: 0
+      Current: 0
     Charge:
       Enabled: 0
       MaxLevel: 3
@@ -3235,11 +3190,23 @@ MonoBehaviour:
       RechargeTime: 0
       RemoveOnEmpty: 0
       RefreshOnApply: 0
+      Current: 0
+    Runtime:
+      Holding: 0
+      IsCasting: 0
+      IsActive: 0
+      IsCharging: 0
+      CastTimer: 0
+      DurationTimer: 0
+      IntervalTimer: 0
+      CurrentCharge: 0
     Costs: []
     Conditions: []
     AIMHandle: {fileID: 0}
   Icon: {fileID: 5666910132186036155}
   cooldown: {fileID: 8999620884865038458}
+  chargeText: {fileID: 0}
+  cooldownFill: {fileID: 0}
   canvasGroup: {fileID: 0}
   dragRadius: 50
   dragHandle: {fileID: 911413517911080068}
@@ -3476,35 +3443,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    level:
+      MaxLevel: 100
     Data:
       ID: 
       Name: 
       Desc: TestDesc
-      Cooldown: 0
+      Element: 0
       CastTime: 0
       Duration: 0
       Interval: 0
       Phases: []
-    Runtime:
-      Level:
-        CurrentLevel: 1
-        MaxLevel: 100
-        CurrentExp: 0
-      Holding: 0
-      IsCasting: 0
-      IsActive: 0
-      IsCharging: 0
-      CooldownTimer: 0
-      CastTimer: 0
-      DurationTimer: 0
-      IntervalTimer: 0
-      CurrentCharge: 0
-      ScreenDelta: {x: 0, y: 0}
     Combo:
       MaxCombo: 1
       ComboWindow: -1
       LoopCombo: 0
       AutoCombo: 0
+      Current: 0
     Charge:
       Enabled: 0
       MaxLevel: 3
@@ -3525,11 +3480,23 @@ MonoBehaviour:
       RechargeTime: 0
       RemoveOnEmpty: 0
       RefreshOnApply: 0
+      Current: 0
+    Runtime:
+      Holding: 0
+      IsCasting: 0
+      IsActive: 0
+      IsCharging: 0
+      CastTimer: 0
+      DurationTimer: 0
+      IntervalTimer: 0
+      CurrentCharge: 0
     Costs: []
     Conditions: []
     AIMHandle: {fileID: 0}
   Icon: {fileID: 5353381411964219119}
   cooldown: {fileID: 386772322653812661}
+  chargeText: {fileID: 0}
+  cooldownFill: {fileID: 0}
   canvasGroup: {fileID: 0}
   dragRadius: 50
   dragHandle: {fileID: 7871365233525757607}
@@ -4405,35 +4372,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    level:
+      MaxLevel: 100
     Data:
       ID: 
       Name: 
       Desc: TestDesc
-      Cooldown: 0
+      Element: 0
       CastTime: 0
       Duration: 0
       Interval: 0
       Phases: []
-    Runtime:
-      Level:
-        CurrentLevel: 1
-        MaxLevel: 100
-        CurrentExp: 0
-      Holding: 0
-      IsCasting: 0
-      IsActive: 0
-      IsCharging: 0
-      CooldownTimer: 0
-      CastTimer: 0
-      DurationTimer: 0
-      IntervalTimer: 0
-      CurrentCharge: 0
-      ScreenDelta: {x: 0, y: 0}
     Combo:
       MaxCombo: 1
       ComboWindow: -1
       LoopCombo: 0
       AutoCombo: 0
+      Current: 0
     Charge:
       Enabled: 0
       MaxLevel: 3
@@ -4454,11 +4409,23 @@ MonoBehaviour:
       RechargeTime: 0
       RemoveOnEmpty: 0
       RefreshOnApply: 0
+      Current: 0
+    Runtime:
+      Holding: 0
+      IsCasting: 0
+      IsActive: 0
+      IsCharging: 0
+      CastTimer: 0
+      DurationTimer: 0
+      IntervalTimer: 0
+      CurrentCharge: 0
     Costs: []
     Conditions: []
     AIMHandle: {fileID: 0}
   Icon: {fileID: 8148862991554021776}
   cooldown: {fileID: 859514631800358108}
+  chargeText: {fileID: 0}
+  cooldownFill: {fileID: 0}
   canvasGroup: {fileID: 0}
   dragRadius: 50
   dragHandle: {fileID: 1231811336993891672}
@@ -5044,35 +5011,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    level:
+      MaxLevel: 100
     Data:
       ID: 
       Name: 
       Desc: TestDesc
-      Cooldown: 0
+      Element: 0
       CastTime: 0
       Duration: 0
       Interval: 0
       Phases: []
-    Runtime:
-      Level:
-        CurrentLevel: 1
-        MaxLevel: 100
-        CurrentExp: 0
-      Holding: 0
-      IsCasting: 0
-      IsActive: 0
-      IsCharging: 0
-      CooldownTimer: 0
-      CastTimer: 0
-      DurationTimer: 0
-      IntervalTimer: 0
-      CurrentCharge: 0
-      ScreenDelta: {x: 0, y: 0}
     Combo:
       MaxCombo: 1
       ComboWindow: -1
       LoopCombo: 0
       AutoCombo: 0
+      Current: 0
     Charge:
       Enabled: 0
       MaxLevel: 3
@@ -5093,11 +5048,23 @@ MonoBehaviour:
       RechargeTime: 0
       RemoveOnEmpty: 0
       RefreshOnApply: 0
+      Current: 0
+    Runtime:
+      Holding: 0
+      IsCasting: 0
+      IsActive: 0
+      IsCharging: 0
+      CastTimer: 0
+      DurationTimer: 0
+      IntervalTimer: 0
+      CurrentCharge: 0
     Costs: []
     Conditions: []
     AIMHandle: {fileID: 0}
   Icon: {fileID: 3968908923150993501}
   cooldown: {fileID: 1910561563923099019}
+  chargeText: {fileID: 0}
+  cooldownFill: {fileID: 0}
   canvasGroup: {fileID: 0}
   dragRadius: 50
   dragHandle: {fileID: 4571751078727381297}
@@ -5428,35 +5395,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    level:
+      MaxLevel: 100
     Data:
       ID: 
       Name: 
       Desc: TestDesc
-      Cooldown: 0
+      Element: 0
       CastTime: 0
       Duration: 0
       Interval: 0
       Phases: []
-    Runtime:
-      Level:
-        CurrentLevel: 1
-        MaxLevel: 100
-        CurrentExp: 0
-      Holding: 0
-      IsCasting: 0
-      IsActive: 0
-      IsCharging: 0
-      CooldownTimer: 0
-      CastTimer: 0
-      DurationTimer: 0
-      IntervalTimer: 0
-      CurrentCharge: 0
-      ScreenDelta: {x: 0, y: 0}
     Combo:
       MaxCombo: 1
       ComboWindow: -1
       LoopCombo: 0
       AutoCombo: 0
+      Current: 0
     Charge:
       Enabled: 0
       MaxLevel: 3
@@ -5477,11 +5432,23 @@ MonoBehaviour:
       RechargeTime: 0
       RemoveOnEmpty: 0
       RefreshOnApply: 0
+      Current: 0
+    Runtime:
+      Holding: 0
+      IsCasting: 0
+      IsActive: 0
+      IsCharging: 0
+      CastTimer: 0
+      DurationTimer: 0
+      IntervalTimer: 0
+      CurrentCharge: 0
     Costs: []
     Conditions: []
     AIMHandle: {fileID: 0}
   Icon: {fileID: 3378710990259043684}
   cooldown: {fileID: 2626480259959464052}
+  chargeText: {fileID: 0}
+  cooldownFill: {fileID: 0}
   canvasGroup: {fileID: 0}
   dragRadius: 50
   dragHandle: {fileID: 9096585850544939036}
@@ -6295,35 +6262,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    level:
+      MaxLevel: 100
     Data:
       ID: 
       Name: 
       Desc: TestDesc
-      Cooldown: 0
+      Element: 0
       CastTime: 0
       Duration: 0
       Interval: 0
       Phases: []
-    Runtime:
-      Level:
-        CurrentLevel: 1
-        MaxLevel: 100
-        CurrentExp: 0
-      Holding: 0
-      IsCasting: 0
-      IsActive: 0
-      IsCharging: 0
-      CooldownTimer: 0
-      CastTimer: 0
-      DurationTimer: 0
-      IntervalTimer: 0
-      CurrentCharge: 0
-      ScreenDelta: {x: 0, y: 0}
     Combo:
       MaxCombo: 1
       ComboWindow: -1
       LoopCombo: 0
       AutoCombo: 0
+      Current: 0
     Charge:
       Enabled: 0
       MaxLevel: 3
@@ -6344,11 +6299,23 @@ MonoBehaviour:
       RechargeTime: 0
       RemoveOnEmpty: 0
       RefreshOnApply: 0
+      Current: 0
+    Runtime:
+      Holding: 0
+      IsCasting: 0
+      IsActive: 0
+      IsCharging: 0
+      CastTimer: 0
+      DurationTimer: 0
+      IntervalTimer: 0
+      CurrentCharge: 0
     Costs: []
     Conditions: []
     AIMHandle: {fileID: 0}
   Icon: {fileID: 2078479603746582259}
   cooldown: {fileID: 8236822880531224826}
+  chargeText: {fileID: 0}
+  cooldownFill: {fileID: 0}
   canvasGroup: {fileID: 0}
   dragRadius: 50
   dragHandle: {fileID: 6231687394247186593}
@@ -6501,9 +6468,269 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8410753700339404453}
     m_Modifications:
+    - target: {fileID: 235982660523815259, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 235982660523815259, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 235982660523815259, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 235982660523815259, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 235982660523815259, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 890369614936600940, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 890369614936600940, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 890369614936600940, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 890369614936600940, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 890369614936600940, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 947579007440408929, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 947579007440408929, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 947579007440408929, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 947579007440408929, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 947579007440408929, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1036743288925149791, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1036743288925149791, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1036743288925149791, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1036743288925149791, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1036743288925149791, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1119581875260337090, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1119581875260337090, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1119581875260337090, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1119581875260337090, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1119581875260337090, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1333386543600360204, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1333386543600360204, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1333386543600360204, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1333386543600360204, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1333386543600360204, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1823559327963186638, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1823559327963186638, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1823559327963186638, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1823559327963186638, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1823559327963186638, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2706164275902233702, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
       propertyPath: m_Name
       value: PnlStats
+      objectReference: {fileID: 0}
+    - target: {fileID: 3178062877616274719, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3178062877616274719, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3178062877616274719, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3178062877616274719, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3178062877616274719, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180689990174513590, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180689990174513590, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180689990174513590, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180689990174513590, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180689990174513590, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4688636571663033180, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4688636571663033180, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4688636571663033180, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4688636571663033180, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4688636571663033180, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6818859809963379724, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6818859809963379724, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6818859809963379724, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6818859809963379724, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6818859809963379724, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7158932074233769691, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7158932074233769691, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7158932074233769691, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7158932074233769691, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7158932074233769691, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7386962531953692794, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7386962531953692794, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7386962531953692794, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7386962531953692794, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7386962531953692794, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8864336027283366057, guid: a6cf1ce848f343b429b732118dc9c7e5, type: 3}
       propertyPath: m_Pivot.x

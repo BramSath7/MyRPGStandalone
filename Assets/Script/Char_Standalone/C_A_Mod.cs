@@ -1,0 +1,120 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "Data/Module/Ability_1")]
+public class C_A_Data : ScriptableObject, ICatalog {
+    [Header("Core")]
+    public string ID;
+    public string ObjectID;
+    public string Name;
+    string ICatalog.ID => ID;
+    [TextArea] public string Description;
+
+    [Header("Usage")]
+    public int StackMax = 1;
+    public float Cooldown = 1f;
+    public bool LoopCombo = false;
+    public float ComboResetTime = 1.5f;
+    public List<ComboConfig> Combos = new();
+    public Ability Create() {
+        var a = new Ability {
+            Data = new Ability_Data {
+                ID = ID,
+                Name = Name,
+                Desc = Description
+            },
+            Stock = new GameStock {
+                Max = Mathf.Max(1, StackMax),
+                RechargeTime = Cooldown,
+            },
+            Combo = new Ability_Combo {
+                MaxCombo = Mathf.Max(1, Combos.Count),
+                ComboWindow = ComboResetTime,
+                LoopCombo = LoopCombo,
+            },
+        };
+        a.OnDetach += (ab) => ab.Objs.UnbindAll();
+        for (int i = 0; i < Combos.Count; i++) {
+            int stepIndex = i; 
+            var step = Combos[i];
+            if (step.PhaseWithEffect == null) continue;
+            foreach (var p in step.PhaseWithEffect) {
+                if (p.Effects == null) continue;
+                foreach (var e in p.Effects) {
+                    // OnAttach / OnCombatStart / OnCombatEnd 
+                    // OnChannel / OnRelease / OnActive
+                    e?.BindEvents(a, p.Phase, stepIndex);
+                }
+            }
+        }
+        a.OnAttach += (ab) => {
+            var prefabObj = GameCatalog.Instance.GetAsset<S_Ability_Obj>(ObjectID);
+            var abilityObj = Instantiate(prefabObj, ab.Owner.LoadedUnit.transform);
+            abilityObj.Bind(ab);
+        };
+        a.OnCombatStart += (ab) => {
+
+            ApplyStepConfig(ab, 0);
+        };
+        a.OnCombatEnd += (ab) => {  };
+        a.Combo.OnChanged += (newIndex) => ApplyStepConfig(a, newIndex);
+        return a;
+    }
+    void ApplyStepConfig(Ability ab, int stepIndex) {
+        if (Combos == null || Combos.Count == 0) return;
+        int safeIndx = Mathf.Clamp(stepIndex, 0, Combos.Count - 1);
+        // combo config
+        var currentStep = Combos[safeIndx];
+
+        ab.Aim.MaxRange = currentStep.Aim.MaxRange;
+        ab.Aim.Handle = ab.BindObj.AIM;
+
+        ab.Charge.Enabled = currentStep.Charge.CanCharge;
+        ab.Charge.MaxLevel = currentStep.Charge.LevelCharge;
+        ab.Charge.MaxTime = currentStep.Charge.MaxChargeTime;
+    }
+}
+[System.Serializable]
+public class ComboConfig {
+    public string stepName;
+    [Header("Input & Mechanic")]
+    public AimConfig Aim;
+    public ChargeConfig Charge;
+    [Header("Execution")]
+    public List<PhaseEffect> PhaseWithEffect;
+}
+[System.Serializable]
+public class AimConfig {
+    public string AimID;
+    public float MinRange;
+    public float MaxRange;
+    public float HandleRadius = 1.5f;
+    public bool AutoLockNearest = true;
+}
+[System.Serializable]
+public class ChargeConfig {
+    public bool CanCharge;
+    public int LevelCharge = 1;
+    public float MinChargeTime = 0.2f;
+    public float MaxChargeTime = 1.5f;
+    public bool AutoReleaseOnMax = false;
+    public bool AllowCancel = true;
+}
+[System.Serializable]
+public class PhaseEffect {
+    public ActionPhase Phase;
+    [SubclassSelector]
+    [SerializeReference] 
+    public List<EffectConfig> Effects = new();
+}
+[System.Serializable]
+public abstract class EffectConfig {
+    public abstract void BindEvents(Ability ability, ActionPhase phase, int comboIndex);
+}
+public enum ActionPhase {
+    OnMeleeHit, OnProjHit, OnAreaHit,
+    OnCombo, OnAttacked,
+    OnChannel, OnRelease, OnActive
+}
+
+public enum AimType { Self, Directional, Ground, Locktarget }

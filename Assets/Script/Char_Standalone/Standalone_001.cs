@@ -14,6 +14,8 @@ public class Adventurer : Unit {
             Stock = new GameStock { Max = 1, RechargeTime = 0.25f }
         };
         Abilities.Basic.Attach(this);
+        Abilities.Basic.Stock.Initialize(1);
+        //
         Abilities.Skill = new Ability {
             Data = new Ability_Data { Name = "ChargeSlash", },
             Charge = new Ability_Charge { MaxLevel = 3, MaxTime = 3f, },
@@ -32,6 +34,7 @@ public class Adventurer : Unit {
     public override void OnCombatStart() {
         Abilities.Basic.OnBeginCast += BasicBegin;
         Abilities.Basic.OnRelease += BasicRelease;
+
         Abilities.Basic.Data.Phases = new List<Ability_Phase>() {
             new Ability_Phase {
                 Animation = "Basic",
@@ -60,11 +63,12 @@ public class Adventurer : Unit {
         };
         Abilities.Skill.Charge.OnLevelChanged += SkillCharge;
         Abilities.Skill.OnRelease += SkillRelease;
-        Abilities.Skill.AIMHandle = LoadedUnit.abilityObjs[1].AIM;
-        Abilities.Skill.AIMHandle.Binding(this);
+        Abilities.Skill.Aim.Handle = LoadedUnit.abilityObjs[1].AIM;
+        Abilities.Skill.Aim.Handle.Binding(this);
         //
         GameObject prefab = GameCatalog.Instance.GetPrefab("Obj_Proj");
         spellPool = Game_Pool.Instance?.GetPool<Ability_Proj>(prefab);
+        Abilities.InitBaseAbilities();
         //
         base.OnCombatStart();
     }
@@ -91,6 +95,7 @@ public class Adventurer : Unit {
     }
     private void BasicRelease(Ability a) {
         a.Combo.Advance();
+        a.Stock.Consume();
         Debug.Log($"Basic Cast {a.Combo.Current}");
     }
     private void OnBasic(Collider2D other) {
@@ -118,7 +123,7 @@ public class Adventurer : Unit {
         var proj = spellPool.Get(CurrentPos, Quaternion.identity);
         proj.OnHit += SpellHit;
         proj.OnRelease = spellPool.Release;
-        proj.Init(a.AIMHandle.LockedPos, a.AIMHandle.LockedDir, 5);
+        proj.Init(a.Aim.Handle.LockedPos, a.Aim.Handle.LockedDir, 5);
         // Orbit
         int projCount = 3;
         float angleStep = 360f / projCount;

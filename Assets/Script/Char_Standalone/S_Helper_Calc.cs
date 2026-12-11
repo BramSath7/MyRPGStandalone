@@ -50,6 +50,10 @@ public static class S_Helper_Calc {
         return owner.Stats.Get<GamePoint>("Health").ModifyCurrent(healAmount);
     }
     // Generic call
+    public static void HandleBuff(this Unit receiver, Buff_Inst buff) {
+        buff.Owner = receiver;
+        receiver.Buff.Add(buff);
+    }
     public static void SetMod(this GameStat stat, string source, float value, bool percent = false) {
         stat.RemoveModifier(source);
         stat.AddModifier(new PointModifier(source, value, percent));

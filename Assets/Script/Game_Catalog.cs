@@ -53,8 +53,18 @@ public class GameCatalog {
         asset = null;
         return false;
     }
+    //
     public GameObject GetPrefab(string id) => GetAsset<GameObject>(id);
-    public bool HasPrefab(string id, out GameObject prefab) => HasAsset(id, out prefab);
+    public bool HasPrefab(string id, out GameObject prefab) => HasAsset(id, out prefab);// Tambahkan di dalam class GameCatalog
+    public Ability CreateAbility(string id) {
+        var mod = GetAsset<C_A_Data>(id);
+        if (mod == null) {
+            Debug.LogWarning($"[GameCatalog] Ability dengan ID '{id}' tidak ditemukan.");
+            return null;
+        }
+        return mod.Create();
+    }
+
     //
     public void Release() {
         foreach (var loader in activeLoaders) {

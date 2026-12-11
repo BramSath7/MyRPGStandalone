@@ -4,7 +4,10 @@ using UnityEngine;
 
 [System.Serializable]
 public class Ability {
+    public C_A_Data SO;
     [System.NonSerialized] public Unit Owner;
+    public S_Ability_Obj BindObj;
+    //
     public Level level = new();
     public Ability_Data Data = new();
     public Ability_Combo Combo = new();
@@ -22,7 +25,7 @@ public class Ability {
     [SubclassSelector]
     public List<Ability_Condition> Conditions = new();
     #region Properties
-    public bool IsCooldown => Stock.RemainingTime > 0f;
+    public bool IsCooldown => Stock != null && !Stock.HasEnough();
     public bool CanCast => !Runtime.IsCasting && !Runtime.IsActive && !IsCooldown && CheckConditions();
     public Vector2 AIMDir => Aim.GetDirection(Owner.CurrentDir);
     public float CastProgress => Data.CastTime > 0f ? 1f - (Runtime.CastTimer / Data.CastTime) : 1f;
@@ -35,7 +38,6 @@ public class Ability {
     public Sprite CurrentIcon {
         get { return CurrentPhase?.Icon; }
     }
-    public Obj_Aim AIMHandle;
     #endregion
     #region Events
     public event System.Action<Ability> OnAttach;
@@ -51,23 +53,36 @@ public class Ability {
     public event System.Action<Ability> OnActiveInterval;
     public event System.Action<Ability> OnActiveUpdate;
     public event System.Action<Ability> OnActiveEnd;
-    public event System.Action<Ability> OnCooldownStart;
-    public event System.Action<Ability> OnCooldownEnd;
     public event System.Action<Ability> OnCancel;
 
     public void Attach(Unit owner) {
         Owner = owner;
         Owner.OnStart += CombatStart;
         Owner.OnEnd += CombatEnd;
+        //
+        if (SO != null && !string.IsNullOrEmpty(SO.ObjectID)) {
+            var prefab = GameCatalog.Instance.GetAsset<S_Ability_Obj>(SO.ObjectID);
+            if (prefab != null) {
+                Transform parent = Owner.LoadedUnit != null ? Owner.LoadedUnit.transform : null;
+                BindObj = UnityEngine.Object.Instantiate(prefab, parent);
+                BindObj.Bind(this);
+            }
+        }
+        //
         OnAttach?.Invoke(this);
         if (Owner.IsInitialized) CombatStart();
     }
     public void Detach() {
         if (Owner == null) return;
+        if (Owner.IsInitialized) CombatEnd();
         OnDetach?.Invoke(this);
         Objs.UnbindAll();
         Owner.OnStart -= CombatStart;
         Owner.OnEnd -= CombatEnd;
+        if (BindObj != null) {
+            UnityEngine.Object.Destroy(BindObj.gameObject);
+            BindObj = null;
+        }
         Owner = null;
     }
     public void CombatStart() => OnCombatStart?.Invoke(this);
@@ -152,7 +167,7 @@ public class Ability {
     void End() {
         Runtime.IsActive = false;
         if (Aim.HideAimOnEnd) { Aim.End(); }
-        StartCooldown();
+        //StartCooldown();
 
         if (Combo.AutoCombo && Runtime.Holding && Combo.HasNext) {
             Combo.Advance();
@@ -160,17 +175,10 @@ public class Ability {
         }
     }
     #endregion
-    public void StartCooldown() {
-        Runtime.CooldownTimer = Data.Cooldown;
-        OnCooldownStart?.Invoke(this);
-    }
     public void UpdateAim(Vector2 delta) {
         Aim.UpdateDrag(delta, Runtime.Holding);
     }
     public void Update(float dt) {
-        if (NotifyTime.Update(ref Runtime.CooldownTimer, dt)) {
-            OnCooldownEnd?.Invoke(this);
-        }
         Combo?.Update(dt);
         Charge?.Update(dt);
         Stock?.Update(dt);

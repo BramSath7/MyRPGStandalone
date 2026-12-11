@@ -109,8 +109,7 @@ public class Buff_Inst {
     public event System.Action<Buff_Inst> OnRemove;
     //
     public float Value => Stack.CalculateValue(BaseValue, ScaledValue, StackPercent);
-    public Buff_Inst(Unit owner, string id, float duration = -1f, float interval = 0f) {
-        Owner = owner;
+    public Buff_Inst(string id, float duration = -1f, float interval = 0f) {
         ID = id;
         Duration = duration;
         Interval = interval;

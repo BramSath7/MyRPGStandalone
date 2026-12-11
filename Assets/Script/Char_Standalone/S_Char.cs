@@ -9,6 +9,7 @@ public class Unit {
     public Unit_Status Status = new();
     public Unit_Buff Buff = new();
     public Unit_Ability Abilities;
+    public Unit_Chain Chain;
     public bool IsInitialized;
     public bool IsPlayer;
     public bool IsAlive => !Stats.Get<GamePoint>("Health").IsEmpty;
@@ -24,6 +25,7 @@ public class Unit {
     public event System.Action OnEnd;
     public Unit() {
         Abilities = new(this);
+        Chain = new(this);
     }
     //
     public virtual void OnInstance(int level = 1) { }

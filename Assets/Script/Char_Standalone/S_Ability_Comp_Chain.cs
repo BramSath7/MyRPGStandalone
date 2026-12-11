@@ -83,9 +83,9 @@ public class Unit_Chain
         // 2. Pasang buff timer baru jika durasi > 0
         float duration = branch.WindowDuration > 0f ? branch.WindowDuration : defaultWindowDuration;
         if (duration > 0f) {
-            windowBuff = new Buff_Inst(Owner, "AbilityChain_Window", duration);
+            windowBuff = new Buff_Inst("AbilityChain_Window", duration);
             windowBuff.OnRemove += _ => Reset();
-            Owner.Buff.Add(windowBuff);
+            Owner.HandleBuff(windowBuff);
         }
     }
 
