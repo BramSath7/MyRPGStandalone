@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b766bb0de5ab0704f96916e1e0fcf5ac, type: 3}
+  m_Name: F_Conveyor
+  m_EditorClassIdentifier: Assembly-CSharp::FacilityTemplate
+  FacilityID: Conveyor
+  FacilityName: Belt
+  Type: 2
+  uiIcon: {fileID: 21300000, guid: 137c605350849a743b8a4644b7de27be, type: 3}
+  prefab: {fileID: 5997012726084996305, guid: 445d54a4c9901f443a61eebbf6064728, type: 3}
+  size: {x: 1, y: 1}
+  sortingLayer: Buildings
+  canRotate: 1
+  effectRadius: 0
+  StorageCapacity: 1
+  ProcessDuration: 2
+  powerGeneration: 0
+  PowerConsumption: 0
+  WorkerSlot: 0

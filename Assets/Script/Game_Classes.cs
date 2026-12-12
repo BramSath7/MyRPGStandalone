@@ -41,6 +41,11 @@ public class Level {
     }
 }
 
+[System.Serializable]
+public class ItemStack {
+    public string itemID;
+    public int amount;
+}
 
 [System.Serializable]
 public class ItemCollection {

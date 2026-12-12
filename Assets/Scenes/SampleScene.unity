@@ -359,6 +359,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1914872752}
+  - {fileID: 1421380172}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &272863388
@@ -10519,6 +10520,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1225501667}
   - component: {fileID: 1225501668}
+  - component: {fileID: 1225501670}
   - component: {fileID: 1225501669}
   m_Layer: 0
   m_Name: Facility
@@ -10565,62 +10567,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 1225501666}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b66a6948245898647a0f033fbab36c65, type: 3}
+  m_Script: {fileID: 11500000, guid: 3bc0ae293f56bb345a3355cc868e0647, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseSlotManager
-  grid: {fileID: 1225501668}
+  m_EditorClassIdentifier: Assembly-CSharp::Facility_Preview
+  facilitySystem: {fileID: 0}
   highlightController: {fileID: 0}
   boundaryLine: {fileID: 0}
-  useDynamicYSorting: 1
-  facilityCatalog:
-  - FacilityID: Sample_1x1
-    FacilityName: F 001
-    Type: 0
-    uiIcon: {fileID: 1782211589, guid: 765cdb07783cb444691d2b9bf1dfd05b, type: 3}
-    prefab: {fileID: 2792342141957649078, guid: 50c13172b8f42374896c06f6519aa234, type: 3}
-    size: {x: 1, y: 1}
-    sortingLayer: 
-    canRotate: 0
-    effectRadius: 0
-    StorageCapacity: 50
-    ProcessDuration: 2
-    powerGeneration: 0
-    PowerConsumption: 10
-    WorkerSlot: 2
-  - FacilityID: Sample_2x2
-    FacilityName: F 002
-    Type: 0
-    uiIcon: {fileID: 102340091, guid: 765cdb07783cb444691d2b9bf1dfd05b, type: 3}
-    prefab: {fileID: 5252273897840462356, guid: f6ce9b4df9872324eb1987edf51ca314, type: 3}
-    size: {x: 2, y: 2}
-    sortingLayer: 
-    canRotate: 0
-    effectRadius: 0
-    StorageCapacity: 50
-    ProcessDuration: 2
-    powerGeneration: 0
-    PowerConsumption: 10
-    WorkerSlot: 2
-  - FacilityID: Sample_3x2
-    FacilityName: F 003
-    Type: 0
-    uiIcon: {fileID: -1482585514, guid: 765cdb07783cb444691d2b9bf1dfd05b, type: 3}
-    prefab: {fileID: 4115577627657520348, guid: 7f18d6846823b584aaab0d7a9b681561, type: 3}
-    size: {x: 3, y: 2}
-    sortingLayer: 
-    canRotate: 0
-    effectRadius: 0
-    StorageCapacity: 50
-    ProcessDuration: 2
-    powerGeneration: 0
-    PowerConsumption: 10
-    WorkerSlot: 2
-  baseOriginCenter: {x: 0, y: 0}
-  currentBaseLevel: 1
-  initialBaseRadius: 3
-  radiusIncreasePerLevel: 1
+--- !u!114 &1225501670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1225501666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fab41e8a850ced543b62a6c8e290b684, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Facility_Input
+  grid: {fileID: 1225501668}
+  targetCamera: {fileID: 519420031}
   maxTapMovement: 15
-  placeImmediatelyOnDrop: 0
+  longPressDuration: 0.4
 --- !u!1 &1306919889
 GameObject:
   m_ObjectHideFlags: 0
@@ -10652,6 +10620,60 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1914872752}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1421380171
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1421380172}
+  - component: {fileID: 1421380173}
+  m_Layer: 0
+  m_Name: Facility
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1421380172
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1421380171}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 272863387}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1421380173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1421380171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80bc725a78fb7044e97ecee43276c927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Facility_System
+  grid: {fileID: 1225501668}
+  useDynamicYSorting: 1
+  facilityCatalog:
+  - {fileID: 11400000, guid: a673f48f1032e3942a805584d5093494, type: 2}
+  - {fileID: 11400000, guid: 5df85ec804bc29946a1209358f69bc0a, type: 2}
+  - {fileID: 11400000, guid: 4e1065c8ba87f704892e4be4dc106dea, type: 2}
+  baseOriginCenter: {x: 0, y: 0}
+  currentBaseLevel: 1
+  initialBaseRadius: 3
+  radiusIncreasePerLevel: 1
 --- !u!1 &1526005925
 GameObject:
   m_ObjectHideFlags: 0
@@ -373796,8 +373818,6 @@ MonoBehaviour:
     LevelProgress:
       MaxLevel: 100
     Element: 0
-    Module:
-      _initialModules: []
     Status:
       CurrentState: 0
       CurrentCC: 0
@@ -374541,8 +374561,6 @@ MonoBehaviour:
     LevelProgress:
       MaxLevel: 100
     Element: 0
-    Module:
-      _initialModules: []
     Status:
       CurrentState: 0
       CurrentCC: 0

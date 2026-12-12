@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b766bb0de5ab0704f96916e1e0fcf5ac, type: 3}
+  m_Name: F_Command
+  m_EditorClassIdentifier: Assembly-CSharp::FacilityTemplate
+  FacilityID: Sample_Depot
+  FacilityName: Command Depot
+  Type: 8
+  uiIcon: {fileID: 21300000, guid: 6b6fd3f59ae45864286df43a2671b9f8, type: 3}
+  prefab: {fileID: 5117963594121558715, guid: 869d495b526d7f24b839cda3a71df77c, type: 3}
+  size: {x: 1, y: 1}
+  sortingLayer: Buildings
+  canRotate: 1
+  effectRadius: 0
+  StorageCapacity: 50
+  ProcessDuration: 2
+  powerGeneration: 0
+  PowerConsumption: 10
+  WorkerSlot: 2

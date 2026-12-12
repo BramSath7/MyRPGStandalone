@@ -1,0 +1,38 @@
+using UnityEngine;
+
+public static class G_Helper_Scene {
+    // Asumsi default sprite menghadap ke Atas (0, 1). Ubah ke Vector2Int.right jika sprite default menghadap ke Kanan.
+    public static Vector2Int GetOutputDirection(this int rotationZ)
+    {
+        int normalized = ((rotationZ % 360) + 360) % 360;
+        switch (normalized)
+        {
+            case 0: return Vector2Int.up;    // Atas (0, 1)
+            case 270: return Vector2Int.right; // Kanan (1, 0) -> hasil putar -90 derajat
+            case 180: return Vector2Int.down;  // Bawah (0, -1) -> hasil putar -180 derajat
+            case 90: return Vector2Int.left;  // Kiri (-1, 0) -> hasil putar -270 derajat
+            default: return Vector2Int.up;
+        }
+    }
+    public static RectInt CalculateBaseBounds(Vector2Int center, int level, int initialRadius, int radiusPerLevel)
+    {
+        int currentRadius = initialRadius + ((Mathf.Max(1, level) - 1) * radiusPerLevel);
+        int size = (currentRadius * 2) + 1;
+        return new RectInt(center.x - currentRadius, center.y - currentRadius, size, size);
+    }
+    public static Vector2Int GetRotatedSize(this FacilityTemplate template, int rotationZ)
+    {
+        if (template == null) return Vector2Int.one;
+        bool isRotated = Mathf.Abs(rotationZ % 180) == 90;
+        return isRotated ? new Vector2Int(template.size.y, template.size.x) : template.size;
+    }
+    public static Vector3 GetCenterWorldPos(this Grid grid, Vector3Int originCell, Vector2Int size)
+    {
+        Vector3 baseCenter = grid.GetCellCenterWorld(originCell);
+        return baseCenter + new Vector3(
+            (size.x - 1) * grid.cellSize.x * 0.5f,
+            (size.y - 1) * grid.cellSize.y * 0.5f,
+            0f
+        );
+    }
+}
