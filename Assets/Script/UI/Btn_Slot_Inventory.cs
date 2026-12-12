@@ -14,18 +14,18 @@ public class Btn_Slot_Inventory : MonoBehaviour {
     }
     public void Setup(ItemCollection item) {
         if (Data != null)
-            Data.OnChanged -= UpdateData;
+            Data.OnCurrentChanged -= UpdateData;
         Data = item;
         txtName.text = item.Name;
         Icon.sprite = item.Icon;
         txtValue.text = Data.Current.ToString();
-        Data.OnChanged += UpdateData;
+        Data.OnCurrentChanged += UpdateData;
     }
     private void OnDestroy() {
         if (Data != null)
-            Data.OnChanged -= UpdateData;
+            Data.OnCurrentChanged -= UpdateData;
     }
     private void UpdateData(int value) {
-        txtValue.text = Data.Current.ToString();
+        txtValue.text = value.ToString();
     }
 }

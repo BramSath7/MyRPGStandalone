@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Game_Inventory : MonoBehaviour {
-    public static Game_Inventory instance;
+public class UI_Inventory : MonoBehaviour {
+    public static UI_Inventory instance;
     public List<Btn_Slot_Inventory> Slots = new();
     public int Slot = 25;
     public GameObject prefab;
@@ -17,8 +17,11 @@ public class Game_Inventory : MonoBehaviour {
         exit.onClick.AddListener(() => { Game_UI.instance?.Back(); });
         prefab = GameCatalog.Instance.GetPrefab("Btn_Slot_Inventory");
     }
-    public void Bind(List<ItemCollection> list) {
-        //
+    private void OnEnable() {
+        Bind();
+    }
+    public void Bind() {
+        var list = A_Inventory.Instance.GetItems;
         while (Slots.Count < list.Count) {
             var go = Instantiate(prefab, parent);
             Slots.Add(go.GetComponent<Btn_Slot_Inventory>());

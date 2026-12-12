@@ -50,33 +50,9 @@ public interface IBuffable {
     bool IsPlayer { get; }
     void ApplyBuff(Buff_Inst inst);
 }
-public interface IControllable
-{
-    void ApplyControll();
-}
-public interface IMobilizable
-{
-    void ApplyMobilize();
-}
-// Container version
-public interface IStatHolder
-{
-}
-public interface IAbilityContainer
-{
-}
-public interface IEffectReceiver
-{
-    void ApplyEffect(EffectContext ctx);
-}
-public class EffectContext { }
-public interface IMoveable
-{
-    void Move(Vector2 dir);
-}
-public interface IKnockbackable
-{
-    void AddForce(Vector2 force);
+public interface IPoolBucket {
+    void ReleaseAll();
+    void Clear();
 }
 //
 public interface ICatalog {

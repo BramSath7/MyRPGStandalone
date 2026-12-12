@@ -99,7 +99,7 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
     // 
     public float ApplyDamage(float damage) {
         if (IsDead || damage <= 0f) return 0f;
-        return Runtime.Stats.Get<GamePoint>("Health").ModifyCurrent(damage);
+        return Runtime.Stats.Get<GamePoint>("Health").Decay(damage);
     }
     public Context_Damage HandleDamage(Context_Damage applied) {
         if (IsDead || applied == null || applied.BaseDamage <= 0f)

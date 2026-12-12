@@ -371,7 +371,7 @@ GameObject:
   - component: {fileID: 1099723544908116435}
   - component: {fileID: 1473293128841913306}
   m_Layer: 5
-  m_Name: ImgBread
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1901,11 +1901,14 @@ MonoBehaviour:
     Name: 
     LevelProgress:
       MaxLevel: 100
+    Element: 0
     Status:
       CurrentState: 0
       CurrentCC: 0
     Abilities:
       Basic:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
         level:
           MaxLevel: 100
         Data:
@@ -1955,8 +1958,9 @@ MonoBehaviour:
           CurrentCharge: 0
         Costs: []
         Conditions: []
-        AIMHandle: {fileID: 0}
       Skill:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
         level:
           MaxLevel: 100
         Data:
@@ -2006,8 +2010,9 @@ MonoBehaviour:
           CurrentCharge: 0
         Costs: []
         Conditions: []
-        AIMHandle: {fileID: 0}
       Spell:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
         level:
           MaxLevel: 100
         Data:
@@ -2057,8 +2062,9 @@ MonoBehaviour:
           CurrentCharge: 0
         Costs: []
         Conditions: []
-        AIMHandle: {fileID: 0}
       Ultimate:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
         level:
           MaxLevel: 100
         Data:
@@ -2108,8 +2114,9 @@ MonoBehaviour:
           CurrentCharge: 0
         Costs: []
         Conditions: []
-        AIMHandle: {fileID: 0}
       OverrideBasic:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
         level:
           MaxLevel: 100
         Data:
@@ -2159,8 +2166,9 @@ MonoBehaviour:
           CurrentCharge: 0
         Costs: []
         Conditions: []
-        AIMHandle: {fileID: 0}
       OverrideSkill:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
         level:
           MaxLevel: 100
         Data:
@@ -2210,8 +2218,9 @@ MonoBehaviour:
           CurrentCharge: 0
         Costs: []
         Conditions: []
-        AIMHandle: {fileID: 0}
       OverrideSpell:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
         level:
           MaxLevel: 100
         Data:
@@ -2261,8 +2270,9 @@ MonoBehaviour:
           CurrentCharge: 0
         Costs: []
         Conditions: []
-        AIMHandle: {fileID: 0}
       OverrideUltimate:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
         level:
           MaxLevel: 100
         Data:
@@ -2312,7 +2322,6 @@ MonoBehaviour:
           CurrentCharge: 0
         Costs: []
         Conditions: []
-        AIMHandle: {fileID: 0}
       activeSlot: []
       MaxActiveSlots: 3
     IsInitialized: 0
@@ -2335,8 +2344,8 @@ MonoBehaviour:
   Shop: {fileID: 8591063979206805564}
   Dialog: {fileID: 19838255980465524}
   BtnQuest: {fileID: 1436057043162275348}
-  BtnFacility: {fileID: 0}
-  BtnStat: {fileID: 0}
+  BtnFacility: {fileID: 7369306827714832920}
+  BtnStat: {fileID: 4969401599016644853}
   references:
     version: 2
     RefIds: []
@@ -3153,6 +3162,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    SO: {fileID: 0}
+    BindObj: {fileID: 0}
     level:
       MaxLevel: 100
     Data:
@@ -3202,7 +3213,6 @@ MonoBehaviour:
       CurrentCharge: 0
     Costs: []
     Conditions: []
-    AIMHandle: {fileID: 0}
   Icon: {fileID: 5666910132186036155}
   cooldown: {fileID: 8999620884865038458}
   chargeText: {fileID: 0}
@@ -3443,6 +3453,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    SO: {fileID: 0}
+    BindObj: {fileID: 0}
     level:
       MaxLevel: 100
     Data:
@@ -3492,7 +3504,6 @@ MonoBehaviour:
       CurrentCharge: 0
     Costs: []
     Conditions: []
-    AIMHandle: {fileID: 0}
   Icon: {fileID: 5353381411964219119}
   cooldown: {fileID: 386772322653812661}
   chargeText: {fileID: 0}
@@ -4137,6 +4148,8 @@ GameObject:
   - component: {fileID: 2580648542042783184}
   - component: {fileID: 3315536323006973829}
   - component: {fileID: 377392083212026131}
+  - component: {fileID: 260475379470500406}
+  - component: {fileID: 4571223180015937634}
   m_Layer: 5
   m_Name: PnlBread
   m_TagString: Untagged
@@ -4203,6 +4216,65 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &260475379470500406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6956659336227369260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 377392083212026131}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &4571223180015937634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6956659336227369260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d77c561439691ca4fb2708ef1fb401e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Btn_Slot_Item_Combat
+  Btn: {fileID: 0}
+  text: {fileID: 0}
+  Icon: {fileID: 0}
 --- !u!1 &7181469236585984301
 GameObject:
   m_ObjectHideFlags: 0
@@ -4372,6 +4444,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    SO: {fileID: 0}
+    BindObj: {fileID: 0}
     level:
       MaxLevel: 100
     Data:
@@ -4421,7 +4495,6 @@ MonoBehaviour:
       CurrentCharge: 0
     Costs: []
     Conditions: []
-    AIMHandle: {fileID: 0}
   Icon: {fileID: 8148862991554021776}
   cooldown: {fileID: 859514631800358108}
   chargeText: {fileID: 0}
@@ -4794,7 +4867,7 @@ GameObject:
   - component: {fileID: 3615817460991591984}
   - component: {fileID: 1989795142534390067}
   m_Layer: 5
-  m_Name: TxtBread
+  m_Name: Detail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5011,6 +5084,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    SO: {fileID: 0}
+    BindObj: {fileID: 0}
     level:
       MaxLevel: 100
     Data:
@@ -5060,7 +5135,6 @@ MonoBehaviour:
       CurrentCharge: 0
     Costs: []
     Conditions: []
-    AIMHandle: {fileID: 0}
   Icon: {fileID: 3968908923150993501}
   cooldown: {fileID: 1910561563923099019}
   chargeText: {fileID: 0}
@@ -5162,10 +5236,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38cd837e544fe1146bf639296a9cb673, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_Item_Combat
-  Coin: {fileID: 0}
-  Bread: {fileID: 0}
-  CoinTxt: {fileID: 0}
-  BreadTxt: {fileID: 0}
+  Coin: {fileID: 7593352151972197692}
+  CoinTxt: {fileID: 7472987613668166867}
+  Slot_1: {fileID: 4571223180015937634}
 --- !u!1 &8083935059865376587
 GameObject:
   m_ObjectHideFlags: 0
@@ -5395,6 +5468,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    SO: {fileID: 0}
+    BindObj: {fileID: 0}
     level:
       MaxLevel: 100
     Data:
@@ -5444,7 +5519,6 @@ MonoBehaviour:
       CurrentCharge: 0
     Costs: []
     Conditions: []
-    AIMHandle: {fileID: 0}
   Icon: {fileID: 3378710990259043684}
   cooldown: {fileID: 2626480259959464052}
   chargeText: {fileID: 0}
@@ -5908,6 +5982,7 @@ GameObject:
   - component: {fileID: 137644402796959394}
   - component: {fileID: 2063847294716225924}
   - component: {fileID: 4719778503566767774}
+  - component: {fileID: 7312744447462266454}
   m_Layer: 5
   m_Name: PnlCoin
   m_TagString: Untagged
@@ -5974,6 +6049,50 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7312744447462266454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8818055576248413904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 4719778503566767774}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8840128093429946464
 GameObject:
   m_ObjectHideFlags: 0
@@ -6262,6 +6381,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Ability
   ability:
+    SO: {fileID: 0}
+    BindObj: {fileID: 0}
     level:
       MaxLevel: 100
     Data:
@@ -6311,7 +6432,6 @@ MonoBehaviour:
       CurrentCharge: 0
     Costs: []
     Conditions: []
-    AIMHandle: {fileID: 0}
   Icon: {fileID: 2078479603746582259}
   cooldown: {fileID: 8236822880531224826}
   chargeText: {fileID: 0}

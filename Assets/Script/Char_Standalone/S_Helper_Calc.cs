@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
 public static class S_Helper_Calc {
     public static event System.Action<Context_Damage> OnHit;
@@ -64,4 +65,12 @@ public static class S_Helper_Calc {
         buff.SetActive(nextState);
         return nextState;
     }
+    //
+    public static Unit GetJob(JobType type) {
+        return type switch {
+            JobType.Adventurer => new Adventurer(),
+            _ => null
+        };
+    }
+
 }

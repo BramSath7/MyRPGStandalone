@@ -34,7 +34,6 @@ public class TechMancer : AbilityCatalog {
             };
             return ab;
         });
-
         // --- 2. TURRETS (Fixed Case-Sensitivity "Eye") ---
         Register("Turrets", () => {
             var ab = new Ability {
@@ -45,7 +44,7 @@ public class TechMancer : AbilityCatalog {
             ab.OnAttach += (abi) => { abi.Objs.TryRegisterArmament("Eye", "TurretEye_Prefab", 2, 5); };
             ab.OnDetach += (abi) => { abi.Objs.UnbindAll(); };
             ab.OnRelease += (abi) => {
-                var existing = abi.Objs.GetActiveArmament(0);
+                var existing = abi.Objs.GetActive<S_Obj_Armanent>();
                 if (existing != null) {
                     existing.transform.position = abi.Aim.Handle.LockedPos;
                 }
@@ -56,7 +55,6 @@ public class TechMancer : AbilityCatalog {
             };
             return ab;
         });
-
         // --- 3. TESLA RELAY (Sinergi Beam ke Turret/Partner Aktif) ---
         Register("TeslaRelay", () => {
             var ab = new Ability {
@@ -68,7 +66,7 @@ public class TechMancer : AbilityCatalog {
             ab.OnRelease += (a) => {
                 // Cari Turret aktif dari ability Turrets milik Owner
                 var turretAb = a.Owner.Abilities.GetAbility("Turrets"); // Sesuaikan getter ability Anda
-                var turret = turretAb?.Objs.GetActiveArmament(0);
+                var turret = turretAb?.Objs.GetActive<S_Obj_Armanent>();
                 if (turret == null) return;
 
                 Vector2 startPos = a.Owner.CurrentPos;
@@ -100,35 +98,50 @@ public class TechMancer : AbilityCatalog {
         });
         // --- 4. EMP MINE (Ranjau Stun di Titik Aim) ---
         Register("EMPMine", () => {
-            var ab = new Ability {
+            var ab = new Ability
+            {
                 Data = new Ability_Data { ID = "emp_mine", Name = "EMP Gravity Mine" },
                 Aim = new Ability_Aim { MaxRange = 6f },
                 Stock = new GameStock { Max = 3, RechargeTime = 4.5f }
             };
-            ab.OnAttach += (a) => { a.Objs.TryRegisterProj("mineProj", "EMPMine_Prefab", 3, 6); };
-            ab.OnDetach += (a) => { a.Objs.UnbindAll(); };
+
+            ab.OnAttach += (a) => {
+                a.Objs.TryRegisterProj("mineProj", "EMPMine_Prefab", 3, 6);
+                a.Objs.TryRegister<Obj_Bomb>("bomb", "Obj_Bomb", 3, 6);
+            };
+
+            ab.OnDetach += (a) => {
+                a.Objs.UnbindAll();
+            };
+
             ab.OnRelease += (a) => {
+                if (a.Owner == null) return;
                 var mine = a.Objs.SpawnProj("mineProj", a.Aim.Handle.LockedPos, Quaternion.identity);
                 if (mine == null) return;
-                mine.MaxDuration = 8f; // Aktif selama 8 detik menunggu musuh menginjak
+                mine.MaxDuration = 8f;
+                float atk = a.Owner.Stats.Get("Attack")?.Value ?? 0f;
                 mine.OnHit += (col) => {
-                    if (col.TryGetEnemy(a.Owner, out var target)) {
-                        float atk = a.Owner.Stats.Get("Attack")?.Value ?? 0f;
-                        a.Owner.CalcDmg(new Context_Damage {
+                    if (!col.TryGetEnemy(a.Owner, out var target)) return;
+                    var bomb = a.Objs.Spawn<Obj_Bomb>("bomb", mine.transform.position, Quaternion.identity);
+                    if (bomb != null) {
+                        bomb.Init(new Context_Damage {
                             Attacker = a.Owner,
                             Target = target,
                             BaseDamage = atk * 0.8f
-                        });
+                        }, hideVisual: false);
                     }
                     if (col.TryGetBuffable(a.Owner, false, out var buffable)) {
                         buffable.ApplyBuff(new Buff_Inst("Stun", 1.5f));
                     }
                 };
+
                 mine.Init(a.Aim.Handle.LockedPos, Vector2.zero, 0f, null);
                 a.Stock.Consume();
             };
+
             return ab;
         });
+
         // --- 5. RAILGUN (Channeling / Sniper Piercing) ---
         Register("Railgun", () => {
             var ab = new Ability {
@@ -186,7 +199,7 @@ public class TechMancer : AbilityCatalog {
             };
             ab.OnRelease += (a) => {
                 var turretAb = a.Owner.Abilities.GetAbility("Turrets");
-                var turret = turretAb?.Objs.GetActiveArmament(0);
+                var turret = turretAb?.Objs.GetActive<S_Obj_Armanent>();
                 if (turret == null) return;
 
                 // Tukar posisi TechMancer dengan Turret aktif
@@ -203,5 +216,46 @@ public class TechMancer : AbilityCatalog {
             };
             return ab;
         });
+        // --- 8. BOMB 
+        Register("PlantBomb", () => {
+            var ab = new Ability {
+                Data = new Ability_Data { ID = "plant_bomb", Name = "Plant Bomb" },
+                Aim = new Ability_Aim { MaxRange = 6f },
+                Stock = new GameStock { Max = 3, RechargeTime = 4.5f }
+            };
+
+            ab.OnAttach += (a) => {
+                a.Objs.TryRegisterProj("bomb", "Obj_Bomb", 3, 6);
+            };
+
+            ab.OnDetach += (a) => {
+                a.Objs.UnbindAll();
+            };
+
+            ab.OnRelease += (a) => {
+                var bomb = a.Objs.SpawnProj("bomb", a.Aim.Handle.LockedPos, Quaternion.identity);
+                if (bomb == null) return;
+
+                bomb.MaxDuration = 8f;
+                bomb.OnHit += (col) => {
+                    if (col.TryGetEnemy(a.Owner, out var target))
+                    {
+                        float atk = a.Owner.Stats.Get("Attack")?.Value ?? 0f;
+                        a.Owner.CalcDmg(new Context_Damage
+                        {
+                            Attacker = a.Owner,
+                            Target = target,
+                            BaseDamage = atk * 0.8f
+                        });
+                    }
+                };
+
+                bomb.Init(a.Aim.Handle.LockedPos, Vector2.zero, 0f, null);
+                a.Stock.Consume();
+            };
+
+            return ab;
+        });
+
     }
 }

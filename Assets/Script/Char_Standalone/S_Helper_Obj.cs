@@ -87,37 +87,4 @@ public static class S_Helper_Obj {
             UnityEngine.Object.Destroy(turret.gameObject);
         }
     }
-    //
-    public static bool TryRegisterProj(this Ability_Object objs, string key, string prefabID, int init = 3, int limit = 15) {
-        if (objs == null || string.IsNullOrEmpty(prefabID)) return false;
-
-        if (GameCatalog.Instance.HasPrefab(prefabID, out var prefab))
-        {
-            objs.RegisterProj(key, prefab, init, limit);
-            return true;
-        }
-        return false;
-    }
-
-    public static bool TryRegisterArmament(this Ability_Object objs, string key, string prefabID, int init = 2, int limit = 5) {
-        if (objs == null || string.IsNullOrEmpty(prefabID)) return false;
-
-        if (GameCatalog.Instance.HasPrefab(prefabID, out var prefab))
-        {
-            objs.RegisterArmament(key, prefab, init, limit);
-            return true;
-        }
-        return false;
-    }
-
-    public static bool TryRegisterPartner(this Ability_Object objs, string key, string prefabID, int init = 1, int limit = 2) {
-        if (objs == null || string.IsNullOrEmpty(prefabID)) return false;
-
-        if (GameCatalog.Instance.HasPrefab(prefabID, out var prefab))
-        {
-            objs.RegisterPartner(key, prefab, init, limit);
-            return true;
-        }
-        return false;
-    }
 }

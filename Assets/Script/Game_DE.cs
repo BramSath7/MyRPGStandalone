@@ -22,3 +22,5 @@ public enum ElementType { Heat, Cold, Life, Death, Physical }
 public enum DamageType { Direct, DoT, Weather }
 // CTX.Source = "Basic/Skill/Spell/Passive"
 public enum ActionType { Passive, Basic, Skill, Spell, Ultimate, Additional, FollowUp, Counter }
+//
+public enum JobType { Adventurer, Hunter, Corporate }

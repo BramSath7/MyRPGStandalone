@@ -13,8 +13,7 @@ public class Standalone_Manager : MonoBehaviour {
     [Header("Players")]
     public Object_Character LoadedObject;
     public Unit LoadedRuntime;
-    public ItemCollection Coin;
-    public ItemCollection Bread;
+    public A_Inventory Inventory = new();
     [Header("Spawning")]
     public GameObject Prefab;
     public Transform SpawnPos;
@@ -26,27 +25,28 @@ public class Standalone_Manager : MonoBehaviour {
         Director = GetComponent<PlayableDirector>();
         Aud = GetComponent<AudioSource>();
     }
-    private void OnEnable()
-    {
+    private void OnEnable() {
         GameNotify.OnCutsceneRequested += PlayCutscene;
     }
-    private void OnDisable()
-    {
+    private void OnDisable() {
         GameNotify.OnCutsceneRequested -= PlayCutscene;
     }
     public void StartGame(Unit data) {
-        Coin = new ItemCollection {
+        Inventory.Init();
+        Inventory.AddItem("Coin", new ItemCollection {
             Name = "Coin",
-            Icon = Resources.Load<Sprite>("Icons/Currency_Coin"),
+            Icon = GameCatalog.Instance.GetAsset<Sprite>("Icons/Currency_Coin"),
             Current = 500,
             Limit = 5000000
-        };
-        Bread = new ItemCollection {
+        });
+        var prefab = GameCatalog.Instance.GetPrefab("Prop_Item");
+        Inventory.AddItem("Bread", new Item_Combat(prefab) {
             Name = "Bread",
-            Icon = Resources.Load<Sprite>("Icons/Consumable_Bread"),
+            Type = Item_Combat_Type.Bread,
+            Icon = GameCatalog.Instance.GetAsset<Sprite>("Icons/Consumable_Bread"),
             Current = 5,
             Limit = 100
-        };
+        });
         // Create Char Runtime
         LoadedRuntime = data;
         LoadedRuntime.IsPlayer = true;
@@ -76,7 +76,6 @@ public class Standalone_Manager : MonoBehaviour {
         GameNotify.OpenUI("Combat");
 
         Combat_UI.instance?.Bind(LoadedRuntime);
-        Game_Inventory.instance?.Bind(new List<ItemCollection> { Coin, Bread });
         // 
         LoadedRuntime.OnCombatStart();
         LoadedObject.OnCombatStart();

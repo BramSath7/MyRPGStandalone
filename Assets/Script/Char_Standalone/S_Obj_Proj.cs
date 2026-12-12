@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Ability_Proj : MonoBehaviour
-{
+public class Ability_Proj : MonoBehaviour {
     public enum ProjMode { Linear, Homing, Orbit }
 
     [Header("Projectile Setting")]
@@ -117,14 +116,12 @@ public class Ability_Proj : MonoBehaviour
     {
         Cleanup();
 
-        if (OnRelease != null)
-        {
+        if (OnRelease != null) {
             var releaseAction = OnRelease;
             OnRelease = null;
             releaseAction.Invoke(this);
         }
-        else
-        {
+        else {
             Destroy(gameObject);
         }
     }
@@ -235,8 +232,7 @@ public class Ability_Proj : MonoBehaviour
         if (rb != null) rb.MovePosition(rb.position + moveStep);
         else transform.position += (Vector3)moveStep;
 
-        if (MaxRadius > 0 && Vector2.Distance(startPos, transform.position) >= MaxRadius)
-        {
+        if (MaxRadius > 0 && Vector2.Distance(startPos, transform.position) >= MaxRadius) {
             OnRadius?.Invoke();
             Despawn();
         }

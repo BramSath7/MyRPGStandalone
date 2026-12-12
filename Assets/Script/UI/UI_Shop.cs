@@ -68,13 +68,13 @@ public class Shop_Item {
     public bool CanBuy => 
         SelectedValue > 0 && 
         CurrentStock >= SelectedValue && 
-        Standalone_Manager.Instance.Coin.Current >= TotalPrice;
+        A_Inventory.Instance?.GetItem("Coin").Current >= TotalPrice;
     public int TotalPrice => SelectedValue * ReqValue;
     //
     public event System.Action OnChanged;
     public void Buy() {
         if (!CanBuy) return;
-        Standalone_Manager.Instance.Coin.Spend(TotalPrice);
+        A_Inventory.Instance?.GetItem("Coin").Spend(TotalPrice);
         OnBuy();
         CurrentStock -= SelectedValue;
         SelectedValue = 0;

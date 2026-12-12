@@ -6,6 +6,7 @@ public class Unit {
     public string Name;
     public Level LevelProgress = new();
     public ElementType Element;
+    public Unit_Module Module = new();
     public Unit_Stat Stats = new();
     public Unit_Status Status = new();
     public Unit_Buff Buff = new();
@@ -27,15 +28,18 @@ public class Unit {
     public Unit() {
         Abilities = new(this);
         Chain = new(this);
+        Module = new(this);
     }
     //
     public virtual void OnInstance(int level = 1) { }
     public virtual void OnCombatStart() {
         OnStart?.Invoke();
+        Module?.NotifyCombatStart();
         IsInitialized = true; 
     }
     public virtual void OnCombatEnd() {
         OnEnd?.Invoke();
+        Module?.NotifyCombatEnd();
         IsInitialized = false;     
     }
     public void Update(float dt) {

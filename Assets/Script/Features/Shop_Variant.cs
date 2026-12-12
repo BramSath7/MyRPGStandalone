@@ -13,7 +13,7 @@ public class Shop_Bread : Shop_Item {
         ReqItem = "Gold";
     }
     public override void OnBuy() {
-        Standalone_Manager.Instance?.Bread.Gain(SelectedValue * Stack);
+        A_Inventory.Instance.GetItem("Bread").Gain(SelectedValue * Stack);
         GameNotify.BuyItem(this);
     }
 }
