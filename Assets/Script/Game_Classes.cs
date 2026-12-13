@@ -41,12 +41,16 @@ public class Level {
     }
 }
 
+
 [System.Serializable]
 public class ItemStack {
     public string itemID;
     public int amount;
 }
-
+public class IDValue {
+    public string ID;
+    public int Value;
+}
 public sealed class PoolBucket<T> : IPoolBucket where T : Component {
     public readonly Dictionary<string, Object_Pool<T>> Pools = new();
     public readonly List<(Object_Pool<T> pool, T obj)> Active = new();
@@ -65,7 +69,6 @@ public sealed class PoolBucket<T> : IPoolBucket where T : Component {
         Pools.Clear();
     }
 }
-
 public class Object_Pool<T> where T : Component {
     private readonly GameObject _Prefab;
     private readonly Queue<T> _Pool = new();

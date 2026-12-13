@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b766bb0de5ab0704f96916e1e0fcf5ac, type: 3}
+  m_Name: F_Processor_000
+  m_EditorClassIdentifier: Assembly-CSharp::FacilityTemplate
+  FacilityID: Processor_Smelter
+  FacilityName: Smelter
+  Type: 1
+  uiIcon: {fileID: 599682895, guid: 346beea54793b6244b29edcbdb5ef496, type: 3}
+  prefab: {fileID: 4115577627657520348, guid: 7f18d6846823b584aaab0d7a9b681561, type: 3}
+  size: {x: 3, y: 2}
+  sortingLayer: Buildings
+  canRotate: 1
+  effectRadius: 0
+  StorageCapacity: 50
+  ProcessDuration: 2
+  powerGeneration: 0
+  PowerConsumption: 10
+  WorkerSlot: 2
+  levelBlueprints:
+  - blueprints:
+    - {fileID: 11400000, guid: 739219b7ed2a9854c876789f33464156, type: 2}
+    - {fileID: 11400000, guid: 69cc9322340a1e147b1a63d1de9abe24, type: 2}
+    - {fileID: 11400000, guid: e68081dc71f01244b9b9e812eaee230c, type: 2}
+  MinedID: 
+  yieldPerCycle: 1

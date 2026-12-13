@@ -1,22 +1,20 @@
 using UnityEngine;
-
-[CreateAssetMenu(menuName = "Data/Item/Equip")]
-public class Data_Equip : Data_Item {
-    public EquipType Equip;
+[CreateAssetMenu(menuName = "Data/Item/Combat")]
+public class D_Item_Combat : Data_Item {
+    public Item_Combat_Type CombatType = Item_Combat_Type.Bread;
     protected override void OnValidate() {
         base.OnValidate();
-        Type = ItemType.Equipment;
-        Limit = 1;
+        Type = ItemType.Consumable;
     }
 }
 public class Item_Combat : ItemCollection {
-    public Item_Combat_Type Type;
+    public Item_Combat_Type CombatType;
     public Unit Owner { get; private set; }
     private GameObject prefab;
-    public Item_Combat(Data_Item data, Item_Combat_Type type) : base(data) {
-        Type = type;
-    }
 
+    public Item_Combat(D_Item_Combat data) : base(data) {
+        if (data != null) CombatType = data.CombatType;
+    }
     public void Attach(Unit owner) {
         if (Owner == owner) return;
         Detach();
@@ -31,15 +29,14 @@ public class Item_Combat : ItemCollection {
     }
 
     protected virtual void OnAttach() {
-        if (Type == Item_Combat_Type.Bomb) {
+        if (CombatType == Item_Combat_Type.Bomb && GameCatalog.Instance != null) {
             prefab = GameCatalog.Instance.GetPrefab("Prop_Item");
         }
-
     }
 
     protected virtual void OnDetach()
     {
-        // Tempat unsubscribe event combat agar tidak leak
+        prefab = null;
     }
 
     public void OnClick() => Use();
@@ -47,7 +44,7 @@ public class Item_Combat : ItemCollection {
     public bool Use() {
         if (Owner == null || Current <= 0) return false;
 
-        bool used = Type switch {
+        bool used = CombatType switch {
             Item_Combat_Type.Bread => UseBread(),
             Item_Combat_Type.Bomb => UseBomb(),
             _ => false

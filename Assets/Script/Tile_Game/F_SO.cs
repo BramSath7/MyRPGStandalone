@@ -38,6 +38,9 @@ public class FacilityTemplate: ScriptableObject {
         }
         return result;
     }
+    [Header("Extractor")]
+    public string MinedID;
+    public int yieldPerCycle = 1;
 }
 
 [Serializable]

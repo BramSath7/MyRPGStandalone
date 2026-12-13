@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 312867844947221438}
   - component: {fileID: 3270224137598076247}
   m_Layer: 0
-  m_Name: F_Obj_2x2
+  m_Name: F_Obj_3x3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.9896, y: 2.0423, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1339970279172466938}

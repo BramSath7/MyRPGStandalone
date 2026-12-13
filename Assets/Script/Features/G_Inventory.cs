@@ -12,6 +12,7 @@ public class A_Inventory {
     public List<ItemCollection> GetItems => items.Values.ToList();
 
     public event Action<ItemCollection> OnItemRegistered;
+    public event Action<ItemCollection, int> OnItemAdded;
 
     public A_Inventory(Func<string, Data_Item> dataResolver = null) {
         Instance = this;
@@ -37,8 +38,7 @@ public class A_Inventory {
     //
     public int GetCount(string id) => Get(id)?.Current ?? 0;
     public bool Has(string id, int amount = 1) => amount > 0 && GetCount(id) >= amount;
-    public void RegisterEntry(ItemCollection entry)
-    {
+    public void RegisterEntry(ItemCollection entry) {
         if (entry == null || string.IsNullOrEmpty(entry.ID)) return;
         if (entry.Data == null)
         {
@@ -51,13 +51,18 @@ public class A_Inventory {
     public int Add(Data_Item data, int amount = 1) {
         if (data == null || string.IsNullOrEmpty(data.ID) || amount <= 0) return 0;
         var entry = GetOrCreate(data.ID, data);
-        return entry.Gain(amount);
+        int added = entry.Gain(amount);
+        if (added > 0) OnItemAdded?.Invoke(entry, added);
+        return added;
     }
-    public int Add(string id, int amount = 1)  {
+
+    public int Add(string id, int amount = 1) {
         if (string.IsNullOrEmpty(id) || amount <= 0) return 0;
         var data = resolver?.Invoke(id);
         var entry = GetOrCreate(id, data);
-        return entry.Gain(amount);
+        int added = entry.Gain(amount);
+        if (added > 0) OnItemAdded?.Invoke(entry, added);
+        return added;
     }
 
     public bool Spend(string id, int amount = 1) {

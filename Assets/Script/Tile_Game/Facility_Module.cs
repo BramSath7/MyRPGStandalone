@@ -42,14 +42,17 @@ public class StoreModule : FacilityModule {
         outputSlots.Add(new ItemStack { itemID = itemID, amount = amount });
         return true;
     }
-}
-[System.Serializable]
-public class PowerModule : FacilityModule {
-    public int powerGeneration = 0;  // Diisi > 0 jika Generator
-    public int powerConsumption = 0; // Diisi > 0 jika Mesin Pemakai Daya
-    public bool hasEnoughPower = true; // Di-update oleh PowerGridManager
+    public bool TryConsumeOutput(string itemID, int amount)
+    {
+        if (string.IsNullOrEmpty(itemID) || amount <= 0) return false;
 
-    public bool CanOperate => powerConsumption == 0 || hasEnoughPower;
+        var existing = outputSlots.Find(s => s.itemID == itemID);
+        if (existing == null || existing.amount < amount) return false;
+
+        existing.amount -= amount;
+        if (existing.amount <= 0) outputSlots.Remove(existing);
+        return true;
+    }
 }
 [System.Serializable]
 public class ExtractorModule : FacilityModule {
@@ -67,33 +70,32 @@ public class ExtractorModule : FacilityModule {
         power = owner.GetModule<PowerModule>();
     }
 
-    public override void OnTick(float deltaTime)
-    {
+    public override void OnTick(float deltaTime) {
         if (store == null || progress == null) return;
-        if (power != null && !power.CanOperate) return; // Berhenti jika tidak ada listrik
-
-        // Mulai menggali jika belum bekerja dan slot output belum penuh
-        if (!progress.isWorking)
-        {
-            if (CanFitOutput())
-            {
+        if (power != null && !power.CanOperate) return; 
+        if (!progress.isWorking) {
+            if (CanFitOutput()) {
                 progress.isWorking = true;
             }
         }
-        else
-        {
-            if (progress.Advance(deltaTime))
-            {
+        else {
+            if (progress.Advance(deltaTime)) {
                 store.TryAddOutput(minedItemID, yieldPerCycle);
             }
         }
     }
 
-    private bool CanFitOutput()
-    {
+    private bool CanFitOutput() {
         var existing = store.outputSlots.Find(s => s.itemID == minedItemID);
         return existing == null || (existing.amount + yieldPerCycle <= store.maxStackCapacity);
     }
+}
+[System.Serializable]
+public class PowerModule : FacilityModule {
+    public int powerGeneration = 0;  // Diisi > 0 jika Generator
+    public int powerConsumption = 0; // Diisi > 0 jika Mesin Pemakai Daya
+    public bool hasEnoughPower = true; // Di-update oleh PowerGridManager
+    public bool CanOperate => powerConsumption == 0 || hasEnoughPower;
 }
 [System.Serializable]
 public class GeneratorModule : FacilityModule {
@@ -112,7 +114,7 @@ public class GeneratorModule : FacilityModule {
 
         if (power != null) {
             basePowerOutput = power.powerGeneration;
-            power.powerGeneration = 0; // Awalnya 0 sampai bahan bakar dimasukkan
+            power.powerGeneration = 0; 
         }
     }
 
@@ -129,8 +131,7 @@ public class GeneratorModule : FacilityModule {
                 power.powerGeneration = 0; // Bahan bakar habis -> daya mati
             }
         }
-        else
-        {
+        else {
             if (progress.Advance(deltaTime)) {
                 power.powerGeneration = 0;
             }

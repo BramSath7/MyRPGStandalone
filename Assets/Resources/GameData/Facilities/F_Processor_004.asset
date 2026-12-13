@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b766bb0de5ab0704f96916e1e0fcf5ac, type: 3}
-  m_Name: F_Command
+  m_Name: F_Processor_004
   m_EditorClassIdentifier: Assembly-CSharp::FacilityTemplate
-  FacilityID: Sample_Depot
-  FacilityName: Command Depot
-  Type: 8
-  uiIcon: {fileID: 21300000, guid: 6b6fd3f59ae45864286df43a2671b9f8, type: 3}
-  prefab: {fileID: 5117963594121558715, guid: 869d495b526d7f24b839cda3a71df77c, type: 3}
-  size: {x: 1, y: 1}
+  FacilityID: Processor_Grinder
+  FacilityName: Grinder
+  Type: 1
+  uiIcon: {fileID: -682153285, guid: 346beea54793b6244b29edcbdb5ef496, type: 3}
+  prefab: {fileID: 4115577627657520348, guid: 7f18d6846823b584aaab0d7a9b681561, type: 3}
+  size: {x: 3, y: 2}
   sortingLayer: Buildings
   canRotate: 1
   effectRadius: 0
@@ -26,3 +26,8 @@ MonoBehaviour:
   powerGeneration: 0
   PowerConsumption: 10
   WorkerSlot: 2
+  levelBlueprints:
+  - blueprints:
+    - {fileID: 11400000, guid: 7f8920b649c438744a58decf8734bec3, type: 2}
+  MinedID: 
+  yieldPerCycle: 1

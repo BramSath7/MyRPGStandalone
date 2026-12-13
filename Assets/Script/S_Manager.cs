@@ -34,7 +34,7 @@ public class Standalone_Manager : MonoBehaviour {
     public void StartGame(Unit data) {
         Inventory.Clear();
         Inventory.Add("Coin");
-        Inventory.RegisterEntry(new Item_Combat(GameCatalog.Instance.GetAsset<Data_Item>("Bread"), Item_Combat_Type.Bread));
+        Inventory.RegisterEntry(new Item_Combat(GameCatalog.Instance.GetAsset<D_Item_Combat>("Bread")));
         Inventory.Add("Bread", 5);
         // Create Char Runtime
         LoadedRuntime = data;

@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
-[Serializable] 
+using System.Collections.Generic;
+
+[Serializable]
 public class DepotModule : FacilityModule {
     private StoreModule store;
     private SpriteRenderer outputRenderer;
@@ -9,74 +11,137 @@ public class DepotModule : FacilityModule {
 
     public float syncInterval = 0.5f;
     public float outputVisualOffset = 0.45f;
-    public string selectedOutputItemID = "";
+    public int maxOutputFilters = 3;
+    public List<string> outputItemIDs = new() { "", "", "" };
     private float timer = 0f;
 
-    public override void Initialize(FacilityObject facility) {
+    public string selectedOutputItemID
+    {
+        get => GetOutputItem(0);
+        set => SetOutputItem(0, value);
+    }
+
+    public override void Initialize(FacilityObject facility)
+    {
         base.Initialize(facility);
         store = owner.GetModule<StoreModule>();
         timer = 0f;
         lastOutputItemID = "";
         lastRotationZ = int.MinValue;
+        EnsureFilterSize();
 
         Transform visual = owner.transform.Find("OutputItemVisual");
-        if (visual != null) {
+        if (visual != null)
+        {
             outputRenderer = visual.GetComponent<SpriteRenderer>();
             if (outputRenderer != null) outputRenderer.enabled = false;
         }
     }
 
-    public void SetOutputItem(string itemID)
+    public string GetOutputItem(int slotIndex)
     {
-        selectedOutputItemID = itemID ?? "";
+        EnsureFilterSize();
+        if (slotIndex < 0 || slotIndex >= outputItemIDs.Count) return "";
+        return outputItemIDs[slotIndex] ?? "";
+    }
+
+    public void SetOutputItem(string itemID) => SetOutputItem(0, itemID);
+
+    public void SetOutputItem(int slotIndex, string itemID)
+    {
+        EnsureFilterSize();
+        if (slotIndex < 0 || slotIndex >= outputItemIDs.Count) return;
+        outputItemIDs[slotIndex] = itemID ?? "";
         UpdateOutputVisual();
     }
 
-    public override void OnTick(float deltaTime) {
+    public override void OnTick(float deltaTime)
+    {
         if (owner == null || A_Inventory.Instance == null) return;
         if (store == null) store = owner.GetModule<StoreModule>();
         if (store == null) return;
 
+        EnsureFilterSize();
         UpdateOutputVisual();
 
         timer += deltaTime;
         if (timer < syncInterval) return;
         timer = 0f;
-        // 1. Serap barang masuk (inputSlots -> A_Inventory)
-        if (store.inputSlots.Count > 0) {
-            ItemStack stack = store.inputSlots[0];
-            if (stack != null && stack.amount > 0) {
-                int added = A_Inventory.Instance.Add(stack.itemID, stack.amount);
-                if (added > 0)
-                    store.TryConsumeInput(stack.itemID, added);
-            }
+
+        // 1. Serap seluruh barang masuk (inputSlots -> A_Inventory)
+        for (int i = store.inputSlots.Count - 1; i >= 0; i--)
+        {
+            ItemStack stack = store.inputSlots[i];
+            if (stack == null || string.IsNullOrEmpty(stack.itemID) || stack.amount <= 0) continue;
+
+            string id = stack.itemID;
+            int added = A_Inventory.Instance.Add(id, stack.amount);
+            if (added > 0)
+                store.TryConsumeInput(id, added);
         }
 
-        // 2. Suplai barang keluar (A_Inventory -> outputSlots) untuk ditarik Conveyor
-        if (!string.IsNullOrEmpty(selectedOutputItemID) && store.outputSlots.Count == 0)  {
-            if (A_Inventory.Instance.Spend(selectedOutputItemID, 1)) {
-                if (!store.TryAddOutput(selectedOutputItemID, 1))
-                    A_Inventory.Instance.Add(selectedOutputItemID, 1);
+        // 2. Suplai barang keluar per filter slot (A_Inventory -> outputSlots) untuk ditarik Conveyor
+        for (int i = 0; i < outputItemIDs.Count; i++)
+        {
+            string id = outputItemIDs[i];
+            if (string.IsNullOrEmpty(id) || HasQueuedOutput(id)) continue;
+
+            if (A_Inventory.Instance.Spend(id, 1))
+            {
+                if (!store.TryAddOutput(id, 1))
+                    A_Inventory.Instance.Add(id, 1);
             }
         }
     }
 
-    private void UpdateOutputVisual() {
+    private void EnsureFilterSize()
+    {
+        int target = Mathf.Max(1, maxOutputFilters);
+        while (outputItemIDs.Count < target)
+            outputItemIDs.Add("");
+    }
+
+    private bool HasQueuedOutput(string itemID)
+    {
+        for (int i = 0; i < store.outputSlots.Count; i++)
+        {
+            var s = store.outputSlots[i];
+            if (s != null && s.itemID == itemID && s.amount > 0)
+                return true;
+        }
+        return false;
+    }
+
+    private string GetPrimaryOutputID()
+    {
+        for (int i = 0; i < outputItemIDs.Count; i++)
+        {
+            if (!string.IsNullOrEmpty(outputItemIDs[i]))
+                return outputItemIDs[i];
+        }
+        return "";
+    }
+
+    private void UpdateOutputVisual()
+    {
         if (outputRenderer == null || owner == null) return;
 
-        if (string.IsNullOrEmpty(selectedOutputItemID)) {
+        string visualID = GetPrimaryOutputID();
+        if (string.IsNullOrEmpty(visualID))
+        {
             outputRenderer.enabled = false;
             lastOutputItemID = "";
             return;
         }
 
-        bool itemChanged = lastOutputItemID != selectedOutputItemID;
+        bool itemChanged = lastOutputItemID != visualID;
         bool rotChanged = lastRotationZ != owner.RotationZ;
         if (!itemChanged && !rotChanged) return;
 
-        if (itemChanged) {
-            lastOutputItemID = selectedOutputItemID;
-            outputRenderer.sprite = ResolveItemSprite(selectedOutputItemID);
+        if (itemChanged)
+        {
+            lastOutputItemID = visualID;
+            outputRenderer.sprite = visualID.ResolveItemIcon();
         }
 
         lastRotationZ = owner.RotationZ;
@@ -86,16 +151,8 @@ public class DepotModule : FacilityModule {
         outputRenderer.transform.rotation = Quaternion.identity;
         outputRenderer.enabled = outputRenderer.sprite != null;
     }
-
-    private static Sprite ResolveItemSprite(string itemID) {
-        Sprite icon = A_Inventory.Instance?.Get(itemID)?.Icon;
-        if (icon != null) return icon;
-
-        return GameCatalog.Instance != null
-            ? GameCatalog.Instance.GetAsset<Data_Item>(itemID)?.Icon
-            : null;
-    }
 }
+
 [Serializable]
 public class ConveyorModule : FacilityModule
 {

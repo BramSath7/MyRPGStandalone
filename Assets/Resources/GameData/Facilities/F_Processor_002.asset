@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b766bb0de5ab0704f96916e1e0fcf5ac, type: 3}
-  m_Name: F_Mixer
+  m_Name: F_Processor_002
   m_EditorClassIdentifier: Assembly-CSharp::FacilityTemplate
-  FacilityID: F_Mixer
-  FacilityName: Mixer
+  FacilityID: Processor_Distiller
+  FacilityName: Distiller
   Type: 1
-  uiIcon: {fileID: 835429140, guid: 765cdb07783cb444691d2b9bf1dfd05b, type: 3}
+  uiIcon: {fileID: 1114830544, guid: 346beea54793b6244b29edcbdb5ef496, type: 3}
   prefab: {fileID: 4115577627657520348, guid: 7f18d6846823b584aaab0d7a9b681561, type: 3}
   size: {x: 3, y: 2}
   sortingLayer: Buildings
@@ -28,4 +28,7 @@ MonoBehaviour:
   WorkerSlot: 2
   levelBlueprints:
   - blueprints:
-    - {fileID: 11400000, guid: e68081dc71f01244b9b9e812eaee230c, type: 2}
+    - {fileID: 11400000, guid: 783b24dd07232154a9a26d74bc485841, type: 2}
+    - {fileID: 11400000, guid: 183f1b1c6da81bf42bd1079879bfb429, type: 2}
+  MinedID: 
+  yieldPerCycle: 1

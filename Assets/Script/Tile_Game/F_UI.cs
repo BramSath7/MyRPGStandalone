@@ -12,15 +12,9 @@ public class Facility_UI : MonoBehaviour
     public Transform catalogContainer;
     public FacilityItemUI itemUIPrefab;
 
-    [Header("UI Panel Inspeksi")]
-    public FacilityInspectPanel inspectPanel;
-
     [Header("UI Panel Konfirmasi Penempatan")]
     public FacilityPlacementPanel placementPanel;
     public Button exitButton;
-
-    [Header("Sub-Panel Pemilih Opsi")]
-    public FacilityOptionPickerPanel optionPickerPanel;
 
     private readonly List<FacilityItemUI> catalogItems = new();
     private FacilityTemplate highlightedTemplate;
@@ -31,8 +25,6 @@ public class Facility_UI : MonoBehaviour
     {
         if (facilitySystem == null)
             facilitySystem = Facility_System.Instance;
-        if (inspectPanel == null)
-            inspectPanel = FacilityInspectPanel.Instance;
     }
 
     private void Start()
@@ -41,15 +33,7 @@ public class Facility_UI : MonoBehaviour
         PopulateCatalog();
 
         exitButton.BindButton(() => Game_UI.instance.Back());
-        if (inspectPanel != null)
-        {
-            inspectPanel.BindFacilityActions(
-                OpenInsertItemPicker,
-                OpenBlueprintPicker,
-                OpenAssignUnitPicker
-            );
-            inspectPanel.Hide();
-        }
+        
         if (placementPanel != null)
         {
             placementPanel.BindActions(
@@ -133,7 +117,6 @@ public class Facility_UI : MonoBehaviour
     {
         RefreshCatalogHighlight(null);
     }
-
     private void HandleCellTapped(Vector3Int cellPos)
     {
         if (isPreviewActive)
@@ -144,12 +127,8 @@ public class Facility_UI : MonoBehaviour
 
         if (facilitySystem == null) return;
         FacilityObject target = facilitySystem.GetFacilityAt((Vector2Int)cellPos);
-        if (target != null)
-            target.InspectFacility();
-        else
-            inspectPanel?.Hide();
+        target.InspectFacility();
     }
-
     private void HandleDragEnded(Vector3Int cellPos)
     {
         Facility_Notify.DragCellChanged(cellPos);
@@ -171,57 +150,5 @@ public class Facility_UI : MonoBehaviour
     private void HandlePreviewInfoChanged(FacilityPreviewInfo? info)
     {
         placementPanel?.ShowInfo(info);
-    }
-
-    private void OpenInsertItemPicker() {
-        FacilityObject target = inspectPanel != null ? inspectPanel.CurrentFacility : null;
-        var inv = A_Inventory.Instance;
-        if (target == null || optionPickerPanel == null || inv == null) return;
-
-        StoreModule store = target.GetModule<StoreModule>();
-        if (store == null) return;
-
-        List<FacilityPickerOption> options = new();
-        foreach (var kv in inv.Items)
-        {
-            string key = kv.Key;
-            ItemCollection entry = kv.Value;
-            if (entry == null || entry.Current <= 0) continue;
-
-            options.Add(new FacilityPickerOption($"{entry.Name} (x{entry.Current})", () =>
-            {
-                if (!inv.Spend(key, 1)) return;
-                if (store.TryInsertInput(key, 1))
-                    inspectPanel?.RefreshView();
-                else
-                    inv.Add(key, 1);
-            }));
-        }
-        optionPickerPanel.Show("Pilih Item Input", options);
-    }
-    private void OpenBlueprintPicker() {
-        FacilityObject target = inspectPanel != null ? inspectPanel.CurrentFacility : null;
-        if (target == null || target.TemplateData == null || optionPickerPanel == null)
-            return;
-
-        int level = facilitySystem != null ? facilitySystem.currentBaseLevel : 1;
-        List<FacilityPickerOption> options = new();
-
-        foreach (FacilityBlueprint bp in target.TemplateData.GetAvailableBlueprints(level))  {
-            FacilityBlueprint captured = bp;
-            options.Add(new FacilityPickerOption(captured.Name, () => {
-                if (target.TrySelectBlueprint(captured))
-                    inspectPanel?.RefreshView();
-            }));
-        }
-
-        optionPickerPanel.Show("Pilih Blueprint", options);
-    }
-    private void OpenAssignUnitPicker() {
-        FacilityObject target = inspectPanel != null ? inspectPanel.CurrentFacility : null;
-        if (target == null || optionPickerPanel == null) return;
-
-        List<FacilityPickerOption> options = new();
-        optionPickerPanel.Show("Assign Unit", options);
     }
 }

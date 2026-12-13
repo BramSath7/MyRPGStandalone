@@ -32,8 +32,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1029676732803572263}
   - {fileID: 8436054145283878170}
+  - {fileID: 1029676732803572263}
   - {fileID: 3285800232723749351}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -137,10 +137,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Slot_Inventory
   Data:
-    Name: 
-    Icon: {fileID: 0}
+    ID: 
     Current: 0
-    Limit: 999
   Icon: {fileID: 6378019685991868159}
   txtName: {fileID: 3526749025461601082}
   txtValue: {fileID: 7339562535068698190}
@@ -178,7 +176,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0000023246, y: -53.9}
+  m_AnchoredPosition: {x: -0.0000023246, y: -57.1}
   m_SizeDelta: {x: 133.1641, y: 24.106}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3335288564374148819
@@ -218,8 +216,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -390,8 +388,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 21.163391}
-  m_SizeDelta: {x: 0, y: -42.3268}
+  m_AnchoredPosition: {x: 0, y: 62.5}
+  m_SizeDelta: {x: 0, y: -125}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3235312983534530036
 CanvasRenderer:
