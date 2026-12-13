@@ -20,12 +20,12 @@ public class UI_Item_Combat : MonoBehaviour {
         GameNotify.OnGameLoaded -= Init;
     }
     public void Init() {
-        var coin = A_Inventory.Instance.GetItem("Coin");
+        var coin = A_Inventory.Instance.Get("Coin");
         Coin.sprite = coin.Icon;
         CoinTxt.text = coin.Current.ToString();
         coin.OnCurrentChanged += value => { CoinTxt.text = $"Coin: {value}x"; };
 
-        var bread = A_Inventory.Instance.GetItem<Item_Combat>("Bread");
+        var bread = A_Inventory.Instance.Get<Item_Combat>("Bread");
         Slot_1.InitRuntime(bread);
     }
 }

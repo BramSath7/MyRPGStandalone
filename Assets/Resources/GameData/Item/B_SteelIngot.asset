@@ -10,16 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ec8af0a4bbdc6474ebf7cce6af7499b1, type: 3}
-  m_Name: F_B_SteelIngot
+  m_Name: B_SteelIngot
   m_EditorClassIdentifier: Assembly-CSharp::FacilityBlueprint
-  blueprintId: bp_steel_ingot
-  blueprintName: Steel Ingot
+  ID: B_SteelIngot
+  Name: Blueprint Steel Ingot
+  Detail: 
+  Type: 4
+  Limit: 1
+  Icon: {fileID: 1197362172, guid: 8eb470dbd07ddec4286de7cae10904ea, type: 3}
   requiredFacilityType: 1
   craftDuration: 3
   inputs:
-  - itemID: 'IronOre '
+  - itemID: M_Ingot_Iron
     amount: 1
-  - itemID: Coal
+  - itemID: M_Powder_Carbon
     amount: 1
   outputs:
   - itemID: SteelIngot

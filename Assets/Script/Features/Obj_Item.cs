@@ -24,7 +24,7 @@ public class Obj_Item : MonoBehaviour {
         if (collected) return;
         if (other.GetComponentInParent<Object_Character>() == null) return;
 
-        var item = A_Inventory.Instance?.GetItem(ID);
+        var item = A_Inventory.Instance?.Get(ID);
         if (item == null) return;
 
         collected = true;

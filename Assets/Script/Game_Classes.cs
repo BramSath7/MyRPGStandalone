@@ -47,27 +47,6 @@ public class ItemStack {
     public int amount;
 }
 
-[System.Serializable]
-public class ItemCollection {
-    public string Name;
-    public Sprite Icon;
-
-    public int Current;
-    public int Limit = 999;
-    public event System.Action<int> OnCurrentChanged;
-    public void Gain(int amount) {
-        Current = Mathf.Min(Current + amount, Limit);
-        OnCurrentChanged?.Invoke(Current);
-        GameNotify.GainItem(this, Current);
-    }
-    public bool Spend(int amount) {
-        if (Current < amount) return false;
-        Current -= amount;
-        OnCurrentChanged?.Invoke(Current);
-        return true;
-    }
-}
-
 public sealed class PoolBucket<T> : IPoolBucket where T : Component {
     public readonly Dictionary<string, Object_Pool<T>> Pools = new();
     public readonly List<(Object_Pool<T> pool, T obj)> Active = new();

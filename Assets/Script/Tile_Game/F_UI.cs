@@ -2,11 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Facility_UI : MonoBehaviour {
+public class Facility_UI : MonoBehaviour
+{
     [Header("Referensi Modul")]
     public Facility_System facilitySystem;
-    public Facility_Input facilityInput;
-    public Facility_Preview facilityPreview;
     public bool placeImmediatelyOnDrop = false;
 
     [Header("UI Hotbar Katalog")]
@@ -19,81 +18,73 @@ public class Facility_UI : MonoBehaviour {
     [Header("UI Panel Konfirmasi Penempatan")]
     public FacilityPlacementPanel placementPanel;
     public Button exitButton;
+
     [Header("Sub-Panel Pemilih Opsi")]
     public FacilityOptionPickerPanel optionPickerPanel;
+
     private readonly List<FacilityItemUI> catalogItems = new();
-    private FacilityObject selectedFacility;
+    private FacilityTemplate highlightedTemplate;
+    private bool isPreviewActive;
+    private bool isPreviewValid;
 
     private void ResolveReferences()
     {
         if (facilitySystem == null)
             facilitySystem = Facility_System.Instance;
-        if (facilityInput == null)
-            facilityInput = Facility_Input.instance;
-        if (facilityPreview == null)
-            facilityPreview = Facility_Preview.instance;
         if (inspectPanel == null)
             inspectPanel = FacilityInspectPanel.Instance;
     }
-    private void Start()    {
+
+    private void Start()
+    {
+        ResolveReferences();
         PopulateCatalog();
 
         exitButton.BindButton(() => Game_UI.instance.Back());
-        if (inspectPanel != null) {
-            inspectPanel.BindActions(RemoveSelectedFacility, () => {
-                optionPickerPanel?.Hide();
-                SelectFacility(null);
-            });
-            inspectPanel.BindFacilityActions(OpenInsertItemPicker, OpenBlueprintPicker, OpenAssignUnitPicker);
+        if (inspectPanel != null)
+        {
+            inspectPanel.BindFacilityActions(
+                OpenInsertItemPicker,
+                OpenBlueprintPicker,
+                OpenAssignUnitPicker
+            );
             inspectPanel.Hide();
         }
-        if (placementPanel != null) {
+        if (placementPanel != null)
+        {
             placementPanel.BindActions(
-                ConfirmPlacement,
-                () => facilityPreview?.Rotate(),
-                CancelSelectTemplate
+                Facility_Notify.RequestConfirm,
+                Facility_Notify.RequestRotate,
+                Facility_Notify.RequestCancel
             );
             placementPanel.Hide();
         }
     }
-    private void OnEnable()    {
+
+    private void OnEnable()
+    {
         ResolveReferences();
 
-        Facility_Notify.onSelectCallback += HandleTemplateSelected;
-        Facility_Notify.onBeginDragCallback += HandleTemplateDragStart;
-        Facility_Notify.OnDragCallback += HandleTemplateDragMove;
-        Facility_Notify.OnEndDragCallback += HandleTemplateDragEnd;
-        Facility_Notify.OnBaseLevelChanged += HandleBaseLevelChanged;
-
-        if (facilityInput != null)        {
-            facilityInput.OnCellTapped += HandleCellTapped;
-            facilityInput.OnDragCellChanged += HandleDragCellChanged;
-            facilityInput.OnDragEnded += HandleDragEnded;
-        }
-        if (facilityPreview != null)        {
-            facilityPreview.OnPreviewStateChanged += HandlePreviewStateChanged;
-            facilityPreview.OnPreviewInfoChanged += HandlePreviewInfoChanged;
-        }
+        Facility_Notify.OnTemplateSelected += HandleTemplateSelected;
+        Facility_Notify.OnTemplateDragBegin += HandleTemplateDragSelected;
+        Facility_Notify.OnCancelRequested += HandleCancelRequested;
+        Facility_Notify.OnFacilityPlaced += HandleFacilityPlaced;
+        Facility_Notify.OnCellTapped += HandleCellTapped;
+        Facility_Notify.OnDragEnded += HandleDragEnded;
+        Facility_Notify.OnPreviewChanged += HandlePreviewStateChanged;
+        Facility_Notify.OnPreviewInfoChanged += HandlePreviewInfoChanged;
     }
+
     private void OnDisable()
     {
-        Facility_Notify.onSelectCallback -= HandleTemplateSelected;
-        Facility_Notify.onBeginDragCallback -= HandleTemplateDragStart;
-        Facility_Notify.OnDragCallback -= HandleTemplateDragMove;
-        Facility_Notify.OnEndDragCallback -= HandleTemplateDragEnd;
-        Facility_Notify.OnBaseLevelChanged -= HandleBaseLevelChanged;
-
-        if (facilityInput != null)
-        {
-            facilityInput.OnCellTapped -= HandleCellTapped;
-            facilityInput.OnDragCellChanged -= HandleDragCellChanged;
-            facilityInput.OnDragEnded -= HandleDragEnded;
-        }
-        if (facilityPreview != null)
-        {
-            facilityPreview.OnPreviewStateChanged -= HandlePreviewStateChanged;
-            facilityPreview.OnPreviewInfoChanged -= HandlePreviewInfoChanged;
-        }
+        Facility_Notify.OnTemplateSelected -= HandleTemplateSelected;
+        Facility_Notify.OnTemplateDragBegin -= HandleTemplateDragSelected;
+        Facility_Notify.OnCancelRequested -= HandleCancelRequested;
+        Facility_Notify.OnFacilityPlaced -= HandleFacilityPlaced;
+        Facility_Notify.OnCellTapped -= HandleCellTapped;
+        Facility_Notify.OnDragEnded -= HandleDragEnded;
+        Facility_Notify.OnPreviewChanged -= HandlePreviewStateChanged;
+        Facility_Notify.OnPreviewInfoChanged -= HandlePreviewInfoChanged;
     }
 
     private void PopulateCatalog()
@@ -114,45 +105,67 @@ public class Facility_UI : MonoBehaviour {
 
     private void RefreshCatalogHighlight(FacilityTemplate activeTemplate)
     {
+        highlightedTemplate = activeTemplate;
         foreach (FacilityItemUI item in catalogItems)
         {
             if (item != null)
                 item.SetSelected(activeTemplate != null && item.TemplateData == activeTemplate);
         }
     }
-    //
+
     private void HandleTemplateSelected(FacilityTemplate template)
     {
-        if (facilityPreview != null && facilityPreview.ActiveTemplate == template)
+        FacilityTemplate next = highlightedTemplate == template ? null : template;
+        RefreshCatalogHighlight(next);
+    }
+
+    private void HandleTemplateDragSelected(FacilityTemplate template, Vector2 _)
+    {
+        RefreshCatalogHighlight(template);
+    }
+
+    private void HandleCancelRequested()
+    {
+        RefreshCatalogHighlight(null);
+    }
+
+    private void HandleFacilityPlaced(FacilityObject _)
+    {
+        RefreshCatalogHighlight(null);
+    }
+
+    private void HandleCellTapped(Vector3Int cellPos)
+    {
+        if (isPreviewActive)
         {
-            CancelSelectTemplate();
+            Facility_Notify.DragCellChanged(cellPos);
             return;
         }
 
-        SelectFacility(null);
-        facilityPreview?.SelectTemplate(template);
-        RefreshCatalogHighlight(template);
+        if (facilitySystem == null) return;
+        FacilityObject target = facilitySystem.GetFacilityAt((Vector2Int)cellPos);
+        if (target != null)
+            target.InspectFacility();
+        else
+            inspectPanel?.Hide();
     }
-    private void HandleTemplateDragStart(FacilityTemplate template, Vector2 screenPos)
+
+    private void HandleDragEnded(Vector3Int cellPos)
     {
-        SelectFacility(null);
-        facilityPreview?.SelectTemplate(template);
-        RefreshCatalogHighlight(template);
-        facilityInput?.BeginUIDrag(screenPos);
+        Facility_Notify.DragCellChanged(cellPos);
+        if (!placeImmediatelyOnDrop) return;
+
+        if (isPreviewValid)
+            Facility_Notify.RequestConfirm();
+        else
+            Facility_Notify.RequestCancel();
     }
-    private void HandleTemplateDragMove(Vector2 screenPos)
+
+    private void HandlePreviewStateChanged(bool isActive, bool isValid)
     {
-        facilityInput?.UpdateUIDrag(screenPos);
-    }
-    private void HandleTemplateDragEnd(Vector2 screenPos)
-    {
-        facilityInput?.EndUIDrag(screenPos);
-    }
-    //
-    public void CancelSelectTemplate()
-    {
-        facilityPreview?.ExitBuildMode();
-        RefreshCatalogHighlight(null);
+        isPreviewActive = isActive;
+        isPreviewValid = isValid;
+        placementPanel?.SetPreviewState(isActive, isValid);
     }
 
     private void HandlePreviewInfoChanged(FacilityPreviewInfo? info)
@@ -160,134 +173,55 @@ public class Facility_UI : MonoBehaviour {
         placementPanel?.ShowInfo(info);
     }
 
-    private void HandleCellTapped(Vector3Int cellPos)
-    {
-        if (facilityPreview != null && facilityPreview.ActiveTemplate != null)
-        {
-            facilityPreview.ShowAtCell(cellPos);
-            return;
-        }
-
-        SelectFacility(facilitySystem.GetFacilityAt((Vector2Int)cellPos));
-    }
-    private void HandleDragCellChanged(Vector3Int cellPos)
-    {
-        facilityPreview?.ShowAtCell(cellPos);
-
-        FacilityObject existing = facilitySystem?.GetFacilityAt((Vector2Int)cellPos);
-        if (existing != null)
-            inspectPanel?.Show(existing);
-        else
-            inspectPanel?.Hide();
-    }
-
-    private void HandleDragEnded(Vector3Int cellPos)
-    {
-        if (facilityPreview == null) return;
-        facilityPreview.ShowAtCell(cellPos);
-
-        if (!placeImmediatelyOnDrop) return;
-
-        if (facilityPreview.IsValidPlacement)
-            ConfirmPlacement();
-        else
-            CancelSelectTemplate();
-    }
-
-    private void HandlePreviewStateChanged(bool isActive, bool isValid)
-    {
-        placementPanel?.SetPreviewState(isActive, isValid);
-    }
-
-    private void ConfirmPlacement()
-    {
-        if (facilityPreview == null || !facilityPreview.IsActive) return;
-
-        FacilityObject placed = facilitySystem.PlaceFacility(
-            facilityPreview.ActiveTemplate,
-            facilityPreview.CurrentCell,
-            facilityPreview.CurrentRotationZ
-        );
-
-        if (placed != null)
-            CancelSelectTemplate();
-    }
-
-    private void SelectFacility(FacilityObject target)
-    {
-        if (selectedFacility != target)
-        {
-            selectedFacility?.SetSelected(false);
-            selectedFacility = target;
-            selectedFacility?.SetSelected(true);
-        }
-
-        if (target != null)
-            inspectPanel?.Show(target);
-        else
-            inspectPanel?.Hide();
-    }
-
-    private void RemoveSelectedFacility()
-    {
-        if (selectedFacility == null) return;
-        if (facilitySystem.RemoveFacilityAt(selectedFacility.OriginGridPos, out _))
-            SelectFacility(null);
-    }
     private void OpenInsertItemPicker() {
-        if (selectedFacility == null || optionPickerPanel == null || A_Inventory.Instance == null) return;
+        FacilityObject target = inspectPanel != null ? inspectPanel.CurrentFacility : null;
+        var inv = A_Inventory.Instance;
+        if (target == null || optionPickerPanel == null || inv == null) return;
 
-        StoreModule store = selectedFacility.GetModule<StoreModule>();
+        StoreModule store = target.GetModule<StoreModule>();
         if (store == null) return;
 
         List<FacilityPickerOption> options = new();
-        foreach (var kv in A_Inventory.Instance.Items) {
+        foreach (var kv in inv.Items)
+        {
             string key = kv.Key;
             ItemCollection entry = kv.Value;
             if (entry == null || entry.Current <= 0) continue;
 
-            options.Add(new FacilityPickerOption($"{entry.Name} (x{entry.Current})", () => {
-                if (!A_Inventory.Instance.TryConsumeAmount(key, 1)) return;
+            options.Add(new FacilityPickerOption($"{entry.Name} (x{entry.Current})", () =>
+            {
+                if (!inv.Spend(key, 1)) return;
                 if (store.TryInsertInput(key, 1))
                     inspectPanel?.RefreshView();
                 else
-                    A_Inventory.Instance.TryAddAmount(key, 1);
+                    inv.Add(key, 1);
             }));
         }
         optionPickerPanel.Show("Pilih Item Input", options);
     }
-    private void OpenBlueprintPicker()
-    {
-        if (selectedFacility == null || optionPickerPanel == null) return;
+    private void OpenBlueprintPicker() {
+        FacilityObject target = inspectPanel != null ? inspectPanel.CurrentFacility : null;
+        if (target == null || target.TemplateData == null || optionPickerPanel == null)
+            return;
 
+        int level = facilitySystem != null ? facilitySystem.currentBaseLevel : 1;
         List<FacilityPickerOption> options = new();
-        // foreach (var bp in availableBlueprints) {
-        //     FacilityBlueprint captured = bp;
-        //     options.Add(new FacilityPickerOption(captured.blueprintName, () => {
-        //         if (selectedFacility.TrySelectBlueprint(captured))
-        //             inspectPanel?.RefreshView();
-        //     }));
-        // }
+
+        foreach (FacilityBlueprint bp in target.TemplateData.GetAvailableBlueprints(level))  {
+            FacilityBlueprint captured = bp;
+            options.Add(new FacilityPickerOption(captured.Name, () => {
+                if (target.TrySelectBlueprint(captured))
+                    inspectPanel?.RefreshView();
+            }));
+        }
+
         optionPickerPanel.Show("Pilih Blueprint", options);
     }
-
-    private void OpenAssignUnitPicker()
-    {
-        if (selectedFacility == null || optionPickerPanel == null) return;
+    private void OpenAssignUnitPicker() {
+        FacilityObject target = inspectPanel != null ? inspectPanel.CurrentFacility : null;
+        if (target == null || optionPickerPanel == null) return;
 
         List<FacilityPickerOption> options = new();
-        // foreach (var unit in availableUnits) {
-        //     Unit captured = unit;
-        //     options.Add(new FacilityPickerOption(captured.unitName, () => {
-        //         if (selectedFacility.TryAssignUnit(captured))
-        //             inspectPanel?.RefreshView();
-        //     }));
-        // }
         optionPickerPanel.Show("Assign Unit", options);
-    }
-    private void HandleBaseLevelChanged(int newLevel)
-    {
-        facilitySystem?.SetBaseLevel(newLevel);
-        facilityPreview?.UpdateBoundary();
     }
 }

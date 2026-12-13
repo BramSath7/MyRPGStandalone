@@ -12,7 +12,7 @@ public class Unit_Equip {
 }
 
 public enum EquipType { 
-    Head, Body, Primary, Secondary, Accesories, Gloves, Boots 
+    Head, Body, Primary, Secondary, Accesories, Gloves, Boots, None
 }
 public enum EqupHead { }
 

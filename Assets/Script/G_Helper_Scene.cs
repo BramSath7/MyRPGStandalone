@@ -35,4 +35,10 @@ public static class G_Helper_Scene {
             0f
         );
     }
+    public static Vector3Int ScreenToCell(this Grid grid, Vector2 screenPos) {
+        float depth = -Camera.main.transform.position.z;
+        Vector3 world = Camera.main.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, depth));
+        world.z = 0f;
+        return grid.WorldToCell(world);
+    }
 }

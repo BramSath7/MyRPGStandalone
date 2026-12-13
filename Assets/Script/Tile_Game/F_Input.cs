@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -7,38 +6,39 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class Facility_Input : MonoBehaviour
 {
-    public static Facility_Input instance;
-
     [Header("Referensi")]
     public Grid grid;
-    public Camera targetCamera;
 
     [Header("Pengaturan Sentuhan")]
     public float maxTapMovement = 15f;
     public float longPressDuration = 0.4f;
 
-    public event Action<Vector3Int> OnCellTapped;
-    public event Action<Vector3Int> OnCellLongPressed;
-    public event Action<Vector3Int> OnDragCellChanged;
-    public event Action<Vector3Int> OnDragEnded;
-
     private Vector2 touchStart;
     private Vector3Int pressingCell;
+    private Vector3Int lastDragCell;
     private float pressTimer;
     private bool touchActive;
     private bool isDraggingUI;
+    private bool hasLastDragCell;
     private int activeTouchId = -1;
 
-    private void Awake()
+    private void OnEnable()
     {
-        instance = this;
-        if (targetCamera == null) targetCamera = Camera.main;
+        Facility_Notify.OnTemplateDragBegin += HandleUIDragBegin;
+        Facility_Notify.OnTemplateDragMove += HandleUIDragMove;
+        Facility_Notify.OnTemplateDragEnd += HandleUIDragEnd;
+    }
+
+    private void OnDisable()
+    {
+        Facility_Notify.OnTemplateDragBegin -= HandleUIDragBegin;
+        Facility_Notify.OnTemplateDragMove -= HandleUIDragMove;
+        Facility_Notify.OnTemplateDragEnd -= HandleUIDragEnd;
     }
 
     private void Update()
     {
         if (isDraggingUI) return;
-
         if (HandleTouchscreen()) return;
 
 #if UNITY_EDITOR || UNITY_STANDALONE
@@ -136,8 +136,8 @@ public class Facility_Input : MonoBehaviour
 
     private void BeginPress(Vector2 screenPos)
     {
+        if (!TryGetCell(screenPos, out pressingCell)) return;
         touchStart = screenPos;
-        pressingCell = ScreenToCell(screenPos);
         pressTimer = 0f;
         touchActive = true;
     }
@@ -155,19 +155,57 @@ public class Facility_Input : MonoBehaviour
 
     private void EndPress(Vector2 screenPos)
     {
-        Vector3Int endCell = ScreenToCell(screenPos);
+        bool valid = TryGetCell(screenPos, out Vector3Int endCell);
         ResetTouch();
-        OnCellTapped?.Invoke(endCell);
+        if (valid)
+            Facility_Notify.CellTapped(endCell);
     }
 
-    private void TickLongPress()
-    {
-        if ((pressTimer += Time.deltaTime) >= longPressDuration)
-        {
+    private void TickLongPress() {
+        if ((pressTimer += Time.deltaTime) >= longPressDuration) {
             Vector3Int cell = pressingCell;
             ResetTouch();
-            OnCellLongPressed?.Invoke(cell);
+            Facility_Notify.CellLongPressed(cell);
         }
+    }
+
+    private void HandleUIDragBegin(FacilityTemplate template, Vector2 screenPos)
+    {
+        isDraggingUI = true;
+        ResetTouch();
+        if (!TryGetCell(screenPos, out Vector3Int cell)) return;
+        lastDragCell = cell;
+        hasLastDragCell = true;
+        Facility_Notify.DragCellChanged(cell);
+    }
+
+    private void HandleUIDragMove(Vector2 screenPos)
+    {
+        if (!isDraggingUI || !TryGetCell(screenPos, out Vector3Int cell)) return;
+        if (hasLastDragCell && cell == lastDragCell) return;
+        lastDragCell = cell;
+        hasLastDragCell = true;
+        Facility_Notify.DragCellChanged(cell);
+    }
+
+    private void HandleUIDragEnd(Vector2 screenPos)
+    {
+        if (!isDraggingUI) return;
+        isDraggingUI = false;
+        hasLastDragCell = false;
+        if (TryGetCell(screenPos, out Vector3Int cell))
+            Facility_Notify.DragEnded(cell);
+    }
+
+    private bool TryGetCell(Vector2 screenPos, out Vector3Int cell)
+    {
+        if (grid == null)
+        {
+            cell = Vector3Int.zero;
+            return false;
+        }
+        cell = grid.ScreenToCell(screenPos);
+        return true;
     }
 
     private void ResetTouch()
@@ -175,33 +213,5 @@ public class Facility_Input : MonoBehaviour
         touchActive = false;
         activeTouchId = -1;
         pressTimer = 0f;
-    }
-
-    public void BeginUIDrag(Vector2 screenPos)
-    {
-        isDraggingUI = true;
-        ResetTouch();
-        OnDragCellChanged?.Invoke(ScreenToCell(screenPos));
-    }
-
-    public void UpdateUIDrag(Vector2 screenPos)
-    {
-        if (!isDraggingUI) return;
-        OnDragCellChanged?.Invoke(ScreenToCell(screenPos));
-    }
-
-    public void EndUIDrag(Vector2 screenPos)
-    {
-        if (!isDraggingUI) return;
-        isDraggingUI = false;
-        OnDragEnded?.Invoke(ScreenToCell(screenPos));
-    }
-
-    public Vector3Int ScreenToCell(Vector2 screenPos)
-    {
-        float depth = -targetCamera.transform.position.z;
-        Vector3 world = targetCamera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, depth));
-        world.z = 0f;
-        return grid.WorldToCell(world);
     }
 }

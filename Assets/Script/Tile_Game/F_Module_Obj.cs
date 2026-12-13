@@ -1,27 +1,26 @@
 using System;
 using UnityEngine;
-[Serializable]
-public class DepotModule : FacilityModule
-{
+[Serializable] 
+public class DepotModule : FacilityModule {
     private StoreModule store;
     private SpriteRenderer outputRenderer;
     private string lastOutputItemID = "";
+    private int lastRotationZ = int.MinValue;
 
     public float syncInterval = 0.5f;
     public float outputVisualOffset = 0.45f;
     public string selectedOutputItemID = "";
     private float timer = 0f;
 
-    public override void Initialize(FacilityObject facility)
-    {
+    public override void Initialize(FacilityObject facility) {
         base.Initialize(facility);
         store = owner.GetModule<StoreModule>();
         timer = 0f;
         lastOutputItemID = "";
+        lastRotationZ = int.MinValue;
 
         Transform visual = owner.transform.Find("OutputItemVisual");
-        if (visual != null)
-        {
+        if (visual != null) {
             outputRenderer = visual.GetComponent<SpriteRenderer>();
             if (outputRenderer != null) outputRenderer.enabled = false;
         }
@@ -33,8 +32,7 @@ public class DepotModule : FacilityModule
         UpdateOutputVisual();
     }
 
-    public override void OnTick(float deltaTime)
-    {
+    public override void OnTick(float deltaTime) {
         if (owner == null || A_Inventory.Instance == null) return;
         if (store == null) store = owner.GetModule<StoreModule>();
         if (store == null) return;
@@ -44,47 +42,44 @@ public class DepotModule : FacilityModule
         timer += deltaTime;
         if (timer < syncInterval) return;
         timer = 0f;
-
         // 1. Serap barang masuk (inputSlots -> A_Inventory)
-        if (store.inputSlots.Count > 0)
-        {
+        if (store.inputSlots.Count > 0) {
             ItemStack stack = store.inputSlots[0];
-            if (stack != null && stack.amount > 0)
-            {
-                int added = A_Inventory.Instance.TryAddAmount(stack.itemID, stack.amount);
+            if (stack != null && stack.amount > 0) {
+                int added = A_Inventory.Instance.Add(stack.itemID, stack.amount);
                 if (added > 0)
                     store.TryConsumeInput(stack.itemID, added);
             }
         }
 
         // 2. Suplai barang keluar (A_Inventory -> outputSlots) untuk ditarik Conveyor
-        if (!string.IsNullOrEmpty(selectedOutputItemID) && store.outputSlots.Count == 0)
-        {
-            if (A_Inventory.Instance.TryConsumeAmount(selectedOutputItemID, 1))
-            {
+        if (!string.IsNullOrEmpty(selectedOutputItemID) && store.outputSlots.Count == 0)  {
+            if (A_Inventory.Instance.Spend(selectedOutputItemID, 1)) {
                 if (!store.TryAddOutput(selectedOutputItemID, 1))
-                    A_Inventory.Instance.TryAddAmount(selectedOutputItemID, 1);
+                    A_Inventory.Instance.Add(selectedOutputItemID, 1);
             }
         }
     }
 
-    private void UpdateOutputVisual()
-    {
+    private void UpdateOutputVisual() {
         if (outputRenderer == null || owner == null) return;
 
-        if (string.IsNullOrEmpty(selectedOutputItemID))
-        {
+        if (string.IsNullOrEmpty(selectedOutputItemID)) {
             outputRenderer.enabled = false;
             lastOutputItemID = "";
             return;
         }
 
-        if (lastOutputItemID != selectedOutputItemID)
-        {
+        bool itemChanged = lastOutputItemID != selectedOutputItemID;
+        bool rotChanged = lastRotationZ != owner.RotationZ;
+        if (!itemChanged && !rotChanged) return;
+
+        if (itemChanged) {
             lastOutputItemID = selectedOutputItemID;
             outputRenderer.sprite = ResolveItemSprite(selectedOutputItemID);
         }
 
+        lastRotationZ = owner.RotationZ;
         Vector2Int forwardDir = owner.RotationZ.GetOutputDirection();
         Vector3 dir = new Vector3(forwardDir.x, forwardDir.y, 0f);
         outputRenderer.transform.position = owner.transform.position + dir * outputVisualOffset;
@@ -92,13 +87,15 @@ public class DepotModule : FacilityModule
         outputRenderer.enabled = outputRenderer.sprite != null;
     }
 
-    private static Sprite ResolveItemSprite(string itemID)
-    {
-        // Pakai lookup sprite yang sama dengan ConveyorModule
-        return null;
+    private static Sprite ResolveItemSprite(string itemID) {
+        Sprite icon = A_Inventory.Instance?.Get(itemID)?.Icon;
+        if (icon != null) return icon;
+
+        return GameCatalog.Instance != null
+            ? GameCatalog.Instance.GetAsset<Data_Item>(itemID)?.Icon
+            : null;
     }
 }
-
 [Serializable]
 public class ConveyorModule : FacilityModule
 {

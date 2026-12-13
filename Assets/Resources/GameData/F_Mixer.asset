@@ -17,7 +17,7 @@ MonoBehaviour:
   Type: 1
   uiIcon: {fileID: 835429140, guid: 765cdb07783cb444691d2b9bf1dfd05b, type: 3}
   prefab: {fileID: 4115577627657520348, guid: 7f18d6846823b584aaab0d7a9b681561, type: 3}
-  size: {x: 3, y: 1}
+  size: {x: 3, y: 2}
   sortingLayer: Buildings
   canRotate: 1
   effectRadius: 0
@@ -26,3 +26,6 @@ MonoBehaviour:
   powerGeneration: 0
   PowerConsumption: 10
   WorkerSlot: 2
+  levelBlueprints:
+  - blueprints:
+    - {fileID: 11400000, guid: e68081dc71f01244b9b9e812eaee230c, type: 2}

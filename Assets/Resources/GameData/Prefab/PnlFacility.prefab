@@ -1751,8 +1751,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Facility_UI
   facilitySystem: {fileID: 0}
-  facilityInput: {fileID: 0}
-  facilityPreview: {fileID: 0}
   placeImmediatelyOnDrop: 0
   catalogContainer: {fileID: 7796801771894452567}
   itemUIPrefab: {fileID: 7157459173650142232, guid: 00951d462d707dc48869736a5252eeb6, type: 3}
@@ -1781,6 +1779,8 @@ MonoBehaviour:
   toggleActiveLabel: {fileID: 3911541819384721870}
   insertItemButton: {fileID: 8417100747688182478}
   blueprintButton: {fileID: 7244636816406881549}
+  blueprintIcon: {fileID: 4166312988657465075}
+  defaultBlueprintIcon: {fileID: 21300000, guid: 6b6fd3f59ae45864286df43a2671b9f8, type: 3}
   assignUnitButton: {fileID: 6390801401869298789}
   refreshInterval: 0.2
 --- !u!114 &5497880871640547803

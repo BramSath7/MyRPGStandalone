@@ -10672,7 +10672,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4e1065c8ba87f704892e4be4dc106dea, type: 2}
   baseOriginCenter: {x: 0, y: 0}
   currentBaseLevel: 1
-  initialBaseRadius: 3
+  initialBaseRadius: 25
   radiusIncreasePerLevel: 1
 --- !u!1 &1526005925
 GameObject:

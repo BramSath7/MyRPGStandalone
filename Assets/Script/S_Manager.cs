@@ -32,21 +32,10 @@ public class Standalone_Manager : MonoBehaviour {
         GameNotify.OnCutsceneRequested -= PlayCutscene;
     }
     public void StartGame(Unit data) {
-        Inventory.Init();
-        Inventory.AddItem("Coin", new ItemCollection {
-            Name = "Coin",
-            Icon = GameCatalog.Instance.GetAsset<Sprite>("Icons/Currency_Coin"),
-            Current = 500,
-            Limit = 5000000
-        });
-        var prefab = GameCatalog.Instance.GetPrefab("Prop_Item");
-        Inventory.AddItem("Bread", new Item_Combat(prefab) {
-            Name = "Bread",
-            Type = Item_Combat_Type.Bread,
-            Icon = GameCatalog.Instance.GetAsset<Sprite>("Icons/Consumable_Bread"),
-            Current = 5,
-            Limit = 100
-        });
+        Inventory.Clear();
+        Inventory.Add("Coin");
+        Inventory.RegisterEntry(new Item_Combat(GameCatalog.Instance.GetAsset<Data_Item>("Bread"), Item_Combat_Type.Bread));
+        Inventory.Add("Bread", 5);
         // Create Char Runtime
         LoadedRuntime = data;
         LoadedRuntime.IsPlayer = true;

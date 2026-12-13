@@ -153,44 +153,6 @@ public static class FacilityModuleDetailFormatter
     {
         sb.AppendLine($"• WorkerSlot: Maks {maxWorkers} pekerja");
     }
-}
-
-public static class Facility_Notify
-{
-    public static event Action<bool, bool> OnPreviewChanged;
-    public static event Action<FacilityObject> OnFacilityInspected;
-    public static event Action<FacilityTemplate> onSelectCallback;
-    public static event Action<FacilityTemplate, Vector2> onBeginDragCallback;
-    public static event Action<Vector2> OnDragCallback;
-    public static event Action<Vector2> OnEndDragCallback;
-    //
-
-    public static event Action OnConfirmRequested;
-    public static event Action OnRotateRequested;
-    public static event Action OnCancelRequested;
-    public static event Action<int> OnBaseLevelChanged;
-    //
-    public static void InspectFacility(FacilityObject facility)
-        => OnFacilityInspected?.Invoke(facility);
-    public static void PreviewChanged(bool isActive, bool isValid)
-        => OnPreviewChanged?.Invoke(isActive, isValid);
-    public static void Select(this FacilityTemplate template)
-        => onSelectCallback?.Invoke(template);
-    public static void Begin(this FacilityTemplate template, Vector2 screenPos)
-        => onBeginDragCallback?.Invoke(template, screenPos);
-    public static void Drag(Vector2 screenPos)
-        => OnDragCallback?.Invoke(screenPos);
-    public static void End(Vector2 screenPos)
-        => OnEndDragCallback?.Invoke(screenPos);
-    public static void RequestConfirm()
-        => OnConfirmRequested?.Invoke();
-    public static void RequestRotate()
-        => OnRotateRequested?.Invoke();
-    public static void RequestCancel()
-        => OnCancelRequested?.Invoke();
-    public static void NotifyBaseLevelUp(int newLevel)
-        => OnBaseLevelChanged?.Invoke(newLevel);
-    //
     public static void SetupAsPreview(this GameObject previewObj, int cellY, string layerName, bool useDynamicYSorting)
     {
         foreach (var col in previewObj.GetComponentsInChildren<Collider2D>())

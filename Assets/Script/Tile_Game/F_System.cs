@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Facility_System : MonoBehaviour {
+public class Facility_System : MonoBehaviour
+{
     public static Facility_System Instance { get; private set; }
 
     [Header("Referensi Grid")]
@@ -25,6 +26,18 @@ public class Facility_System : MonoBehaviour {
     private void Awake()
     {
         Instance = this;
+        if (grid == null)
+            grid = FindFirstObjectByType<Grid>();
+    }
+
+    private void OnEnable()
+    {
+        Facility_Notify.OnBaseLevelChanged += SetBaseLevel;
+    }
+
+    private void OnDisable()
+    {
+        Facility_Notify.OnBaseLevelChanged -= SetBaseLevel;
     }
 
     private void Update()
@@ -39,11 +52,15 @@ public class Facility_System : MonoBehaviour {
 
     public bool CanOccupyArea(Vector2Int origin, Vector2Int size)
     {
+        RectInt bounds = GetCurrentBaseBounds();
+
         for (int x = 0; x < size.x; x++)
         {
             for (int y = 0; y < size.y; y++)
             {
                 Vector2Int checkPos = new Vector2Int(origin.x + x, origin.y + y);
+                if (!bounds.Contains(checkPos))
+                    return false;
                 if (slotMap.TryGetValue(checkPos, out BaseSlot slot) && slot.isOccupied)
                     return false;
             }
@@ -53,13 +70,14 @@ public class Facility_System : MonoBehaviour {
 
     public FacilityObject PlaceFacility(FacilityTemplate template, Vector3Int cellPos, int rotationZ)
     {
-        if (template == null) return null;
+        if (template == null || template.prefab == null || grid == null) return null;
 
         Vector2Int originKey = new Vector2Int(cellPos.x, cellPos.y);
         Vector2Int rotatedSize = template.GetRotatedSize(rotationZ);
         if (!CanOccupyArea(originKey, rotatedSize)) return null;
 
         Vector3 spawnPos = grid.GetCenterWorldPos(cellPos, rotatedSize);
+        spawnPos.z = 0f;
         Quaternion spawnRot = Quaternion.Euler(0, 0, rotationZ);
         GameObject spawnedObj = Instantiate(template.prefab, spawnPos, spawnRot);
         spawnedObj.ApplyVisualSorting(cellPos.y, template.sortingLayer, useDynamicYSorting);
@@ -69,6 +87,7 @@ public class Facility_System : MonoBehaviour {
         comp.Initialize(template, originKey, rotationZ);
 
         OccupyArea(originKey, rotatedSize, comp);
+        comp.NotifyPlaced();
         return comp;
     }
 
@@ -94,6 +113,7 @@ public class Facility_System : MonoBehaviour {
 
         removedFacility = facility;
         facility.OnFacilityRemoved();
+        facility.NotifyRemoved();
         Destroy(facility.gameObject);
         return true;
     }

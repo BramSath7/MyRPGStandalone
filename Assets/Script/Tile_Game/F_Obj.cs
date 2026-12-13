@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FacilityObject : MonoBehaviour
-{
+public class FacilityObject : MonoBehaviour {
     public FacilityTemplate TemplateData { get; private set; }
     public Vector2Int OriginGridPos { get; private set; }
     public int RotationZ { get; private set; }
@@ -13,8 +12,7 @@ public class FacilityObject : MonoBehaviour
 
     private readonly Dictionary<Type, FacilityModule> modules = new();
 
-    public void Initialize(FacilityTemplate template, Vector2Int originPos, int rotationZ)
-    {
+    public void Initialize(FacilityTemplate template, Vector2Int originPos, int rotationZ){
         TemplateData = template;
         OriginGridPos = originPos;
         RotationZ = rotationZ;
@@ -40,6 +38,17 @@ public class FacilityObject : MonoBehaviour
         if (IsSelected == selected) return;
         IsSelected = selected;
         Indicator?.SetActive(IndicatorType.Selected, selected);
+    }
+    public bool TrySelectBlueprint(FacilityBlueprint blueprint) {
+        if (TemplateData == null) return false;
+        if (blueprint != null && blueprint.requiredFacilityType != TemplateData.Type)
+            return false;
+
+        var mixer = GetModule<MixerModule>();
+        if (mixer == null) return false;
+
+        mixer.SetBlueprint(blueprint);
+        return true;
     }
     public void SetActiveFacility(bool active) {
         if (IsFacilityActive == active) return;
