@@ -1,20 +1,43 @@
 using System.Collections.Generic;
-using UnityEngine;
 
-public class S_Combat_Catalog {
-    private static S_Combat_Catalog instance;
-    public static S_Combat_Catalog Instance => instance ??= new();
-    public Dictionary<string,Ability> Database_Ability { get; private set; } = new();
-    public Dictionary<string,Buff_Inst> Database_Buff { get; private set; } = new();
-    private bool IsInit = false;
-    private S_Combat_Catalog() { }
+public static class CombatScale {
+    public static Dictionary<Faction, CombatEfficiency> Dict = new() {
+        { Faction.Player, new CombatEfficiency() },
+        { Faction.Enemy, new CombatEfficiency() }
+    };
+    public static CombatEfficiency Get(Faction fac) {
+        if (!Dict.TryGetValue(fac, out var eff)) {
+            eff = new CombatEfficiency();
+            Dict[fac] = eff;
+        }
+        return eff;
+    }
+
+    public static void Reset()
+    {
+        Dict[Faction.Player] = new CombatEfficiency();
+        Dict[Faction.Enemy] = new CombatEfficiency();
+    }
+}
+
+public enum Faction { Player, Enemy }
+[System.Serializable]
+public class CombatEfficiency {
+    public float Attack = 1f;
+    public float CriticalRate = 1f;
+    public float CritialDamage = 1f;
+    public float DoT = 1f;
     //
-    public void Init() {
-        if (IsInit) return;
-        IsInit = true;
-    }
-    public Ability GetAbility(string id) {
-        if (string.IsNullOrEmpty(id)) return null;
-        return Database_Ability.GetValueOrDefault(id);
-    }
+    public float Health = 1f;
+    public float Defense = 1f;
+    public float Shield = 1f;
+    public float Regen = 1f;
+    public float IncomeHeal = 1f;
+    //
+    public float Speed = 1f;
+    public float Cooldown = 1f;
+    //
+    public float HeatAtk = 1f;
+    public float ColdAtk = 1f;
+    public float SonicAtk = 1f;
 }

@@ -1,24 +1,29 @@
 using System.Collections.Generic;
-
 [System.Serializable]
-public class Unit_Stat {
+public class Unit_Stat
+{
     public Dictionary<string, GameStat> Stats = new();
     public event System.Action OnDerivedRecalc;
-    public void InitBase(BaseStat savedBase, BaseStat jobMulti = null) {
+
+    public void InitBase(BaseStat savedBase, BaseStat jobMulti = null)
+    {
         SyncStat("Str", () => new GameStat(savedBase.STR) { BaseMulti = jobMulti?.STR ?? 1f });
         SyncStat("Int", () => new GameStat(savedBase.INT) { BaseMulti = jobMulti?.INT ?? 1f });
         SyncStat("Agi", () => new GameStat(savedBase.Agi) { BaseMulti = jobMulti?.Agi ?? 1f });
         SyncStat("Vit", () => new GameStat(savedBase.Vit) { BaseMulti = jobMulti?.Vit ?? 1f });
 
         SyncStat("Health", () => new GamePoint(0f));
-        SyncStat("Stamina", ()=> new GamePoint(0f));
+        SyncStat("Stamina", () => new GamePoint(0f));
         SyncStat("Attack", () => new GameStat(0f));
         SyncStat("Speed", () => new GameStat(0f));
 
         RecalculateDerived();
         Get<GamePoint>("Health")?.Reset();
+        Get<GamePoint>("Stamina")?.Reset();
     }
-    public void RecalculateDerived() {
+
+    public void RecalculateDerived()
+    {
         float str = GetValue("Str");
         float intel = GetValue("Int");
         float agi = GetValue("Agi");
@@ -27,47 +32,77 @@ public class Unit_Stat {
         UpdateDerivedBase("Health", (str * 10f) + (vit * 15f));
         UpdateDerivedBase("Stamina", (agi * 1.2f) + (vit * 1.1f));
         UpdateDerivedBase("Attack", (str * 1.1f) + (intel * 1.1f));
-        UpdateDerivedBase("Speed", 5f +(agi * 0.2f));
+        UpdateDerivedBase("Speed", 5f + (agi * 0.2f));
         OnDerivedRecalc?.Invoke();
     }
-    //
-    public void UpdateBaseJob(BaseStat savedBase, BaseStat jobMulti) {
-        SetPrimary("Str", savedBase.STR, jobMulti.STR);
-        SetPrimary("Int", savedBase.INT, jobMulti.INT);
-        SetPrimary("Agi", savedBase.Agi, jobMulti.Agi);
-        SetPrimary("Vit", savedBase.Vit, jobMulti.Vit);
+
+    public void UpdateBaseJob(BaseStat savedBase, BaseStat jobMulti = null)
+    {
+        SetPrimary("Str", savedBase.STR, jobMulti?.STR ?? 1f);
+        SetPrimary("Int", savedBase.INT, jobMulti?.INT ?? 1f);
+        SetPrimary("Agi", savedBase.Agi, jobMulti?.Agi ?? 1f);
+        SetPrimary("Vit", savedBase.Vit, jobMulti?.Vit ?? 1f);
         RecalculateDerived();
     }
-    private void UpdateDerivedBase(string key, float newBaseFlat) {
+
+    private void UpdateDerivedBase(string key, float newBaseFlat)
+    {
         var stat = Get(key);
         if (stat == null) return;
         stat.BaseFlat = newBaseFlat;
         stat.Refresh();
     }
-    private void SetPrimary(string key, float baseFlat, float baseMulti) {
+
+    private void SetPrimary(string key, float baseFlat, float baseMulti)
+    {
         var stat = Get(key);
         if (stat == null) return;
         stat.BaseFlat = baseFlat;
         stat.BaseMulti = baseMulti;
         stat.Refresh();
     }
-    public void AddMod(string key, PointModifier mod) {
+    //
+    public void AddMod(string key, PointModifier mod)
+    {
         var stat = Get(key);
         if (stat == null) return;
         stat.AddModifier(mod);
-        if (IsPrimary(key)) { RecalculateDerived(); }
+        if (IsPrimary(key)) RecalculateDerived();
     }
-    public void RemoveMod(string key, string id) {
+
+    public void AddMod(StatModifier mod)
+    {
+        if (mod == null || string.IsNullOrEmpty(mod.SourceID)) return;
+        AddMod(mod.SourceID, mod);
+    }
+
+    public void RemoveMod(string key, string id)
+    {
         var stat = Get(key);
         if (stat == null) return;
         stat.RemoveModifier(id);
-        if (IsPrimary(key)) { RecalculateDerived(); }
+        if (IsPrimary(key)) RecalculateDerived();
     }
-    private bool IsPrimary(string key) => key == "Str" || key == "Int" || key == "Agi" || key == "Vit";
-    private void SyncStat(string key, System.Func<GameStat> factory) {
-        if (!Has(key)) { Stats[key] = factory(); }
+
+    public void RemoveAllModsByID(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return;
+        bool primaryChanged = false;
+
+        foreach (var kvp in Stats)
+        {
+            if (kvp.Value == null) continue;
+            kvp.Value.RemoveModifier(id);
+            if (IsPrimary(kvp.Key)) primaryChanged = true;
+        }
+
+        if (primaryChanged) RecalculateDerived();
     }
     //
+    private bool IsPrimary(string key) => key == "Str" || key == "Int" || key == "Agi" || key == "Vit";
+    private void SyncStat(string key, System.Func<GameStat> factory) {
+        if (!Has(key)) Stats[key] = factory();
+    }
     public void Add<T>(string key) where T : GameStat, new() => Stats[key] = new T();
     public void Add(GameStat refStat, string key) => Stats[key] = refStat;
     public void Remove(string key) => Stats.Remove(key);
@@ -75,14 +110,19 @@ public class Unit_Stat {
     public GameStat Get(string key) => Stats.TryGetValue(key, out var stat) ? stat : null;
     public float GetValue(string key) => Get(key)?.Value ?? 0f;
     public T Get<T>(string key) where T : GameStat => Get(key) as T;
-    public void Update(float dt) {
-        foreach (var s in Stats.Values) {
-            if (s is GamePoint p) {
+
+    public void Update(float dt)
+    {
+        foreach (var s in Stats.Values)
+        {
+            if (s is GamePoint p)
+            {
                 p.Tick(dt);
             }
         }
     }
 }
+
 // Base Multi
 [System.Serializable]
 public class BaseStat {
@@ -94,11 +134,6 @@ public class BaseStat {
         Agi = agility;
         Vit = vitality;
     }
-}
-public class StickStat {
-    public string ID;
-    public float Value;
-    public bool IsPoint;
 }
 // equip 
 // ammo = new gamepoint(maxAmmo) 

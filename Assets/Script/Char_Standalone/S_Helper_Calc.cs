@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
-
 public static class S_Helper_Calc {
     public static event System.Action<Context_Damage> OnHit;
     public static event System.Action<Context_Damage> OnBlocked;
@@ -22,7 +20,7 @@ public static class S_Helper_Calc {
                 Target = ctx.Target,
                 Source = "BonusHit",
                 Element = owner.Element,
-                BaseDamage = valueRate,
+                BaseDamage = ctx.FinalDmg * valueRate,
                 Additional = true,
                 Depth = ctx.Depth + 1
             });

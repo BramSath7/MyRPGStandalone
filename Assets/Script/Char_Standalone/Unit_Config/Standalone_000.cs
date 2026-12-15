@@ -77,17 +77,7 @@ public class Sample_Unit : Unit {
         };
         void killListener(MobRuntime mob) => Buff_Enhancer.Stack.Add();
         void HitListener(Context_Damage ctx) {
-            if (ctx.Attacker == this) {
-                var bonusHit = new Context_Damage {
-                    Attacker = this,
-                    Target = ctx.Target,
-                    Source = "BonusBuff",
-                    DamageType = ctx.DamageType,
-                    BaseDamage = ctx.FinalDmg * 0.25f,
-                    Additional = true
-                };
-                this.CalcDmg(bonusHit);
-            }
+            this.ReflectDamagePercent(ctx, 0.25f);
         };
         if (Buff_ElectricShock.IsActive) {
             shockEffect = ctx => {
