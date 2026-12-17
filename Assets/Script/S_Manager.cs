@@ -59,6 +59,7 @@ public class Standalone_Manager : MonoBehaviour {
     private void BeginGameplay() {
         if (LoadedObject != null) {
             LoadedObject.BindObject(LoadedRuntime);
+            LoadedRuntime.UnitBaked();
             Game_Camera.Instance?.SetTarget(LoadedObject.transform);
             LoadedObject.gameObject.SetActive(true);
         }

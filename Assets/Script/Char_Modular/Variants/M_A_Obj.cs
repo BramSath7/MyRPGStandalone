@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 [System.Serializable]
-public class ProjEffectConfig : EffectConfig
-{
+public class ProjEffectConfig : EffectConfig {
     [Header("Pool Setup")]
     public string ProjKey = "mainProj";
     public string ProjID;
@@ -16,19 +15,16 @@ public class ProjEffectConfig : EffectConfig
     public float MaxRadius = 15f;
     public float DamageMultiplier = 1f;
 
-    public override void BindEvents(Ability ability, ActionPhase phase, int comboIndex)
-    {
+    public override void BindEvents(Ability ability, ActionPhase phase, int comboIndex) {
         ability.OnAttach += (a) => a.Objs.TryRegisterProj(ProjKey, ProjID, ProjInit, ProjLimit);
 
-        if (phase == ActionPhase.OnRelease)
-        {
+        if (phase == ActionPhase.OnRelease) {
             ability.OnRelease += (a) => {
                 if (a.Combo.Current != comboIndex) return;
                 SpawnProjectile(a);
             };
         }
-        else if (phase == ActionPhase.OnChannel)
-        {
+        else if (phase == ActionPhase.OnChannel) {
             ability.Charge.OnChargingUpdate += () => {
                 if (ability.Combo.Current != comboIndex) return;
                 SpawnProjectile(ability);
@@ -36,31 +32,20 @@ public class ProjEffectConfig : EffectConfig
         }
     }
 
-    private void SpawnProjectile(Ability ability)
-    {
+    private void SpawnProjectile(Ability ability) {
         if (ability.Owner == null) return;
 
         var proj = ability.Objs.SpawnProj(ProjKey, ability.Owner.CurrentPos, Quaternion.identity);
         if (proj == null) return;
 
-        proj.MaxRadius = RadiusByOwnerSpeed
-            ? (ability.Owner.Stats.Get("MovSpeed")?.Value * 1.5f) ?? MaxRadius
-            : MaxRadius;
+        proj.MaxRadius = RadiusByOwnerSpeed ? (ability.Owner.Stats.Get("MovSpeed")?.Value * 1.5f) ?? MaxRadius : MaxRadius;
 
         float atk = ability.Owner.Stats.Get("Attack")?.Value ?? 10f;
-        Action<Collider2D> onHitHandler = null;
         Action<Ability_Proj> prevOnRelease = proj.OnRelease;
-
-        onHitHandler = (col) => {
+        void onHitHandler(Collider2D col){
             if (!col.TryGetEnemy(ability.Owner, out var target)) return;
 
-            target.HandleDamage(new Context_Damage
-            {
-                Attacker = ability.Owner,
-                Target = target,
-                BaseDamage = atk * DamageMultiplier
-            });
-
+            target.HandleDamage(new Context_Damage {Attacker = ability.Owner, Target = target, BaseDamage = atk * DamageMultiplier});
             proj.OnHit -= onHitHandler;
             ability.Objs.Release(proj);
         };
@@ -81,8 +66,7 @@ public class ProjEffectConfig : EffectConfig
 }
 
 [System.Serializable]
-public class ArmamentEffectConfig : EffectConfig
-{
+public class ArmamentEffectConfig : EffectConfig {
     [Header("Pool Setup")]
     public string ArmamentKey = "mainArmament";
     public string ArmamentPrefab;

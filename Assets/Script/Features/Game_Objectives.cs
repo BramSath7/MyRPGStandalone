@@ -78,10 +78,10 @@ public abstract class Quest_Objective {
 public class O_Eliminate : Quest_Objective {
     public string MobID;
     public override void Initialize() {
-        GameNotify.OnEnemyKilled += OnEnemyKilled;
+        NotifyCombat.OnEnemyKilled += OnEnemyKilled;
     }
     public override void Dispose() {
-        GameNotify.OnEnemyKilled -= OnEnemyKilled;
+        NotifyCombat.OnEnemyKilled -= OnEnemyKilled;
     }
     private void OnEnemyKilled(MobRuntime mob) {
         if (mob.ID == MobID) { AddProgress(1); }
@@ -94,11 +94,11 @@ public class O_Survive : Quest_Objective {
     public override void Initialize() {
         timer = 0f;
         NotifyTime.OnTick += Update;
-        GameNotify.OnPlayerWiped += OnPlayerDead;
+        NotifyCombat.OnUnitKilled += OnPlayerDead;
     }
     public override void Dispose() {
         NotifyTime.OnTick -= Update;
-        GameNotify.OnPlayerWiped -= OnPlayerDead;
+        NotifyCombat.OnUnitKilled -= OnPlayerDead;
     }
     public override void Update(float dt) {
         if (State != ObjectiveState.Active) return;
@@ -108,7 +108,7 @@ public class O_Survive : Quest_Objective {
             AddProgress();
         }
     }
-    private void OnPlayerDead() => Fail();
+    private void OnPlayerDead(Unit unit) { if (unit.IsPlayer) Fail(); }
 }
 public class O_DestroyProp: Quest_Objective {
     public string PropID;

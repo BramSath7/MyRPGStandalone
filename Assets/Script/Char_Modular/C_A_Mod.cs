@@ -9,7 +9,7 @@ public class C_A_Data : ScriptableObject, ICatalog {
     public string Name;
     string ICatalog.ID => ID;
     [TextArea] public string Description;
-
+    public ElementType Element;
     [Header("Usage")]
     public int StackMax = 1;
     public float Cooldown = 1f;
@@ -21,7 +21,8 @@ public class C_A_Data : ScriptableObject, ICatalog {
             Data = new Ability_Data {
                 ID = ID,
                 Name = Name,
-                Desc = Description
+                Desc = Description,
+                Element = Element,
             },
             Stock = new GameStock {
                 Max = Mathf.Max(1, StackMax),
@@ -33,7 +34,17 @@ public class C_A_Data : ScriptableObject, ICatalog {
                 LoopCombo = LoopCombo,
             },
         };
-        a.OnDetach += (ab) => ab.Objs.UnbindAll();
+        a.OnAttach += (ab) => {
+            // Pasang ability obj ke script - runtime
+            var prefabObj = GameCatalog.Instance.GetAsset<S_Ability_Obj>(ObjectID);
+            var abilityObj = Instantiate(prefabObj, ab.Owner.LoadedUnit.transform);
+            abilityObj.Bind(ab);
+        };
+        // unbind sudah di Detach 
+        a.OnDetach += (ab) => { };
+        a.OnCombatStart += (ab) => { ApplyStepConfig(ab, 0); };
+        a.OnCombatEnd += (ab) => {  };
+        // Bind events - effect
         for (int i = 0; i < Combos.Count; i++) {
             int stepIndex = i; 
             var step = Combos[i];
@@ -47,16 +58,6 @@ public class C_A_Data : ScriptableObject, ICatalog {
                 }
             }
         }
-        a.OnAttach += (ab) => {
-            var prefabObj = GameCatalog.Instance.GetAsset<S_Ability_Obj>(ObjectID);
-            var abilityObj = Instantiate(prefabObj, ab.Owner.LoadedUnit.transform);
-            abilityObj.Bind(ab);
-        };
-        a.OnCombatStart += (ab) => {
-
-            ApplyStepConfig(ab, 0);
-        };
-        a.OnCombatEnd += (ab) => {  };
         a.Combo.OnChanged += (newIndex) => ApplyStepConfig(a, newIndex);
         return a;
     }

@@ -373725,7 +373725,7 @@ GameObject:
   - component: {fileID: 1914872755}
   - component: {fileID: 1914872753}
   m_Layer: 0
-  m_Name: Standalone
+  m_Name: Single_P
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

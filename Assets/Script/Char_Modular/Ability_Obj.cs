@@ -20,4 +20,7 @@ public class S_Ability_Obj : MonoBehaviour {
             Audio.PlayOneShot(clip, volume);
         }
     }
+    //
+    public Vector2 GetAimDirection(Vector2 fallback)
+        => AIM != null ? AIM.LockedDir : fallback;
 }

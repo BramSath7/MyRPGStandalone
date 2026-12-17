@@ -56,7 +56,7 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
         if (Runtime.IsAlive) {
             Udt += dt;
         } else if (!Runtime.IsAlive) {
-            GameNotify.PlayerDied();
+            Runtime.UnitDied();
             return;
         }
     }

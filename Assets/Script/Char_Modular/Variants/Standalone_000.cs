@@ -100,7 +100,7 @@ public class Sample_Unit : Unit {
         Buff_Enhancer.OnAdd += e => {
             updateAttackMod(e.Stack.Current);
             Health.OnValue += hpListener;
-            GameNotify.OnEnemyKilled += killListener;
+            NotifyCombat.OnEnemyKilled += killListener;
             hpListener(Health.Current, Health.Current);
         };
         Buff_Enhancer.Stack.OnChanged += (oldStack, newStack) => updateAttackMod(newStack);
@@ -110,7 +110,7 @@ public class Sample_Unit : Unit {
                 Abilities.SetSkill(overrideBasic: null, overrideSpell: Abilities.OverrideSpell);
             }
             Health.OnValue -= hpListener;
-            GameNotify.OnEnemyKilled -= killListener;
+            NotifyCombat.OnEnemyKilled -= killListener;
         };
         #endregion
         #region Shock
