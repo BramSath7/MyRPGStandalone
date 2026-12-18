@@ -18,7 +18,7 @@ public class MrChain : AbilityCatalog {
             dmgMult: 0.8f,
             stockMax: 1,
             recharge: 2f,
-            triggerType: ChainTrigger.OnHit
+            triggerType: ActionPhase.OnMeleeHit
         ));
 
         Register("combo_leg", () => CreateMeleeChainAbility(
@@ -28,7 +28,7 @@ public class MrChain : AbilityCatalog {
             dmgMult: 0.9f,
             stockMax: 1,
             recharge: 2f,
-            triggerType: ChainTrigger.OnHit
+            triggerType: ActionPhase.OnMeleeHit
         ));
 
         Register("elemental", () => {
@@ -61,7 +61,7 @@ public class MrChain : AbilityCatalog {
             name: "Hand Strike",
             hitboxKey: "hand_strike",
             dmgMult: 1.2f,
-            triggerType: ChainTrigger.OnHit
+            triggerType: ActionPhase.OnMeleeHit
         ));
 
         Register("hand_aura", () => {
@@ -72,7 +72,7 @@ public class MrChain : AbilityCatalog {
                 // Memicu transisi ke HAND_TIER2 (membuka AuraBlast)
                 if (self.Owner is ChainLord lord)
                 {
-                    lord.Chain?.TriggerSignal("hand_aura", ChainTrigger.OnRelease);
+                    lord.Chain?.TriggerSignal("hand_aura", ActionPhase.OnRelease);
                 }
             };
             return ab;
@@ -83,7 +83,7 @@ public class MrChain : AbilityCatalog {
             name: "Hand Blast",
             hitboxKey: "hand_blast",
             dmgMult: 1.6f,
-            triggerType: ChainTrigger.OnRelease
+            triggerType: ActionPhase.OnRelease
         ));
 
         // =================================================================
@@ -94,7 +94,7 @@ public class MrChain : AbilityCatalog {
             name: "Leg Strike",
             hitboxKey: "leg_strike",
             dmgMult: 1.25f,
-            triggerType: ChainTrigger.OnRelease
+            triggerType: ActionPhase.OnRelease
         ));
 
         Register("step", () => {
@@ -104,7 +104,7 @@ public class MrChain : AbilityCatalog {
             ab.OnRelease += (self) => {
                 // Memicu transisi ke LEG_TIER2 (membuka StepStrike)
                 if (self.Owner is ChainLord lord) {
-                    lord.Chain?.TriggerSignal("step", ChainTrigger.OnRelease);
+                    lord.Chain?.TriggerSignal("step", ActionPhase.OnRelease);
                 }
             };
             return ab;
@@ -115,7 +115,7 @@ public class MrChain : AbilityCatalog {
             name: "Leg Blast",
             hitboxKey: "leg_blast",
             dmgMult: 1.6f,
-            triggerType: ChainTrigger.OnRelease
+            triggerType: ActionPhase.OnRelease
         ));
 
         // =================================================================
@@ -126,7 +126,7 @@ public class MrChain : AbilityCatalog {
             name: "Aura Blast",
             hitboxKey: "aura_blast",
             dmgMult: 2.5f,
-            triggerType: ChainTrigger.OnRelease
+            triggerType: ActionPhase.OnRelease
         ));
 
         Register("step_strike", () => CreateMeleeChainAbility(
@@ -134,12 +134,12 @@ public class MrChain : AbilityCatalog {
             name: "Step Strike",
             hitboxKey: "step_strike",
             dmgMult: 2.3f,
-            triggerType: ChainTrigger.OnRelease
+            triggerType: ActionPhase.OnRelease
         ));
     }
 
     // Helper internal agar tidak mengulang setup Hitbox, Damage, dan Chain Trigger di setiap jurus
-    private Ability CreateMeleeChainAbility(string id,string name, string hitboxKey, float dmgMult, ChainTrigger triggerType, int stockMax = 1, float recharge = 0f) {
+    private Ability CreateMeleeChainAbility(string id,string name, string hitboxKey, float dmgMult, ActionPhase triggerType, int stockMax = 1, float recharge = 0f) {
         var ab = new Ability {
             Data = new Ability_Data {
                 ID = id,
@@ -164,8 +164,8 @@ public class MrChain : AbilityCatalog {
                     BaseDamage = atk * (dmgMult * lvl)
                 });
 
-                if (triggerType == ChainTrigger.OnHit && ab.Owner is ChainLord lord) {
-                    lord.Chain?.TriggerSignal(id, ChainTrigger.OnHit);
+                if (triggerType == ActionPhase.OnMeleeHit && ab.Owner is ChainLord lord) {
+                    lord.Chain?.TriggerSignal(id, ActionPhase.OnMeleeHit);
                 }
             }
         };
@@ -201,8 +201,8 @@ public class MrChain : AbilityCatalog {
         // 3. Jika trigger bertipe OnRelease, kirim sinyal langsung saat dilepas
         ab.OnRelease += (self) => {
             if (recharge > 0f) self.Stock.Consume();
-            if (triggerType == ChainTrigger.OnRelease && self.Owner is ChainLord lord) {
-                lord.Chain?.TriggerSignal(id, ChainTrigger.OnRelease);
+            if (triggerType == ActionPhase.OnRelease && self.Owner is ChainLord lord) {
+                lord.Chain?.TriggerSignal(id, ActionPhase.OnRelease);
             }
         };
 

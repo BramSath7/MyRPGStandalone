@@ -6,7 +6,7 @@ using UnityEngine;
 public class Ability {
     public C_A_Data SO;
     [System.NonSerialized] public Unit Owner;
-    public S_Ability_Obj BindObj;
+    public S_Ability_Obj BindObj = null;
     //
     public Level level = new();
     public Ability_Data Data = new();
@@ -54,7 +54,7 @@ public class Ability {
     public event System.Action<Ability> OnActiveUpdate;
     public event System.Action<Ability> OnActiveEnd;
     public event System.Action<Ability> OnCancel;
-
+    //
     public void Attach(Unit owner) {
         Owner = owner;
         Owner.OnStart += CombatStart;
@@ -86,6 +86,7 @@ public class Ability {
         Owner = null;
     }
     public void CombatStart() => OnCombatStart?.Invoke(this);
+   
     public void CombatEnd() {
         Objs.ReleaseAllActive();
         OnCombatEnd?.Invoke(this);

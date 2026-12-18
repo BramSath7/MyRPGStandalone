@@ -94,6 +94,24 @@ public class Unit_Ability {
 
         return null;
     }
+    public IEnumerable<Ability> GetAllAbilities()
+    {
+        if (CurrentBasic != null) yield return CurrentBasic;
+        if (CurrentSkill != null) yield return CurrentSkill;
+        if (CurrentSpell != null) yield return CurrentSpell;
+        if (CurrentUltimate != null) yield return CurrentUltimate;
+
+        // Sertakan juga base ability jika sedang tertimpa Override (agar armament dari base skill tetap ditemukan)
+        if (OverrideBasic != null && Basic != null) yield return Basic;
+        if (OverrideSkill != null && Skill != null) yield return Skill;
+        if (OverrideSpell != null && Spell != null) yield return Spell;
+        if (OverrideUltimate != null && Ultimate != null) yield return Ultimate;
+
+        for (int i = 0; i < activeSlot.Count; i++)
+        {
+            if (activeSlot[i] != null) yield return activeSlot[i];
+        }
+    }
 
     // Dipanggil oleh Unit_Module saat OnUnequip
     public void RemoveAllAbilitiesFromSource(object source) {

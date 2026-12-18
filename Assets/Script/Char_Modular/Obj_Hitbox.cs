@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class Hitbox_Ability : MonoBehaviour {
     public event System.Action<Collider2D> OnHit;
+    private System.Action<Collider2D> oneShotCallback;
     private Collider2D col;
     private readonly HashSet<IHitable> hits = new();
     private void Awake()
@@ -22,6 +23,7 @@ public class Hitbox_Ability : MonoBehaviour {
     {
         if (col != null) col.enabled = false;
         hits.Clear();
+        oneShotCallback = null;
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -29,14 +31,11 @@ public class Hitbox_Ability : MonoBehaviour {
         if (!enabled) return;
 
         IHitable target = other.GetComponentInParent<IHitable>();
-        if (target != null)
-        {
-            // Hanya memukul target yang sama 1 kali per siklus aktif
-            if (hits.Add(target))
-            {
-                target.OnHit();
-                OnHit?.Invoke(other);
-            }
+        if (target != null && hits.Add(target)) {
+            target.OnHit();
+            OnHit?.Invoke(other);
+            oneShotCallback?.Invoke(other);
         }
     }
+    public void BindNextSwing(System.Action<Collider2D> callback) => oneShotCallback = callback;
 }

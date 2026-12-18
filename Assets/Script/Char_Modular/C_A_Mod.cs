@@ -13,6 +13,7 @@ public class C_A_Data : ScriptableObject, ICatalog {
     [Header("Usage")]
     public int StackMax = 1;
     public float Cooldown = 1f;
+    [Header("Combo")]
     public bool LoopCombo = false;
     public float ComboResetTime = 1.5f;
     public List<ComboConfig> Combos = new();
@@ -34,13 +35,7 @@ public class C_A_Data : ScriptableObject, ICatalog {
                 LoopCombo = LoopCombo,
             },
         };
-        a.OnAttach += (ab) => {
-            // Pasang ability obj ke script - runtime
-            var prefabObj = GameCatalog.Instance.GetAsset<S_Ability_Obj>(ObjectID);
-            var abilityObj = Instantiate(prefabObj, ab.Owner.LoadedUnit.transform);
-            abilityObj.Bind(ab);
-        };
-        // unbind sudah di Detach 
+        a.OnAttach += (ab) => { };
         a.OnDetach += (ab) => { };
         a.OnCombatStart += (ab) => { ApplyStepConfig(ab, 0); };
         a.OnCombatEnd += (ab) => {  };
@@ -66,10 +61,11 @@ public class C_A_Data : ScriptableObject, ICatalog {
         int safeIndx = Mathf.Clamp(stepIndex, 0, Combos.Count - 1);
         // combo config
         var currentStep = Combos[safeIndx];
-
+        // AIM
+        ab.Aim.MinRange = currentStep.Aim.MinRange;
         ab.Aim.MaxRange = currentStep.Aim.MaxRange;
         ab.Aim.Handle = ab.BindObj.AIM;
-
+        // Charge
         ab.Charge.Enabled = currentStep.Charge.CanCharge;
         ab.Charge.MaxLevel = currentStep.Charge.LevelCharge;
         ab.Charge.MaxTime = currentStep.Charge.MaxChargeTime;
@@ -110,12 +106,16 @@ public class PhaseEffect {
 }
 [System.Serializable]
 public abstract class EffectConfig {
-    public abstract void BindEvents(Ability ability, ActionPhase phase, int comboIndex);
+    public abstract void BindEvents(Ability ability, ActionPhase setupPhase, int setupIndex);
 }
 public enum ActionPhase {
-    OnMeleeHit, OnProjHit, OnAreaHit,
-    OnCombo, OnAttacked,
-    OnChannel, OnRelease, OnActive
+    OnChannel, OnRelease, OnCancel,
+    OnActive, OnActiveInterval, OnActiveEnd,
+    OnMeleeHit, OnProjHit, OnAreaHit, OnKill,
+    OnCombo, OnAttacked
 }
 
+public enum BuffType { BoostStat, }
 public enum AimType { Self, Directional, Ground, Locktarget }
+public enum SelectType { Player, Enemy }
+public enum SelectGroup { Self, Other, All }

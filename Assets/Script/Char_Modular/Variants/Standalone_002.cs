@@ -84,7 +84,7 @@ public class ChainLord : Unit {
         // Membuka: Skill (HandStrike), Spell (HandAura), Ultimate (HandBlast)
         Chain.Link("ROOT", new ChainBranch {
             RequiredTrigger = "combo_hand",
-            Type = ChainTrigger.OnHit, // Ganti OnRelease jika ingin tetap lanjut meski meleset
+            Action = ActionPhase.OnMeleeHit, // Ganti OnRelease jika ingin tetap lanjut meski meleset
             TargetNodeID = "HAND_OPEN",
             WindowDuration = 3f,
             NextSkill = HandStrike,
@@ -94,7 +94,7 @@ public class ChainLord : Unit {
         // Basic > Skill (HandStrike) -> Membuka Ultimate (AuraBlast)
         Chain.Link("HAND_OPEN", new ChainBranch {
             RequiredTrigger = "hand_aura",
-            Type = ChainTrigger.OnRelease,
+            Action = ActionPhase.OnRelease,
             TargetNodeID = "HAND_TIER2",
             WindowDuration = 2.5f,
             NextUltimate = AuraBlast
@@ -105,7 +105,7 @@ public class ChainLord : Unit {
         // Membuka: Basic (LegStrike), Skill (Step), Ultimate (LegBlast)
         Chain.Link("ROOT", new ChainBranch {
             RequiredTrigger = "combo_leg",
-            Type = ChainTrigger.OnHit,
+            Action = ActionPhase.OnMeleeHit,
             TargetNodeID = "LEG_OPEN",
             WindowDuration = 3f,
             NextBasic = LegStrike,
@@ -115,7 +115,7 @@ public class ChainLord : Unit {
         // Skill > Skill (Step) -> Membuka Basic (StepStrike)
         Chain.Link("LEG_OPEN", new ChainBranch {
             RequiredTrigger = "step",
-            Type = ChainTrigger.OnRelease,
+            Action = ActionPhase.OnRelease,
             TargetNodeID = "LEG_TIER2",
             WindowDuration = 2.5f,
             NextBasic = StepStrike
@@ -125,13 +125,13 @@ public class ChainLord : Unit {
         // =================================================================
         Chain.Link("HAND_TIER2",new ChainBranch {
             RequiredTrigger = "aura_blast",
-            Type = ChainTrigger.OnRelease,
+            Action = ActionPhase.OnRelease,
             TargetNodeID = "ROOT",
             WindowDuration = 0f
         });
         Chain.Link("LEG_TIER2", new ChainBranch {
             RequiredTrigger = "step_strike",
-            Type = ChainTrigger.OnRelease,
+            Action = ActionPhase.OnRelease,
             TargetNodeID = "ROOT",
             WindowDuration = 0f
         });
@@ -173,23 +173,23 @@ public class ChainLord : Unit {
     // =================================================================
     private void OnBasicRelease(Ability ability)
     {
-        Chain?.TriggerSignal(ability.Data.ID, ChainTrigger.OnRelease);
+        Chain?.TriggerSignal(ability.Data.ID, ActionPhase.OnRelease);
     }
 
     private void OnSkillRelease(Ability ability)
     {
-        Chain?.TriggerSignal(ability.Data.ID, ChainTrigger.OnRelease);
+        Chain?.TriggerSignal(ability.Data.ID, ActionPhase.OnRelease);
     }
 
     private void OnAbilityChainRelease(Ability ability)
     {
-        Chain?.TriggerSignal(ability.Data.ID, ChainTrigger.OnRelease);
+        Chain?.TriggerSignal(ability.Data.ID, ActionPhase.OnRelease);
     }
 
     // Panggil method ini di dalam Hitbox Handler masing-masing ability saat mengenai musuh
     public void NotifyAbilityHit(Ability ability)
     {
-        Chain?.TriggerSignal(ability.Data.ID, ChainTrigger.OnHit);
+        Chain?.TriggerSignal(ability.Data.ID, ActionPhase.OnMeleeHit);
     }
 
     private void OnSpellRelease(Ability ability)

@@ -140,6 +140,10 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
         }
         if (applied.FinalDmg > 0f|| absorb > 0f) {
             applied.ApplyOnHit();
+            if (IsDead) {
+                applied.ApplyOnKill();
+                Runtime.UnitDied();
+            }
         }
         return applied;
     }

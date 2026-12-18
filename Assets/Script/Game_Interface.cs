@@ -21,6 +21,7 @@ public class Context_Damage {
     public IDamageable Target;
     //
     public ActionType ActionType;
+    public HitForm HitForm;
     public DamageType DamageType;
     public ElementType Element;
     public string Source;

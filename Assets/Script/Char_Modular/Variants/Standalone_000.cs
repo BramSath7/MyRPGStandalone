@@ -241,7 +241,6 @@ public class Sample_Unit : Unit {
             BaseDamage = Stats.Get("Attack").Value
         };
         // pasti additional
-        CalcDmg(ctx, shockEffect);
         if (!hasHitTargetThisSwing) {
             hasHitTargetThisSwing = true;
             Abilities.Basic.Combo.Advance();

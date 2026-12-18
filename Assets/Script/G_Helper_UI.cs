@@ -54,4 +54,18 @@ public static class G_Helper_UI {
         return null;
     }
 
+    public static void EnableAction(this UnityEngine.InputSystem.InputActionReference reference)
+    {
+        if (reference != null && reference.action != null)
+        {
+            reference.action.Enable();
+        }
+    }
+    public static void DisableAction(this UnityEngine.InputSystem.InputActionReference reference)
+    {
+        if (reference != null && reference.action != null)
+        {
+            reference.action.Disable();
+        }
+    }
 }

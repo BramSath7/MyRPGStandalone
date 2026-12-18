@@ -18,9 +18,19 @@ public enum DialogueExpression
 }
 public enum DialogueBranch { }
 //
+public enum Rarity {
+    Common, Rare, Unique, Epic, Legend, Myth
+}
+
 public enum ElementType { Heat, Cold, Life, Death, Physical }
 public enum DamageType { Direct, DoT, Weather }
-// CTX.Source = "Basic/Skill/Spell/Passive"
+public enum HitForm { None, Meele, Projectile, Area }
 public enum ActionType { Passive, Basic, Skill, Spell, Ultimate, Additional, FollowUp, Counter }
 //
 public enum JobType { Adventurer, Hunter, Corporate }
+public enum ArmamentCommandType {
+    AttackTarget,   // Perintahkan armament menembak/menyerang ke arah Aim
+    MoveToAim,      // Pindahkan/dash armament ke posisi Aim
+    Overcharge,     // Berikan buff / tingkatkan attack speed sementara
+    Detonate        // Ledakkan armament (Area Damage) lalu kembalikan ke pool
+}

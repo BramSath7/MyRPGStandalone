@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aa10027359ea3a4f9c254df12e086fa, type: 3}
+  m_Name: New C_A_Data
+  m_EditorClassIdentifier: Assembly-CSharp::C_A_Data
+  ID: 
+  ObjectID: 
+  Name: 
+  Description: 
+  Element: 0
+  StackMax: 1
+  Cooldown: 1
+  LoopCombo: 0
+  ComboResetTime: 1.5
+  Combos:
+  - stepName: 
+    Aim:
+      AimID: 
+      MinRange: 0
+      MaxRange: 0
+      HandleRadius: 0
+      AutoLockNearest: 0
+    Charge:
+      CanCharge: 0
+      LevelCharge: 0
+      MinChargeTime: 0
+      MaxChargeTime: 0
+      AutoReleaseOnMax: 0
+      AllowCancel: 0
+    PhaseWithEffect:
+    - Phase: 0
+      Effects:
+      - rid: 5314195192549998683
+  references:
+    version: 2
+    RefIds:
+    - rid: 5314195192549998683
+      type: {class: HitboxMeele, ns: , asm: Assembly-CSharp}
+      data: 

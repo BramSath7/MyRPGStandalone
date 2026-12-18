@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
-public class Unit_Chain
-{
+public class Unit_Chain {
     private readonly Unit Owner;
     private readonly float defaultWindowDuration;
 
@@ -42,7 +41,7 @@ public class Unit_Chain
     /// <summary>
     /// Dipanggil saat ability dilepas (OnRelease) atau mengenai musuh (OnHit).
     /// </summary>
-    public void TriggerSignal(string triggerName, ChainTrigger triggerType, string sourceID = null) {
+    public void TriggerSignal(string triggerName, ActionPhase triggerType, string sourceID = null) {
         // Cegah trigger ganda pada step yang sama (misal: AoE mengenai 3 musuh sekaligus)
         if (hasTriggeredCurrentStep) return;
 
@@ -56,7 +55,7 @@ public class Unit_Chain
         if (branches.TryGetValue(lookupKey, out var branchList)) {
             for (int i = 0; i < branchList.Count; i++) {
                 var branch = branchList[i];
-                if (branch.Type == triggerType && branch.RequiredTrigger == triggerName) {
+                if (branch.Action == triggerType && branch.RequiredTrigger == triggerName) {
                     hasTriggeredCurrentStep = true;
                     Advance(branch);
                     return;
@@ -65,7 +64,7 @@ public class Unit_Chain
         }
 
         // Jika sedang di tengah kombo dan menerima trigger yang tidak valid saat OnRelease, reset kombo
-        if (IsActive && triggerType == ChainTrigger.OnRelease)
+        if (IsActive && triggerType == ActionPhase.OnRelease)
         {
             Reset();
         }
@@ -116,7 +115,7 @@ public class Unit_Chain
 [System.Serializable]
 public class ChainBranch {
     public string RequiredTrigger;
-    public ChainTrigger Type;
+    public ActionPhase Action;
     public string TargetNodeID; // ID node tujuan setelah berhasil advance
     public float WindowDuration = -1f; // Opsional: override durasi jendela kombo khusus tahap ini
 
@@ -125,5 +124,3 @@ public class ChainBranch {
     public Ability NextSpell = null;
     public Ability NextUltimate = null;
 }
-
-public enum ChainTrigger { OnHit, OnRelease }

@@ -1,14 +1,20 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 public static class S_Helper_Calc {
     public static event System.Action<Context_Damage> OnHit;
     public static event System.Action<Context_Damage> OnBlocked;
+    public static event System.Action<Context_Damage> OnKill;
     public static void ApplyOnHit(this Context_Damage ctx) {
         if (ctx == null || ctx.Additional) return;
         OnHit?.Invoke(ctx);
     }
     public static void ApplyBlocked(this Unit broadcaster, Context_Damage blocked)
         => OnBlocked?.Invoke(blocked);
+    public static void ApplyOnKill(this Context_Damage ctx) {
+        if (ctx == null) return;
+        OnKill?.Invoke(ctx);
+    }
     //
     public static void OwnerAddHit(this Unit owner, Context_Damage ctx, string source, float valueRate) {
         if (owner == null || !owner.IsAlive) return;
@@ -70,5 +76,104 @@ public static class S_Helper_Calc {
             _ => null
         };
     }
+    //
+    public static void BindPhase(this Ability ability, ActionPhase phase, Action<Ability> callback, bool bind = true) {
+        if (ability == null || callback == null) return;
 
+        switch (phase) {
+            // 1. Input & Siklus Cast
+            //case ActionPhase.OnChannel:
+            //    ability.OnChannel -= callback;
+            //    if (bind) ability.OnChannel += callback;
+            //    break;
+
+            case ActionPhase.OnRelease:
+                ability.OnRelease -= callback;
+                if (bind) ability.OnRelease += callback;
+                break;
+
+            case ActionPhase.OnCancel:
+                ability.OnCancel -= callback;
+                if (bind) ability.OnCancel += callback;
+                break;
+
+// 
+            case ActionPhase.OnActive:
+                ability.OnActiveStart -= callback;
+                if (bind) ability.OnActiveStart += callback;
+                break;
+
+            case ActionPhase.OnActiveInterval:
+                ability.OnActiveInterval -= callback;
+                if (bind) ability.OnActiveInterval += callback;
+                break;
+
+            case ActionPhase.OnActiveEnd:
+                ability.OnActiveEnd -= callback;
+                if (bind) ability.OnActiveEnd += callback;
+                break;
+            //
+            case ActionPhase.OnMeleeHit:
+            case ActionPhase.OnProjHit:
+            case ActionPhase.OnAreaHit:
+                ability.OnAttach += (ab) => {
+                    System.Action<Context_Damage> hitListener = (ctx) => {
+                        // 1. Pastikan penyerang adalah pemilik Ability ini
+                        if (ctx.Attacker != ab.Owner) return;
+
+                        // (Opsional) Jika ctx.Source diisi ID Ability (misal: "fireball"), aktifkan baris ini:
+                        // if (ctx.Source != ab.Data.ID) return;
+
+                        // 2. Cocokkan ActionPhase dengan HitForm (bukan ActionType)
+                        bool matchForm = phase switch
+                        {
+                            ActionPhase.OnMeleeHit => ctx.HitForm == HitForm.Meele,
+                            ActionPhase.OnProjHit => ctx.HitForm == HitForm.Projectile,
+                            ActionPhase.OnAreaHit => ctx.HitForm == HitForm.Area,
+                            _ => false
+                        };
+
+                        if (matchForm)
+                        {
+                            callback(ab);
+                        }
+                    };
+
+                    S_Helper_Calc.OnHit += hitListener;
+                    ab.OnDetach += _ => S_Helper_Calc.OnHit -= hitListener;
+                };
+                break;
+
+
+            //
+            case ActionPhase.OnKill:
+                ability.OnAttach += (ab) => {
+                    System.Action<Context_Damage> killListener = (ctx) => {
+                        // Pastikan pembunuhnya adalah pemilik Ability ini
+                        if (ctx.Attacker == ab.Owner)
+                        {
+                            callback(ab);
+                        }
+                    };
+                    S_Helper_Calc.OnKill += killListener;
+                    ab.OnDetach += _ => S_Helper_Calc.OnKill -= killListener;
+                };
+                break;
+
+            case ActionPhase.OnAttacked:
+                ability.OnAttach += (ab) => {
+                    System.Action<Context_Damage> attackedListener = (ctx) => {
+                        // Pastikan yang diserang adalah pemilik Ability ini
+                        if (ctx.Target == ab.Owner)
+                        {
+                            callback(ab);
+                        }
+                    };
+                    S_Helper_Calc.OnHit += attackedListener;
+                    ab.OnDetach += _ => S_Helper_Calc.OnHit -= attackedListener;
+                };
+                break;
+
+        }
+    }
 }
