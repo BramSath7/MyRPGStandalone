@@ -38,11 +38,7 @@ MonoBehaviour:
       AllowCancel: 0
     PhaseWithEffect:
     - Phase: 0
-      Effects:
-      - rid: 5314195192549998683
+      Effects: []
   references:
     version: 2
-    RefIds:
-    - rid: 5314195192549998683
-      type: {class: HitboxMeele, ns: , asm: Assembly-CSharp}
-      data: 
+    RefIds: []

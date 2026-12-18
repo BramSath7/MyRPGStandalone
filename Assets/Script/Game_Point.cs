@@ -176,7 +176,7 @@ public class GamePoint : GameStat
 
     public void Reset() => SetCurrent(CurrentTotal);
     public void Cleanse() => SetCurrent(Minimal);
-    public bool HasValue(float value = 0f) => Current >= value;
+    public bool HasValue(float value = 0f) => Current > value;
     public bool HasPercent(float ratio) => Ratio >= ratio;
 
     public virtual void Tick(float dt) => OnTick?.Invoke(dt);

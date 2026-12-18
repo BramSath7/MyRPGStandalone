@@ -135,20 +135,37 @@ public class S_Obj_Mob : MonoBehaviour, IDamageable, IHealable, ITargetable {
     {
         if (LockedTarget != null)
         {
-            // Cek apakah target masih aktif dan belum mati
             if (LockedTarget.gameObject.activeInHierarchy &&
                 LockedTarget.TryGetComponent<IDamageable>(out var damageable) &&
-                !damageable.IsDead)
+                !damageable.IsDead &&
+                damageable.IsPlayer != isPlayer)
             {
                 return;
             }
         }
 
         LockedTarget = null;
-        var player = FindFirstObjectByType<Object_Character>();
-        if (player != null && player.TryGetComponent<IDamageable>(out var playerDmg) && !playerDmg.IsDead)
+        float closestSqr = Runtime.DetectionRange * Runtime.DetectionRange;
+        Vector2 myPos = transform.position;
+
+        // Cari target dari S_Combat (atau FindObjectsByType jika standalone)
+        if (!isPlayer && S_Combat.instance != null)
         {
-            LockedTarget = player.transform;
+            foreach (var p in S_Combat.instance.Player)
+            {
+                if (p?.LoadedUnit == null || p.LoadedUnit.IsDead) continue;
+                float dSqr = (myPos - (Vector2)p.LoadedUnit.transform.position).sqrMagnitude;
+                if (dSqr <= closestSqr) { closestSqr = dSqr; LockedTarget = p.LoadedUnit.transform; }
+            }
+        }
+        else if (isPlayer && S_Combat.instance != null)
+        {
+            foreach (var m in S_Combat.instance.Mobs)
+            {
+                if (m?.LoadedMob == null || m.LoadedMob.IsDead || m.LoadedMob.isPlayer) continue;
+                float dSqr = (myPos - (Vector2)m.LoadedMob.transform.position).sqrMagnitude;
+                if (dSqr <= closestSqr) { closestSqr = dSqr; LockedTarget = m.LoadedMob.transform; }
+            }
         }
     }
     protected virtual void HandleMove(float dt, Vector2 destination, float speed) {
@@ -209,7 +226,33 @@ public class S_Obj_Mob : MonoBehaviour, IDamageable, IHealable, ITargetable {
     protected virtual void TriggerAttack() => anim?.SetTrigger("Attack");
     protected virtual void TriggerDeath() => anim?.SetTrigger("Death");
     //
-    public Context_Damage HandleDamage(Context_Damage damage) => null;
+    public Context_Damage HandleDamage(Context_Damage applied)
+    {
+        if (IsDead || applied == null || applied.BaseDamage <= 0f)
+            return applied;
+
+        applied.ApplyAttacked();
+        if (IsDead) return applied;
+
+        float incomingDmg = applied.RawDamage;
+        float prevHealth = Runtime.Health;
+
+        Runtime.Health = Mathf.Max(0f, Runtime.Health - incomingDmg);
+        applied.FinalDmg = prevHealth - Runtime.Health;
+        DamageTaken?.Invoke(applied.FinalDmg);
+
+        if (applied.FinalDmg > 0f)
+        {
+            applied.ApplyOnHit();
+            if (IsDead)
+            {
+                applied.ApplyOnKill();
+                HandleDeath();
+            }
+        }
+        return applied;
+    }
+
     public float ApplyDamage(float damage) {
         if (IsDead) return 0f;
 
@@ -263,9 +306,4 @@ public class MobRuntime {
     public float AttackCooldown = 1f;
 
     [System.NonSerialized] public S_Obj_Mob LoadedMob;
-}
-
-public enum MobState
-{
-    Idle, Chase, Attack, Dead
 }

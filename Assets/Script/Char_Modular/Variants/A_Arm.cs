@@ -172,19 +172,18 @@ public class ArmamentCommand : EffectConfig
         Vector2 pos = arm.transform.position;
         float radiusSqr = Radius * Radius;
 
-        foreach (var candidate in owner.GetTargets(SelectType.Enemy, SelectGroup.All))
+        foreach (var dmgTarget in owner.GetDamageableTargets(SelectType.Enemy, SelectGroup.All))
         {
-            // 1. Pastikan objek mengimplementasikan IDamageable dan masih hidup
-            if (candidate is not IDamageable dmgTarget || dmgTarget.IsDead) continue;
+            if (dmgTarget == null || dmgTarget.IsDead) continue;
 
-            // 2. Ambil posisi lewat ITargetable (jika ada) atau Component
+            // Ambil posisi lewat ITargetable (jika diimplementasikan) atau Component
             Vector2 targetPos;
-            if (candidate is ITargetable targetable)
+            if (dmgTarget is ITargetable targetable)
             {
                 if (!targetable.IsValid) continue;
                 targetPos = targetable.Position;
             }
-            else if (candidate is Component comp)
+            else if (dmgTarget is Component comp)
             {
                 targetPos = comp.transform.position;
             }
@@ -193,13 +192,13 @@ public class ArmamentCommand : EffectConfig
                 continue;
             }
 
-            // 3. Cek radius & kirim Context_Damage dengan Target = dmgTarget (IDamageable)
+            // Cek jarak dalam radius ledakan & kirim Context_Damage
             if ((pos - targetPos).sqrMagnitude <= radiusSqr)
             {
                 owner.CalcDmg(new Context_Damage
                 {
                     Attacker = owner,
-                    Target = dmgTarget, // Bertipe IDamageable sesuai Context_Damage
+                    Target = dmgTarget,
                     ActionType = ActionType.Skill,
                     HitForm = HitForm.Area,
                     DamageType = DamageType.Direct,

@@ -36,11 +36,12 @@ public class S_Obj_Wave : MonoBehaviour
     }
     private void OnDisable() {
         NotifyTime.OnTick -= OnUpdate;
+        OnWaveHit -= null;
     }
     private void OnUpdate(float dt) {
         if (!isExpanding) return;
 
-        timer += Time.deltaTime;
+        timer += dt;
         float progress = Mathf.Clamp01(timer / ExpandDuration);
 
         // Interpolasi skala dari StartScale ke MaxScale

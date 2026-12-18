@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+
 [Serializable]
 public class LockOverrideAbility : EffectConfig
 {
@@ -15,77 +16,66 @@ public class LockOverrideAbility : EffectConfig
     public string OverrideSpellID;
     public string OverrideUltimateID;
 
-    private Ability cachedBasic, cachedSkill, cachedSpell, cachedUlt;
-    private ActionPhase boundPhase;
-    private int boundComboIndex;
-
     public override void BindEvents(Ability ability, ActionPhase setupPhase, int setupIndex)
     {
-        boundPhase = setupPhase;
-        boundComboIndex = setupIndex;
+        if (ability == null) return;
 
-        ability.OnCombatStart -= OnCombatStart;
-        ability.OnCombatStart += OnCombatStart;
+        // State disimpan per-instance Ability (aman jika ScriptableObject dipakai banyak unit)
+        Ability cachedBasic = null, cachedSkill = null, cachedSpell = null, cachedUlt = null;
 
-        ability.OnCombatEnd -= OnCombatEnd;
-        ability.OnCombatEnd += OnCombatEnd;
-
-        // Langsung gunakan extension method BindPhase (otomatis handle OnRelease, OnMeleeHit, OnProjHit, OnKill, dll)
-        ability.BindPhase(setupPhase, OnTrigger, true);
-    }
-
-    private void OnCombatStart(Ability ability)
-    {
-        var owner = ability.Owner;
-        if (owner?.Chain == null) return;
-
-        // Ambil instance langsung dari AbilityCatalog dan attach ke Owner
-        cachedBasic = CreateAndSetup(OverrideBasicID, owner);
-        cachedSkill = CreateAndSetup(OverrideSkillID, owner);
-        cachedSpell = CreateAndSetup(OverrideSpellID, owner);
-        cachedUlt = CreateAndSetup(OverrideUltimateID, owner);
-
-        string sourceKey = string.IsNullOrEmpty(SourceNodeID) ? "ROOT" : SourceNodeID;
-        string targetKey = string.IsNullOrEmpty(TargetNodeID) ? $"{ability.Data.ID}_Next" : TargetNodeID;
-
-        var branch = new ChainBranch
+        void CleanupAll()
         {
-            RequiredTrigger = ability.Data.ID,
-            Action = boundPhase,
-            TargetNodeID = targetKey,
-            WindowDuration = WindowDuration,
-            NextBasic = cachedBasic,
-            NextSkill = cachedSkill,
-            NextSpell = cachedSpell,
-            NextUltimate = cachedUlt,
+            CleanupAbility(cachedBasic);
+            CleanupAbility(cachedSkill);
+            CleanupAbility(cachedSpell);
+            CleanupAbility(cachedUlt);
+            cachedBasic = cachedSkill = cachedSpell = cachedUlt = null;
+        }
+
+        ability.OnCombatStart += (ab) =>
+        {
+            var owner = ab.Owner;
+            if (owner?.Chain == null) return;
+
+            CleanupAll(); // Pastikan bersih jika OnCombatStart terpanggil ulang
+
+            cachedBasic = CreateAndSetup(OverrideBasicID, owner);
+            cachedSkill = CreateAndSetup(OverrideSkillID, owner);
+            cachedSpell = CreateAndSetup(OverrideSpellID, owner);
+            cachedUlt = CreateAndSetup(OverrideUltimateID, owner);
+
+            string sourceKey = string.IsNullOrEmpty(SourceNodeID) ? "ROOT" : SourceNodeID;
+            string targetKey = string.IsNullOrEmpty(TargetNodeID) ? $"{ab.Data.ID}_Next" : TargetNodeID;
+
+            owner.Chain.Link(sourceKey, new ChainBranch
+            {
+                RequiredTrigger = ab.Data.ID,
+                Action = setupPhase,
+                TargetNodeID = targetKey,
+                WindowDuration = WindowDuration,
+                NextBasic = cachedBasic,
+                NextSkill = cachedSkill,
+                NextSpell = cachedSpell,
+                NextUltimate = cachedUlt,
+            });
         };
 
-        owner.Chain.Link(sourceKey, branch);
-    }
+        ability.OnCombatEnd += (_) => CleanupAll();
+        ability.OnDetach += (_) => CleanupAll();
 
-    private void OnCombatEnd(Ability ability)
-    {
-        CleanupAbility(cachedBasic);
-        CleanupAbility(cachedSkill);
-        CleanupAbility(cachedSpell);
-        CleanupAbility(cachedUlt);
+        ability.BindPhase(setupPhase, (ab) =>
+        {
+            if (ab.Owner?.Chain == null) return;
+            if (ab.Combo != null && ab.Combo.Current != setupIndex) return;
 
-        cachedBasic = cachedSkill = cachedSpell = cachedUlt = null;
-    }
-
-    private void OnTrigger(Ability ability)
-    {
-        if (ability.Owner?.Chain == null) return;
-
-        // Pastikan hanya memicu jika sedang berada di step kombo yang sesuai
-        if (ability.Combo != null && ability.Combo.Current != boundComboIndex) return;
-
-        string sourceKey = string.IsNullOrEmpty(SourceNodeID) ? "ROOT" : SourceNodeID;
-        ability.Owner.Chain.TriggerSignal(ability.Data.ID, boundPhase, sourceKey);
+            string sourceKey = string.IsNullOrEmpty(SourceNodeID) ? "ROOT" : SourceNodeID;
+            ab.Owner.Chain.TriggerSignal(ab.Data.ID, setupPhase, sourceKey);
+        }, true);
     }
 
     private Ability CreateAndSetup(string abilityID, Unit owner)
     {
+        if (string.IsNullOrEmpty(abilityID) || AbilityCatalog.Instance == null) return null;
         var ab = AbilityCatalog.Instance.Create(abilityID);
         if (ab == null) return null;
 

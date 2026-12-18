@@ -54,6 +54,7 @@ public class C_A_Data : ScriptableObject, ICatalog {
             }
         }
         a.Combo.OnChanged += (newIndex) => ApplyStepConfig(a, newIndex);
+        a.Combo.OnEnd += (resetIndex) => ApplyStepConfig(a, resetIndex); 
         return a;
     }
     void ApplyStepConfig(Ability ab, int stepIndex) {
@@ -108,14 +109,3 @@ public class PhaseEffect {
 public abstract class EffectConfig {
     public abstract void BindEvents(Ability ability, ActionPhase setupPhase, int setupIndex);
 }
-public enum ActionPhase {
-    OnChannel, OnRelease, OnCancel,
-    OnActive, OnActiveInterval, OnActiveEnd,
-    OnMeleeHit, OnProjHit, OnAreaHit, OnKill,
-    OnCombo, OnAttacked
-}
-
-public enum BuffType { BoostStat, }
-public enum AimType { Self, Directional, Ground, Locktarget }
-public enum SelectType { Player, Enemy }
-public enum SelectGroup { Self, Other, All }

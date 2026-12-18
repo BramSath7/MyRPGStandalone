@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
+public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForceable {
     public Unit Runtime;
     public Rigidbody2D rb;
     public Animator animBody;
@@ -9,7 +9,7 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
     public AudioSource Ability;
     public Vector2 FaceDir;
     public Vector2 InputDir;
-    Vector2 ITargetable.Position => transform.position;
+    public Vector2 Position => transform.position;
     bool ITargetable.IsValid => gameObject.activeSelf;
     bool IDamageable.IsPlayer => Runtime?.IsPlayer ?? false;
     bool IDamageable.IsDead => !Runtime.IsAlive;
@@ -20,6 +20,12 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
     // 
     public float Udt { get; set; }
     public float Fixed {  get; set; }
+    //
+    private ForceContext _activeForce;
+    private Vector2 _forceStartPos;
+    private float _forceElapsed;
+    private bool _isForced => _activeForce != null;
+
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         animBody = GetComponent<Animator>();
@@ -62,8 +68,12 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
     }
     private void OnFixed(float fdt) {
         Fixed = fdt;
+        if (_isForced) {
+            UpdateForce(fdt);
+            return;
+        }
         if (!Runtime.IsAI) {
-            MoveTo(InputDir, fdt);
+            MoveTo(Runtime.Status.CanMove() ? InputDir : Vector2.zero, fdt);
         }
     }
     public void MoveTo(Vector2 dir, float fdt) {
@@ -79,6 +89,47 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
         }
         AnimBody(FaceDir);
     }
+    public void TeleportTo(Vector2 targetPos, Vector2? newFaceDir = null) {
+        if (IsDead || rb == null) return;
+
+        if (newFaceDir.HasValue && newFaceDir.Value.sqrMagnitude > 0.001f) {
+            FaceDir = newFaceDir.Value.normalized;
+            Runtime.CurrentDir = FaceDir;
+        }
+        rb.position = targetPos;
+        transform.position = targetPos;
+        Runtime.CurrentPos = targetPos;
+        AnimBody(FaceDir);
+    }
+    private void UpdateForce(float fdt) {
+        if (_activeForce == null) return;
+
+        float dur = Mathf.Max(0.01f, _activeForce.Duration);
+        _forceElapsed += fdt;
+        float t = Mathf.Clamp01(_forceElapsed / dur);
+        float eval = _activeForce.Curve != null ? _activeForce.Curve.Evaluate(t) : t;
+        Vector2 nextPos = Vector2.Lerp(_forceStartPos, _activeForce.TargetPos, eval);
+
+        if (_activeForce.StopMask.value != 0) {
+            Vector2 step = nextPos - rb.position;
+            if (step.sqrMagnitude > 0.0001f) {
+                RaycastHit2D hit = Physics2D.Raycast(rb.position, step.normalized, step.magnitude, _activeForce.StopMask);
+                if (hit.collider != null) {
+                    Vector2 safePos = hit.point - step.normalized * 0.1f;
+                    rb.MovePosition(safePos);
+                    Runtime.CurrentPos = safePos;
+                    FinishForce();
+                    return;
+                }
+            }
+        }
+
+        rb.MovePosition(nextPos);
+        Runtime.CurrentPos = nextPos;
+        _activeForce.ForceUpdate(t);
+
+        if (t >= 1f) FinishForce();
+    }
     //
     public void AnimBody(Vector2 newDir, string trigger = null, int comboIndex = -1) {
         animBody.SetFloat("MoveX", newDir.x);
@@ -93,9 +144,6 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
             animBody?.SetTrigger(trigger);
         }
     }
-    public void AnimAbility(AudioClip clip) {
-        Ability.PlayOneShot(clip);
-    }
     // 
     public float ApplyDamage(float damage) {
         if (IsDead || damage <= 0f) return 0f;
@@ -104,6 +152,8 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
     public Context_Damage HandleDamage(Context_Damage applied) {
         if (IsDead || applied == null || applied.BaseDamage <= 0f)
             return applied;
+        applied.ApplyAttacked();                                    // Counter 
+        if (IsDead) return applied;
         if (Runtime.Stats.Has("Invulnerablility")) {
             applied.FinalDmg = 0f;
             Runtime.ApplyBlocked(applied);
@@ -139,7 +189,7 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
             applied.FinalDmg = 0f;
         }
         if (applied.FinalDmg > 0f|| absorb > 0f) {
-            applied.ApplyOnHit();
+            applied.ApplyOnHit();                                   // Reflect Dmg - Lifesteal 
             if (IsDead) {
                 applied.ApplyOnKill();
                 Runtime.UnitDied();
@@ -148,27 +198,55 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable {
         return applied;
     }
     public void ApplyBuff(Buff_Inst eff) => Runtime.HandleBuff(eff);
-    // Dash 
-    public void HandleForce(Vector2 dir, float dist) {
-        Vector2 newPos = rb.position + dir * dist;
-        rb.MovePosition(newPos);
-        Runtime.CurrentPos = newPos;
-        Runtime.CurrentDir = dir.normalized;
+    public void ApplyForce(ForceContext ctx) {
+        if (IsDead || rb == null || ctx == null) return;
+
+        if (_activeForce != null)
+            CancelForce();
+
+        // Hentakan Knockback memutus ability yang sedang di-cast
+        if (ctx.Type == ForceType.Knockback) {
+            Runtime.Abilities?.CancelAll(); // Sesuaikan jika ada method pembatal cast aktif
+        }
+
+        Vector2 dir = ctx.TargetPos - rb.position;
+        if (ctx.UpdateFacing && dir.sqrMagnitude > 0.001f) {
+            FaceDir = dir.normalized;
+            Runtime.CurrentDir = FaceDir;
+            AnimBody(FaceDir);
+        }
+
+        ctx.ForceStart();
+
+        if (ctx.Type == ForceType.Blink || ctx.Duration <= 0.01f) {
+            Vector2? newDir = (ctx.UpdateFacing && dir.sqrMagnitude > 0.001f) ? dir.normalized : null;
+            TeleportTo(ctx.TargetPos, newDir);
+            ctx.ForceComplete();
+            return;
+        }
+
+        _activeForce = ctx;
+        _forceStartPos = rb.position;
+        _forceElapsed = 0f;
     }
+    //
     public List<Hitbox_Ability> GetHitboxes(string group, int comboIndex = 0) {
         if (!colliderMap.TryGetValue(group, out var abObj)) return null;
         if (comboIndex < 0 || comboIndex >= abObj.Combo.Count) return null;
 
         return abObj.Combo[comboIndex].Hitboxes;
     }
-    public List<Hitbox_Ability> GetAllHitboxes(string group) {
-        if (!colliderMap.TryGetValue(group, out var abObj)) return null;
-
-        List<Hitbox_Ability> result = new();
-        for (int i = 0; i < abObj.Combo.Count; i++) {
-            result.AddRange(abObj.Combo[i].Hitboxes);
-        }
-        return result;
+    private void FinishForce() {
+        var finished = _activeForce;
+        _activeForce = null;
+        finished?.ForceComplete();
+    }
+    //
+    public void CancelForce() {
+        if (_activeForce == null) return;
+        var canceled = _activeForce;
+        _activeForce = null;
+        canceled?.ForceCancel();
     }
 }
 

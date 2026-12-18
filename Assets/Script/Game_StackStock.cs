@@ -146,6 +146,25 @@ public class GameStock
         }
         rechargeTimer = 0f;
     }
+    public void ReduceRecharge(float seconds)
+    {
+        if (!IsEnabled || RechargeTime <= 0f || IsFull || seconds <= 0f) return;
+
+        rechargeTimer += seconds;
+        while (rechargeTimer >= RechargeTime && !IsFull)
+        {
+            rechargeTimer -= RechargeTime;
+            Add(1);
+        }
+        if (IsFull) rechargeTimer = 0f;
+    }
+
+    public void ReduceRechargePercent(float percent)
+    {
+        if (!IsEnabled || RechargeTime <= 0f || IsFull || percent <= 0f) return;
+        ReduceRecharge(RechargeTime * Mathf.Clamp01(percent));
+    }
+
     public void Reset()
     {
         if (!IsEnabled || Current == Max) return;

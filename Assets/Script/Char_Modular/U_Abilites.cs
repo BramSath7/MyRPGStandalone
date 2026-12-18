@@ -31,8 +31,7 @@ public class Unit_Ability {
         Spell?.Attach(Owner);
         Ultimate?.Attach(Owner);
     }
-    public void SetSkill(Ability overrideBasic = null, Ability overrideSkill = null, Ability overrideSpell = null, Ability overrideUlt = null)
-    {
+    public void SetSkill(Ability overrideBasic = null, Ability overrideSkill = null, Ability overrideSpell = null, Ability overrideUlt = null) {
         OverrideBasic?.Detach();
         OverrideSkill?.Detach();
         OverrideSpell?.Detach();
@@ -69,9 +68,7 @@ public class Unit_Ability {
         }
         return newAbility;
     }
-
-    public Ability GetAbility(string id)
-    {
+    public Ability GetAbility(string id) {
         if (string.IsNullOrEmpty(id)) return null;
 
         if (CurrentBasic?.Data?.ID == id) return CurrentBasic;
@@ -94,8 +91,7 @@ public class Unit_Ability {
 
         return null;
     }
-    public IEnumerable<Ability> GetAllAbilities()
-    {
+    public IEnumerable<Ability> GetAllAbilities() {
         if (CurrentBasic != null) yield return CurrentBasic;
         if (CurrentSkill != null) yield return CurrentSkill;
         if (CurrentSpell != null) yield return CurrentSpell;
@@ -141,6 +137,48 @@ public class Unit_Ability {
         }
     }
     //
+    public void ClearAll() {
+        CancelAll();
+
+        Basic?.Detach();
+        Skill?.Detach();
+        Spell?.Detach();
+        Ultimate?.Detach();
+
+        SetSkill(null, null, null, null);
+
+        for (int i = activeSlot.Count - 1; i >= 0; i--)
+        {
+            activeSlot[i]?.Detach();
+        }
+        activeSlot.Clear();
+
+        foreach (var list in abilities.Values)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                list[i]?.Detach();
+            }
+        }
+        abilities.Clear();
+        OnChanged?.Invoke();
+    }
+    public void CancelAll() {
+        Basic?.Cancel();
+        Skill?.Cancel();
+        Spell?.Cancel();
+        Ultimate?.Cancel();
+
+        OverrideBasic?.Cancel();
+        OverrideSkill?.Cancel();
+        OverrideSpell?.Cancel();
+        OverrideUltimate?.Cancel();
+
+        for (int i = 0; i < activeSlot.Count; i++) {
+            activeSlot[i]?.Cancel();
+        }
+    }
+    //
     public void Update(float dt) {
         Basic?.Update(dt);
         Skill?.Update(dt);
@@ -156,4 +194,17 @@ public class Unit_Ability {
             activeSlot[i]?.Update(dt);
         }
     }
+    public void NotifyCombatStart() {
+        foreach (var ab in GetAllAbilities()) {
+            ab?.CombatStart();
+        }
+    }
+
+    public void NotifyCombatEnd() {
+        CancelAll();
+        foreach (var ab in GetAllAbilities()) {
+            ab?.CombatEnd();
+        }
+    }
+
 }

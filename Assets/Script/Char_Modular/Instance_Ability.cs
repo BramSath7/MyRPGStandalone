@@ -26,7 +26,10 @@ public class Ability {
     public List<Ability_Condition> Conditions = new();
     #region Properties
     public bool IsCooldown => Stock != null && !Stock.HasEnough();
-    public bool CanCast => !Runtime.IsCasting && !Runtime.IsActive && !IsCooldown && CheckConditions();
+    public bool CanCast => 
+        !Runtime.IsCasting && !Runtime.IsActive && !IsCooldown && 
+        (Owner == null || Owner.Status.CanAct()) && 
+        CheckConditions();
     public Vector2 AIMDir => Aim.GetDirection(Owner.CurrentDir);
     public float CastProgress => Data.CastTime > 0f ? 1f - (Runtime.CastTimer / Data.CastTime) : 1f;
     public Ability_Phase CurrentPhase {
@@ -115,6 +118,11 @@ public class Ability {
         if (!CanCast) return false;
         Aim.Begin();
         Combo.CheckResetOnPress();
+
+        if (Combo.ForcedCombo.HasValue) {
+            Combo.Advance(Combo.GetCombo());
+        }
+
         OnBeginCast?.Invoke(this);
         if (Aim.AimOnly) return true;
         if (Charge.Enabled) {
@@ -138,6 +146,8 @@ public class Ability {
     #region Cast
     void Release() {
         if (IsCooldown) return;
+        if (!TryPayCosts()) return;
+        Stock?.Consume(1);
         if (Runtime.IsCharging) Charge.Stop();
         OnRelease?.Invoke(this);
         if (Data.HasCastTime) {
@@ -168,12 +178,22 @@ public class Ability {
     void End() {
         Runtime.IsActive = false;
         if (Aim.HideAimOnEnd) { Aim.End(); }
-        //StartCooldown();
 
-        if (Combo.AutoCombo && Runtime.Holding && Combo.HasNext) {
-            Combo.Advance();
-            Release();
+        if (Combo.ForcedCombo.HasValue) {
+            Combo.Advance(Combo.GetCombo());
+            if (Combo.AutoCombo && Runtime.Holding) Release();
         }
+        else if (Combo.HasNext) {
+            Combo.Advance();
+            if (Combo.AutoCombo && Runtime.Holding) Release();
+        }
+        else { Combo.Reset(); }
+    }
+    public void EndActive() {
+        if (!Runtime.IsActive) return;
+        Runtime.DurationTimer = 0f;
+        OnActiveEnd?.Invoke(this);
+        End();
     }
     #endregion
     public void UpdateAim(Vector2 delta) {

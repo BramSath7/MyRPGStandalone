@@ -2,9 +2,24 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 public static class S_Helper_Calc {
-    public static event System.Action<Context_Damage> OnHit;
+    public static event System.Action<Context_Damage> OnAttacked;
     public static event System.Action<Context_Damage> OnBlocked;
+    public static event System.Action<Context_Damage> OnHit;
     public static event System.Action<Context_Damage> OnKill;
+    public static System.Action<Context_Dash> OnDashStart;
+    public static System.Action<Context_Dash, float> OnDashUpdate;
+    public static System.Action<Context_Dash> OnDashComplete;
+    public static System.Action<Context_Dash> OnDashCancel;
+
+    public static Action<ForceContext> OnForceStart;
+    public static Action<ForceContext, float> OnForceUpdate;
+    public static Action<ForceContext> OnForceComplete;
+    public static Action<ForceContext> OnForceCancel;
+
+    public static void ApplyAttacked(this Context_Damage ctx) {
+        if (ctx == null) return;
+        OnAttacked?.Invoke(ctx);
+    }
     public static void ApplyOnHit(this Context_Damage ctx) {
         if (ctx == null || ctx.Additional) return;
         OnHit?.Invoke(ctx);
@@ -15,6 +30,17 @@ public static class S_Helper_Calc {
         if (ctx == null) return;
         OnKill?.Invoke(ctx);
     }
+    //
+    public static void DashStart(this Context_Dash dash) => OnDashStart?.Invoke(dash);
+    public static void DashUpdate(this Context_Dash dash, float update) => OnDashUpdate?.Invoke(dash, update);
+    public static void DashComplete(this Context_Dash dash) => OnDashComplete?.Invoke(dash);
+    public static void DashCancel(this Context_Dash dash) => OnDashCancel?.Invoke(dash);
+    //
+    public static void ForceStart(this ForceContext ctx) => OnForceStart?.Invoke(ctx);
+    public static void ForceUpdate(this ForceContext ctx, float t) => OnForceUpdate?.Invoke(ctx, t);
+    public static void ForceComplete(this ForceContext ctx) => OnForceComplete?.Invoke(ctx);
+    public static void ForceCancel(this ForceContext ctx) => OnForceCancel?.Invoke(ctx);
+    //
     //
     public static void OwnerAddHit(this Unit owner, Context_Damage ctx, string source, float valueRate) {
         if (owner == null || !owner.IsAlive) return;
@@ -55,9 +81,10 @@ public static class S_Helper_Calc {
         return owner.Stats.Get<GamePoint>("Health").ModifyCurrent(healAmount);
     }
     // Generic call
-    public static void HandleBuff(this Unit receiver, Buff_Inst buff) {
+    public static void HandleBuff(this Unit receiver, Buff_Inst buff, int stack = 1) {
+        if (receiver == null || buff == null || !receiver.IsAlive) return;
         buff.Owner = receiver;
-        receiver.Buff.Add(buff);
+        receiver.Buff.Add(buff, stack);
     }
     public static void SetMod(this GameStat stat, string source, float value, bool percent = false) {
         stat.RemoveModifier(source);
@@ -125,18 +152,14 @@ public static class S_Helper_Calc {
                         // if (ctx.Source != ab.Data.ID) return;
 
                         // 2. Cocokkan ActionPhase dengan HitForm (bukan ActionType)
-                        bool matchForm = phase switch
-                        {
-                            ActionPhase.OnMeleeHit => ctx.HitForm == HitForm.Meele,
+                        bool matchForm = phase switch {
+                            ActionPhase.OnMeleeHit => ctx.HitForm == HitForm.Melee,
                             ActionPhase.OnProjHit => ctx.HitForm == HitForm.Projectile,
                             ActionPhase.OnAreaHit => ctx.HitForm == HitForm.Area,
                             _ => false
                         };
 
-                        if (matchForm)
-                        {
-                            callback(ab);
-                        }
+                        if (matchForm) { callback(ab); }
                     };
 
                     S_Helper_Calc.OnHit += hitListener;

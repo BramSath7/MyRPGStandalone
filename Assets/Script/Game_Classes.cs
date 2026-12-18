@@ -47,9 +47,15 @@ public class ItemStack {
     public string itemID;
     public int amount;
 }
+[System.Serializable]
 public class IDValue {
     public string ID;
     public int Value;
+}
+[System.Serializable]
+public class IDAmount {
+    public string ID;
+    public float Value;
 }
 public sealed class PoolBucket<T> : IPoolBucket where T : Component {
     public readonly Dictionary<string, Object_Pool<T>> Pools = new();

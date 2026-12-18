@@ -931,448 +931,430 @@ MonoBehaviour:
   Runtime:
     Name: 
     LevelProgress:
-      CurrentLevel: 1
       MaxLevel: 100
-      CurrentExp: 0
-    Health:
-      BaseFlat: 0
-      BaseMulti: 1
-      Minimal: 0
-      Current: 0
-      Corrupt: 0
-    Energy:
-      BaseFlat: 0
-      BaseMulti: 1
-      Minimal: 0
-      Current: 0
-      Corrupt: 0
-    Attack:
-      BaseFlat: 0
-      BaseMulti: 1
-    Basic:
-      Data:
-        ID: 
-        Name: 
-        Desc: 
-        Cooldown: 0
-        CastTime: 0
-        Duration: 0
-        Interval: 0
-        Phases: []
-      Runtime:
-        Level:
-          CurrentLevel: 1
+    Element: 0
+    Status:
+      CurrentState: 0
+      CurrentCC: 0
+    Abilities:
+      Basic:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
+        level:
           MaxLevel: 100
-          CurrentExp: 0
-        Holding: 0
-        IsCasting: 0
-        IsActive: 0
-        IsCharging: 0
-        CooldownTimer: 0
-        CastTimer: 0
-        DurationTimer: 0
-        IntervalTimer: 0
-        CurrentCharge: 0
-        ScreenDelta: {x: 0, y: 0}
-      Combo:
-        MaxCombo: 1
-        ComboWindow: -1
-        LoopCombo: 0
-        AutoCombo: 0
-      Charge:
-        Enabled: 0
-        MaxLevel: 3
-        MaxTime: 3
-      Aim:
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        AimOnly: 0
-        ResetOnRelease: 1
-        HideAimOnCast: 0
-        HideAimOnRelease: 0
-        HideAimOnEnd: 1
-        Handle: {fileID: 0}
-      Stock:
-        Max: 0
-        RechargeTime: 0
-        RemoveOnEmpty: 0
-        RefreshOnApply: 0
-      Costs: []
-      Conditions: []
-      AIMHandle: {fileID: 0}
-    Skill:
-      Data:
-        ID: 
-        Name: 
-        Desc: 
-        Cooldown: 0
-        CastTime: 0
-        Duration: 0
-        Interval: 0
-        Phases: []
-      Runtime:
-        Level:
-          CurrentLevel: 1
+        Data:
+          ID: 
+          Name: 
+          Desc: TestDesc
+          Element: 0
+          CastTime: 0
+          Duration: 0
+          Interval: 0
+          Phases: []
+        Combo:
+          MaxCombo: 1
+          ComboWindow: -1
+          LoopCombo: 0
+          AutoCombo: 0
+          Current: 0
+        Charge:
+          Enabled: 0
+          MaxLevel: 3
+          MaxTime: 3
+        Aim:
+          MinRange: 0
+          MaxRange: 0
+          LockTarget: 0
+          TargetingRadius: 1
+          AimOnly: 0
+          ResetOnRelease: 1
+          HideAimOnCast: 0
+          HideAimOnRelease: 0
+          HideAimOnEnd: 1
+          Handle: {fileID: 0}
+        Stock:
+          Max: 0
+          RechargeTime: 0
+          RemoveOnEmpty: 0
+          RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
+        Costs: []
+        Conditions: []
+      Skill:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
+        level:
           MaxLevel: 100
-          CurrentExp: 0
-        Holding: 0
-        IsCasting: 0
-        IsActive: 0
-        IsCharging: 0
-        CooldownTimer: 0
-        CastTimer: 0
-        DurationTimer: 0
-        IntervalTimer: 0
-        CurrentCharge: 0
-        ScreenDelta: {x: 0, y: 0}
-      Combo:
-        MaxCombo: 1
-        ComboWindow: -1
-        LoopCombo: 0
-        AutoCombo: 0
-      Charge:
-        Enabled: 0
-        MaxLevel: 3
-        MaxTime: 3
-      Aim:
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        AimOnly: 0
-        ResetOnRelease: 1
-        HideAimOnCast: 0
-        HideAimOnRelease: 0
-        HideAimOnEnd: 1
-        Handle: {fileID: 0}
-      Stock:
-        Max: 0
-        RechargeTime: 0
-        RemoveOnEmpty: 0
-        RefreshOnApply: 0
-      Costs: []
-      Conditions: []
-      AIMHandle: {fileID: 0}
-    Spell:
-      Data:
-        ID: 
-        Name: 
-        Desc: 
-        Cooldown: 0
-        CastTime: 0
-        Duration: 0
-        Interval: 0
-        Phases: []
-      Runtime:
-        Level:
-          CurrentLevel: 1
+        Data:
+          ID: 
+          Name: 
+          Desc: TestDesc
+          Element: 0
+          CastTime: 0
+          Duration: 0
+          Interval: 0
+          Phases: []
+        Combo:
+          MaxCombo: 1
+          ComboWindow: -1
+          LoopCombo: 0
+          AutoCombo: 0
+          Current: 0
+        Charge:
+          Enabled: 0
+          MaxLevel: 3
+          MaxTime: 3
+        Aim:
+          MinRange: 0
+          MaxRange: 0
+          LockTarget: 0
+          TargetingRadius: 1
+          AimOnly: 0
+          ResetOnRelease: 1
+          HideAimOnCast: 0
+          HideAimOnRelease: 0
+          HideAimOnEnd: 1
+          Handle: {fileID: 0}
+        Stock:
+          Max: 0
+          RechargeTime: 0
+          RemoveOnEmpty: 0
+          RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
+        Costs: []
+        Conditions: []
+      Spell:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
+        level:
           MaxLevel: 100
-          CurrentExp: 0
-        Holding: 0
-        IsCasting: 0
-        IsActive: 0
-        IsCharging: 0
-        CooldownTimer: 0
-        CastTimer: 0
-        DurationTimer: 0
-        IntervalTimer: 0
-        CurrentCharge: 0
-        ScreenDelta: {x: 0, y: 0}
-      Combo:
-        MaxCombo: 1
-        ComboWindow: -1
-        LoopCombo: 0
-        AutoCombo: 0
-      Charge:
-        Enabled: 0
-        MaxLevel: 3
-        MaxTime: 3
-      Aim:
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        AimOnly: 0
-        ResetOnRelease: 1
-        HideAimOnCast: 0
-        HideAimOnRelease: 0
-        HideAimOnEnd: 1
-        Handle: {fileID: 0}
-      Stock:
-        Max: 0
-        RechargeTime: 0
-        RemoveOnEmpty: 0
-        RefreshOnApply: 0
-      Costs: []
-      Conditions: []
-      AIMHandle: {fileID: 0}
-    Ultimate:
-      Data:
-        ID: 
-        Name: 
-        Desc: 
-        Cooldown: 0
-        CastTime: 0
-        Duration: 0
-        Interval: 0
-        Phases: []
-      Runtime:
-        Level:
-          CurrentLevel: 1
+        Data:
+          ID: 
+          Name: 
+          Desc: TestDesc
+          Element: 0
+          CastTime: 0
+          Duration: 0
+          Interval: 0
+          Phases: []
+        Combo:
+          MaxCombo: 1
+          ComboWindow: -1
+          LoopCombo: 0
+          AutoCombo: 0
+          Current: 0
+        Charge:
+          Enabled: 0
+          MaxLevel: 3
+          MaxTime: 3
+        Aim:
+          MinRange: 0
+          MaxRange: 0
+          LockTarget: 0
+          TargetingRadius: 1
+          AimOnly: 0
+          ResetOnRelease: 1
+          HideAimOnCast: 0
+          HideAimOnRelease: 0
+          HideAimOnEnd: 1
+          Handle: {fileID: 0}
+        Stock:
+          Max: 0
+          RechargeTime: 0
+          RemoveOnEmpty: 0
+          RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
+        Costs: []
+        Conditions: []
+      Ultimate:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
+        level:
           MaxLevel: 100
-          CurrentExp: 0
-        Holding: 0
-        IsCasting: 0
-        IsActive: 0
-        IsCharging: 0
-        CooldownTimer: 0
-        CastTimer: 0
-        DurationTimer: 0
-        IntervalTimer: 0
-        CurrentCharge: 0
-        ScreenDelta: {x: 0, y: 0}
-      Combo:
-        MaxCombo: 1
-        ComboWindow: -1
-        LoopCombo: 0
-        AutoCombo: 0
-      Charge:
-        Enabled: 0
-        MaxLevel: 3
-        MaxTime: 3
-      Aim:
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        AimOnly: 0
-        ResetOnRelease: 1
-        HideAimOnCast: 0
-        HideAimOnRelease: 0
-        HideAimOnEnd: 1
-        Handle: {fileID: 0}
-      Stock:
-        Max: 0
-        RechargeTime: 0
-        RemoveOnEmpty: 0
-        RefreshOnApply: 0
-      Costs: []
-      Conditions: []
-      AIMHandle: {fileID: 0}
-    OverrideBasic:
-      Data:
-        ID: 
-        Name: 
-        Desc: 
-        Cooldown: 0
-        CastTime: 0
-        Duration: 0
-        Interval: 0
-        Phases: []
-      Runtime:
-        Level:
-          CurrentLevel: 1
+        Data:
+          ID: 
+          Name: 
+          Desc: TestDesc
+          Element: 0
+          CastTime: 0
+          Duration: 0
+          Interval: 0
+          Phases: []
+        Combo:
+          MaxCombo: 1
+          ComboWindow: -1
+          LoopCombo: 0
+          AutoCombo: 0
+          Current: 0
+        Charge:
+          Enabled: 0
+          MaxLevel: 3
+          MaxTime: 3
+        Aim:
+          MinRange: 0
+          MaxRange: 0
+          LockTarget: 0
+          TargetingRadius: 1
+          AimOnly: 0
+          ResetOnRelease: 1
+          HideAimOnCast: 0
+          HideAimOnRelease: 0
+          HideAimOnEnd: 1
+          Handle: {fileID: 0}
+        Stock:
+          Max: 0
+          RechargeTime: 0
+          RemoveOnEmpty: 0
+          RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
+        Costs: []
+        Conditions: []
+      OverrideBasic:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
+        level:
           MaxLevel: 100
-          CurrentExp: 0
-        Holding: 0
-        IsCasting: 0
-        IsActive: 0
-        IsCharging: 0
-        CooldownTimer: 0
-        CastTimer: 0
-        DurationTimer: 0
-        IntervalTimer: 0
-        CurrentCharge: 0
-        ScreenDelta: {x: 0, y: 0}
-      Combo:
-        MaxCombo: 1
-        ComboWindow: -1
-        LoopCombo: 0
-        AutoCombo: 0
-      Charge:
-        Enabled: 0
-        MaxLevel: 3
-        MaxTime: 3
-      Aim:
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        AimOnly: 0
-        ResetOnRelease: 1
-        HideAimOnCast: 0
-        HideAimOnRelease: 0
-        HideAimOnEnd: 1
-        Handle: {fileID: 0}
-      Stock:
-        Max: 0
-        RechargeTime: 0
-        RemoveOnEmpty: 0
-        RefreshOnApply: 0
-      Costs: []
-      Conditions: []
-      AIMHandle: {fileID: 0}
-    OverrideSkill:
-      Data:
-        ID: 
-        Name: 
-        Desc: 
-        Cooldown: 0
-        CastTime: 0
-        Duration: 0
-        Interval: 0
-        Phases: []
-      Runtime:
-        Level:
-          CurrentLevel: 1
+        Data:
+          ID: 
+          Name: 
+          Desc: TestDesc
+          Element: 0
+          CastTime: 0
+          Duration: 0
+          Interval: 0
+          Phases: []
+        Combo:
+          MaxCombo: 1
+          ComboWindow: -1
+          LoopCombo: 0
+          AutoCombo: 0
+          Current: 0
+        Charge:
+          Enabled: 0
+          MaxLevel: 3
+          MaxTime: 3
+        Aim:
+          MinRange: 0
+          MaxRange: 0
+          LockTarget: 0
+          TargetingRadius: 1
+          AimOnly: 0
+          ResetOnRelease: 1
+          HideAimOnCast: 0
+          HideAimOnRelease: 0
+          HideAimOnEnd: 1
+          Handle: {fileID: 0}
+        Stock:
+          Max: 0
+          RechargeTime: 0
+          RemoveOnEmpty: 0
+          RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
+        Costs: []
+        Conditions: []
+      OverrideSkill:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
+        level:
           MaxLevel: 100
-          CurrentExp: 0
-        Holding: 0
-        IsCasting: 0
-        IsActive: 0
-        IsCharging: 0
-        CooldownTimer: 0
-        CastTimer: 0
-        DurationTimer: 0
-        IntervalTimer: 0
-        CurrentCharge: 0
-        ScreenDelta: {x: 0, y: 0}
-      Combo:
-        MaxCombo: 1
-        ComboWindow: -1
-        LoopCombo: 0
-        AutoCombo: 0
-      Charge:
-        Enabled: 0
-        MaxLevel: 3
-        MaxTime: 3
-      Aim:
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        AimOnly: 0
-        ResetOnRelease: 1
-        HideAimOnCast: 0
-        HideAimOnRelease: 0
-        HideAimOnEnd: 1
-        Handle: {fileID: 0}
-      Stock:
-        Max: 0
-        RechargeTime: 0
-        RemoveOnEmpty: 0
-        RefreshOnApply: 0
-      Costs: []
-      Conditions: []
-      AIMHandle: {fileID: 0}
-    OverrideSpell:
-      Data:
-        ID: 
-        Name: 
-        Desc: 
-        Cooldown: 0
-        CastTime: 0
-        Duration: 0
-        Interval: 0
-        Phases: []
-      Runtime:
-        Level:
-          CurrentLevel: 1
+        Data:
+          ID: 
+          Name: 
+          Desc: TestDesc
+          Element: 0
+          CastTime: 0
+          Duration: 0
+          Interval: 0
+          Phases: []
+        Combo:
+          MaxCombo: 1
+          ComboWindow: -1
+          LoopCombo: 0
+          AutoCombo: 0
+          Current: 0
+        Charge:
+          Enabled: 0
+          MaxLevel: 3
+          MaxTime: 3
+        Aim:
+          MinRange: 0
+          MaxRange: 0
+          LockTarget: 0
+          TargetingRadius: 1
+          AimOnly: 0
+          ResetOnRelease: 1
+          HideAimOnCast: 0
+          HideAimOnRelease: 0
+          HideAimOnEnd: 1
+          Handle: {fileID: 0}
+        Stock:
+          Max: 0
+          RechargeTime: 0
+          RemoveOnEmpty: 0
+          RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
+        Costs: []
+        Conditions: []
+      OverrideSpell:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
+        level:
           MaxLevel: 100
-          CurrentExp: 0
-        Holding: 0
-        IsCasting: 0
-        IsActive: 0
-        IsCharging: 0
-        CooldownTimer: 0
-        CastTimer: 0
-        DurationTimer: 0
-        IntervalTimer: 0
-        CurrentCharge: 0
-        ScreenDelta: {x: 0, y: 0}
-      Combo:
-        MaxCombo: 1
-        ComboWindow: -1
-        LoopCombo: 0
-        AutoCombo: 0
-      Charge:
-        Enabled: 0
-        MaxLevel: 3
-        MaxTime: 3
-      Aim:
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        AimOnly: 0
-        ResetOnRelease: 1
-        HideAimOnCast: 0
-        HideAimOnRelease: 0
-        HideAimOnEnd: 1
-        Handle: {fileID: 0}
-      Stock:
-        Max: 0
-        RechargeTime: 0
-        RemoveOnEmpty: 0
-        RefreshOnApply: 0
-      Costs: []
-      Conditions: []
-      AIMHandle: {fileID: 0}
-    OverrideUltimate:
-      Data:
-        ID: 
-        Name: 
-        Desc: TestDesc
-        Cooldown: 0
-        CastTime: 0
-        Duration: 0
-        Interval: 0
-        Phases: []
-      Runtime:
-        Level:
-          CurrentLevel: 1
+        Data:
+          ID: 
+          Name: 
+          Desc: TestDesc
+          Element: 0
+          CastTime: 0
+          Duration: 0
+          Interval: 0
+          Phases: []
+        Combo:
+          MaxCombo: 1
+          ComboWindow: -1
+          LoopCombo: 0
+          AutoCombo: 0
+          Current: 0
+        Charge:
+          Enabled: 0
+          MaxLevel: 3
+          MaxTime: 3
+        Aim:
+          MinRange: 0
+          MaxRange: 0
+          LockTarget: 0
+          TargetingRadius: 1
+          AimOnly: 0
+          ResetOnRelease: 1
+          HideAimOnCast: 0
+          HideAimOnRelease: 0
+          HideAimOnEnd: 1
+          Handle: {fileID: 0}
+        Stock:
+          Max: 0
+          RechargeTime: 0
+          RemoveOnEmpty: 0
+          RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
+        Costs: []
+        Conditions: []
+      OverrideUltimate:
+        SO: {fileID: 0}
+        BindObj: {fileID: 0}
+        level:
           MaxLevel: 100
-          CurrentExp: 0
-        Holding: 0
-        IsCasting: 0
-        IsActive: 0
-        IsCharging: 0
-        CooldownTimer: 0
-        CastTimer: 0
-        DurationTimer: 0
-        IntervalTimer: 0
-        CurrentCharge: 0
-        ScreenDelta: {x: 0, y: 0}
-      Combo:
-        MaxCombo: 1
-        ComboWindow: -1
-        LoopCombo: 0
-        AutoCombo: 0
-      Charge:
-        Enabled: 0
-        MaxLevel: 3
-        MaxTime: 3
-      Aim:
-        MinRange: 0
-        MaxRange: 0
-        LockTarget: 0
-        TargetingRadius: 1
-        AimOnly: 0
-        ResetOnRelease: 1
-        HideAimOnCast: 0
-        HideAimOnRelease: 0
-        HideAimOnEnd: 1
-        Handle: {fileID: 0}
-      Stock:
-        Max: 0
-        RechargeTime: 0
-        RemoveOnEmpty: 0
-        RefreshOnApply: 0
-      Costs: []
-      Conditions: []
-      AIMHandle: {fileID: 0}
+        Data:
+          ID: 
+          Name: 
+          Desc: TestDesc
+          Element: 0
+          CastTime: 0
+          Duration: 0
+          Interval: 0
+          Phases: []
+        Combo:
+          MaxCombo: 1
+          ComboWindow: -1
+          LoopCombo: 0
+          AutoCombo: 0
+          Current: 0
+        Charge:
+          Enabled: 0
+          MaxLevel: 3
+          MaxTime: 3
+        Aim:
+          MinRange: 0
+          MaxRange: 0
+          LockTarget: 0
+          TargetingRadius: 1
+          AimOnly: 0
+          ResetOnRelease: 1
+          HideAimOnCast: 0
+          HideAimOnRelease: 0
+          HideAimOnEnd: 1
+          Handle: {fileID: 0}
+        Stock:
+          Max: 0
+          RechargeTime: 0
+          RemoveOnEmpty: 0
+          RefreshOnApply: 0
+          Current: 0
+        Runtime:
+          Holding: 0
+          IsCasting: 0
+          IsActive: 0
+          IsCharging: 0
+          CastTimer: 0
+          DurationTimer: 0
+          IntervalTimer: 0
+          CurrentCharge: 0
+        Costs: []
+        Conditions: []
+      activeSlot: []
+      MaxActiveSlots: 3
     IsInitialized: 0
     IsPlayer: 0
     IsAI: 0
@@ -1382,7 +1364,7 @@ MonoBehaviour:
     CurrentDir: {x: 0, y: 0}
     CurrentState: 0
   rb: {fileID: 1635046260166680006}
-  anim: {fileID: 7828536082170675262}
+  animBody: {fileID: 0}
   walk: {fileID: 5603282883695291738}
   Ability: {fileID: 3619051124221398561}
   FaceDir: {x: 0, y: 0}
@@ -1401,11 +1383,9 @@ MonoBehaviour:
       - {fileID: 6853093506405227113}
       - {fileID: 5790201377153481116}
     AIM: {fileID: 1974326149746372352}
-    Wave: {fileID: 0}
   - Group: Skill
     Combo: []
     AIM: {fileID: 6759131560599767260}
-    Wave: {fileID: 0}
   references:
     version: 2
     RefIds: []

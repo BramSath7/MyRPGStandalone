@@ -30,32 +30,6 @@ public static class S_Helper_Obj {
         }
     }
     //
-    public static List<ITargetable> GetTargets(this Unit owner, SelectType type, SelectGroup group) {
-        var result = new List<ITargetable>();
-        if (owner == null || S_Combat.instance == null) return result;
-
-        // Asumsi: owner berada di list Player (jika mob juga bisa pakai skill ini, sesuaikan pengecekannya)
-        bool ownerIsPlayer = S_Combat.instance.Player.Contains(owner);
-        bool targetPlayerSide = (type == SelectType.Player && ownerIsPlayer) ||
-                                (type == SelectType.Enemy && !ownerIsPlayer);
-
-        if (targetPlayerSide) {
-            foreach (var p in S_Combat.instance.Player) {
-                if (p?.LoadedUnit is ITargetable target && target.IsValid && MatchUnitGroup(p, owner, group))          {
-                    result.Add(target);
-                }
-            }
-        }
-        else {
-            foreach (var m in S_Combat.instance.Mobs) {
-                if (m?.LoadedMob is ITargetable target && target.IsValid && MatchMobGroup(m, owner, group))      {
-                    result.Add(target);
-                }
-            }
-        }
-
-        return result;
-    }
     public static List<IDamageable> GetDamageableTargets(this Unit owner, SelectType type, SelectGroup group) {
         var result = new List<IDamageable>();
         if (owner == null || S_Combat.instance == null) return result;
@@ -165,32 +139,6 @@ public static class S_Helper_Obj {
             UnityEngine.Object.Destroy(turret.gameObject);
         }
     }
-    //
-    public static Component GetClosestOpponent(this List<Component> opponents, Vector2 origin)
-    {
-        Component closest = null;
-        float bestSqr = float.MaxValue;
-
-        for (int i = opponents.Count - 1; i >= 0; i--)
-        {
-            var comp = opponents[i];
-            if (comp == null || !comp.gameObject.activeInHierarchy || comp is not IDamageable dmg || dmg.IsDead)
-            {
-                opponents.RemoveAt(i);
-                continue;
-            }
-
-            float sqr = ((Vector2)comp.transform.position - origin).sqrMagnitude;
-            if (sqr < bestSqr)
-            {
-                bestSqr = sqr;
-                closest = comp;
-            }
-        }
-        return closest;
-    }
-
-    // 2. Menembakkan proyektil dari pool milik Armament & menghubungkan Context_Damage
     public static void FireProjectile(this S_Obj_Armanent arm, ITargetable lockedTarget, Vector2 fallbackPos, Vector2 fallbackDir, float damage, float speed = 5f)
     {
         if (arm == null || arm.ProjPool == null || arm.Owner == null) return;
@@ -268,6 +216,29 @@ public static class S_Helper_Obj {
         }
 
         arm.ForceDestroy();
+    }
+    //
+    public static Component GetClosestOpponent(this List<Component> opponents, Vector2 origin) {
+        Component closest = null;
+        float bestSqr = float.MaxValue;
+
+        for (int i = opponents.Count - 1; i >= 0; i--)
+        {
+            var comp = opponents[i];
+            if (comp == null || !comp.gameObject.activeInHierarchy || comp is not IDamageable dmg || dmg.IsDead)
+            {
+                opponents.RemoveAt(i);
+                continue;
+            }
+
+            float sqr = ((Vector2)comp.transform.position - origin).sqrMagnitude;
+            if (sqr < bestSqr)
+            {
+                bestSqr = sqr;
+                closest = comp;
+            }
+        }
+        return closest;
     }
 
 }

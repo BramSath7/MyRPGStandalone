@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 // sementara sebagian tanpa context agar bisa dipakai di standalone
 public interface ITargetable {
@@ -51,6 +52,33 @@ public interface IBuffable {
     bool IsPlayer { get; }
     void ApplyBuff(Buff_Inst inst);
 }
+public class Context_Dash {
+    public Unit Source;
+    public Vector2 TargetPos;
+    public float Duration = 0.15f;
+    public AnimationCurve Curve;
+    public bool UpdateFacing = true;
+    public LayerMask StopMask;
+}
+public interface IForceable
+{
+    Vector2 Position { get; }
+    void ApplyForce(ForceContext ctx);
+    void CancelForce();
+}
+[Serializable]
+public class ForceContext {
+    public Unit Source;
+    public IForceable Target;
+    public ForceType Type = ForceType.Dash;
+    public Vector2 TargetPos;
+    public float Duration = 0.15f;
+    public AnimationCurve Curve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+
+    public bool UpdateFacing = true;
+    public LayerMask StopMask;
+}
+//
 public interface IPoolBucket {
     void ReleaseAll();
     void Clear();

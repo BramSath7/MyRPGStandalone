@@ -14,14 +14,16 @@ public class Unit_Buff {
             }
         }
     }
-    public void Add(Buff_Inst effect, int stack = 0) {
+    // Di Unit_Buff.Add:
+    public void Add(Buff_Inst effect, int stack = 1) {
+        int addCount = Mathf.Max(1, stack);
         var exist = Get(effect.ID);
         if (exist != null) {
-            exist.Stack.Add(Mathf.Max(1, stack));
+            exist.Reapply(addCount); // <-- Memakai Reapply bawaan Buff_Inst Anda
             return;
         }
         effects.Add(effect);
-        effect.Initialize();
+        effect.Initialize(addCount); // <-- Teruskan jumlah stack awal
     }
     public bool Remove(Buff_Inst effect) {
         if (effect == null) return false;
@@ -70,6 +72,7 @@ public class Unit_Buff {
         effects.Clear();
     }
 }
+
 public class Buff_Inst {
     public string ID;
     public string DisplayName;
@@ -77,6 +80,7 @@ public class Buff_Inst {
     //
     public Unit Source { get; set; }
     public Unit Owner {  get; set; }
+    public BuffType Type { get; set; }
     //
     public GameStack Stack { get; private set; } = new();
     public Buff_Charge Charge { get; private set; } = new();
@@ -201,12 +205,21 @@ public class Buff_Inst {
         if (IsActive) OnEnable?.Invoke(this);
         else OnDisable?.Invoke(this);
     }
-    public void Remove() {
+    public void Remove()
+    {
         if (IsRemoved) return;
         IsRemoved = true;
         durationTimer = 0f;
         intervalTimer = 0f;
         OnRemove?.Invoke(this);
+
+        // Bersihkan delegasi agar tidak menahan referensi Unit / Ability
+        OnAdd = null;
+        OnRefresh = null;
+        OnTrigger = null;
+        OnEnable = null;
+        OnDisable = null;
+        OnRemove = null;
     }
 }
 [Serializable]
@@ -253,5 +266,3 @@ public class Buff_Charge {
         OnChanged?.Invoke(old, Current);
     }
 }
-
-public enum StackMode { Linear, Percentage, Additive}

@@ -45,7 +45,7 @@ public class Sample_Unit : Unit {
         };
         Abilities.Spell = new() {
             Data = new Ability_Data { ID = "stack_manipulate", Name = "Stack To Regen", },
-            Costs = new List<Ability_Cost> { new Cost_Stack(){ minConsume = 5 } },
+            Costs = new List<Ability_Cost> { },
             Stock = new GameStock { Max = 30, RechargeTime = 3f },
         };
         ElectricSpell = new Ability() {
@@ -54,7 +54,7 @@ public class Sample_Unit : Unit {
         };
         Abilities.Ultimate = new() {
             Data = new Ability_Data { ID = "electric_shock", Name = "Electric Shock", Duration = -1f },
-            Costs = new List<Ability_Cost> { new Cost_Special { StatRef = Syntesis, amount = 5 } }
+            Costs = new List<Ability_Cost> { }
         };
         CreateSignature();
     }

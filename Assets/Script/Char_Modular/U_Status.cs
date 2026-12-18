@@ -5,6 +5,12 @@ public class Unit_Status {
     public CharState CurrentState;
     public ControllState CurrentCC;
     public event System.Action OnStatusChanged;
+    public bool CanAct() {
+        if (CurrentState == CharState.Died) return false;
+        if (CurrentCC.HasFlag(ControllState.Silenced)) return false;
+        return true;
+    }
+
     public bool CanMove() {
         if (CurrentState == CharState.Died) return false;
         if (CurrentCC.HasFlag(ControllState.Immobilized)) return false;
@@ -26,12 +32,4 @@ public class Unit_Status {
         CurrentCC = ControllState.None;
         OnStatusChanged?.Invoke();
     }
-}
-
-public enum CharState {
-    Idle, Moving, Died,
-    Casting
-}
-public enum ControllState {
-    None, Immobilized,
 }

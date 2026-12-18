@@ -118,6 +118,13 @@ public class Ability_Object {
                 bucket.Active.RemoveAll(x => ReferenceEquals(x.obj, p));
             };
         }
+        if (obj is S_Obj_Mob mob) {
+            mob.OnRelease = (m) => {
+                m.OnRelease = null;
+                pool.Release(m as T);
+                bucket.Active.RemoveAll(x => ReferenceEquals(x.obj, m));
+            };
+        }
         return obj;
     }
 

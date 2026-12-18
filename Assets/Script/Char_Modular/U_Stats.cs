@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 [System.Serializable]
-public class Unit_Stat
-{
+public class Unit_Stat {
     public Dictionary<string, GameStat> Stats = new();
+    private readonly Dictionary<string, int> _statRefCounts = new();
+    private readonly Dictionary<string, int> _pointRefCounts = new();
+    public event System.Action<string, GameStat> OnStatAdded;
+    public event System.Action<string> OnStatRemoved;
     public event System.Action OnDerivedRecalc;
 
-    public void InitBase(BaseStat savedBase, BaseStat jobMulti = null)
-    {
+    public void InitBase(BaseStat savedBase, BaseStat jobMulti = null) {
         SyncStat("Str", () => new GameStat(savedBase.STR) { BaseMulti = jobMulti?.STR ?? 1f });
         SyncStat("Int", () => new GameStat(savedBase.INT) { BaseMulti = jobMulti?.INT ?? 1f });
         SyncStat("Agi", () => new GameStat(savedBase.Agi) { BaseMulti = jobMulti?.Agi ?? 1f });
@@ -20,10 +22,11 @@ public class Unit_Stat
         RecalculateDerived();
         Get<GamePoint>("Health")?.Reset();
         Get<GamePoint>("Stamina")?.Reset();
+        SyncZeroPoint("Shield", 9999f);
+        SyncZeroPoint("Block", 99f);
     }
 
-    public void RecalculateDerived()
-    {
+    public void RecalculateDerived() {
         float str = GetValue("Str");
         float intel = GetValue("Int");
         float agi = GetValue("Agi");
@@ -36,8 +39,7 @@ public class Unit_Stat
         OnDerivedRecalc?.Invoke();
     }
 
-    public void UpdateBaseJob(BaseStat savedBase, BaseStat jobMulti = null)
-    {
+    public void UpdateBaseJob(BaseStat savedBase, BaseStat jobMulti = null) {
         SetPrimary("Str", savedBase.STR, jobMulti?.STR ?? 1f);
         SetPrimary("Int", savedBase.INT, jobMulti?.INT ?? 1f);
         SetPrimary("Agi", savedBase.Agi, jobMulti?.Agi ?? 1f);
@@ -97,6 +99,69 @@ public class Unit_Stat
         }
 
         if (primaryChanged) RecalculateDerived();
+    }
+    private void SyncZeroPoint(string key, float maxCapacity) {
+        if (!Has(key)) {
+            var pt = new GamePoint(maxCapacity);
+            pt.Cleanse(); // Current = 0, tapi CurrentTotal = maxCapacity
+            Stats[key] = pt;
+        }
+    }
+    //
+    public GameStat RegisterStat(string key, float baseFlat = 0f, float baseMulti = 1f)
+    {
+        if (string.IsNullOrEmpty(key)) return null;
+
+        if (!_statRefCounts.ContainsKey(key))
+            _statRefCounts[key] = 0;
+        _statRefCounts[key]++;
+
+        if (!Has(key))
+        {
+            var stat = new GameStat(baseFlat) { BaseMulti = baseMulti };
+            Stats[key] = stat;
+            OnStatAdded?.Invoke(key, stat);
+        }
+
+        return Get(key);
+    }
+    public void UnregisterStat(string key)
+    {
+        if (string.IsNullOrEmpty(key) || !_statRefCounts.ContainsKey(key)) return;
+
+        _statRefCounts[key]--;
+        if (_statRefCounts[key] <= 0)
+        {
+            _statRefCounts.Remove(key);
+            Stats.Remove(key);
+            OnStatRemoved?.Invoke(key);
+        }
+    }
+    public GamePoint RegisterPoint(string key, float maxCapacity, bool startFull = false, float min = 0f) {
+        if (string.IsNullOrEmpty(key)) return null;
+
+        if (!_pointRefCounts.ContainsKey(key))
+            _pointRefCounts[key] = 0;
+        _pointRefCounts[key]++;
+
+        if (!Has(key)) {
+            var pt = new GamePoint(maxCapacity, min);
+            if (!startFull) pt.Cleanse();
+            Stats[key] = pt;
+            OnStatAdded?.Invoke(key, pt);
+        }
+
+        return Get<GamePoint>(key);
+    }
+    public void UnregisterPoint(string key) {
+        if (string.IsNullOrEmpty(key) || !_pointRefCounts.ContainsKey(key)) return;
+
+        _pointRefCounts[key]--;
+        if (_pointRefCounts[key] <= 0) {
+            _pointRefCounts.Remove(key);
+            Stats.Remove(key);
+            OnStatRemoved?.Invoke(key);
+        }
     }
     //
     private bool IsPrimary(string key) => key == "Str" || key == "Int" || key == "Agi" || key == "Vit";
