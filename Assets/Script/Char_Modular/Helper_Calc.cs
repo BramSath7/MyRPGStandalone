@@ -108,38 +108,41 @@ public static class S_Helper_Calc {
         if (ability == null || callback == null) return;
 
         switch (phase) {
-            // 1. Input & Siklus Cast
-            //case ActionPhase.OnChannel:
-            //    ability.OnChannel -= callback;
-            //    if (bind) ability.OnChannel += callback;
-            //    break;
-
+            case ActionPhase.OnChannel:
+            ability.OnBeginCast -= callback;
+            if (bind) ability.OnBeginCast += callback;
+            break;
             case ActionPhase.OnRelease:
                 ability.OnRelease -= callback;
                 if (bind) ability.OnRelease += callback;
                 break;
-
             case ActionPhase.OnCancel:
                 ability.OnCancel -= callback;
                 if (bind) ability.OnCancel += callback;
                 break;
-
+            case ActionPhase.OnCombo:
+                if (ability.Combo != null) {
+                    if (bind) {
+                        Action<int> comboHandler = (_) => callback(ability);
+                        ability.Combo.OnChanged += comboHandler;
+                        ability.OnDetach += (_) => ability.Combo.OnChanged -= comboHandler;
+                    }
+                }
+                break;
 // 
             case ActionPhase.OnActive:
                 ability.OnActiveStart -= callback;
                 if (bind) ability.OnActiveStart += callback;
                 break;
-
             case ActionPhase.OnActiveInterval:
                 ability.OnActiveInterval -= callback;
                 if (bind) ability.OnActiveInterval += callback;
                 break;
-
             case ActionPhase.OnActiveEnd:
                 ability.OnActiveEnd -= callback;
                 if (bind) ability.OnActiveEnd += callback;
                 break;
-            //
+                //
             case ActionPhase.OnMeleeHit:
             case ActionPhase.OnProjHit:
             case ActionPhase.OnAreaHit:
@@ -166,9 +169,7 @@ public static class S_Helper_Calc {
                     ab.OnDetach += _ => S_Helper_Calc.OnHit -= hitListener;
                 };
                 break;
-
-
-            //
+                //
             case ActionPhase.OnKill:
                 ability.OnAttach += (ab) => {
                     System.Action<Context_Damage> killListener = (ctx) => {
@@ -182,7 +183,6 @@ public static class S_Helper_Calc {
                     ab.OnDetach += _ => S_Helper_Calc.OnKill -= killListener;
                 };
                 break;
-
             case ActionPhase.OnAttacked:
                 ability.OnAttach += (ab) => {
                     System.Action<Context_Damage> attackedListener = (ctx) => {

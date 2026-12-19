@@ -34,8 +34,13 @@ public class Standalone_Manager : MonoBehaviour {
     public void StartGame(Unit data) {
         Inventory.Clear();
         Inventory.Add("Coin");
-        Inventory.RegisterEntry(new Item_Combat(GameCatalog.Instance.GetAsset<D_Item_Combat>("Bread")));
-        Inventory.Add("Bread", 5);
+        Inventory.Add("Bread", 5); // Otomatis membuat Item_Combat karena Bread adalah D_Item_Combat
+
+        // Mengambil kembali instance-nya jika ingin langsung di-attach ke Unit
+        var bread = Inventory.Get<Item_Combat>("Bread");
+        if (bread != null) {
+            bread.Attach(data);
+        }
         // Create Char Runtime
         LoadedRuntime = data;
         LoadedRuntime.IsPlayer = true;

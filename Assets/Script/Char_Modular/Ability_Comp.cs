@@ -25,8 +25,15 @@ public abstract class Ability_Condition {
 }
 [System.Serializable]
 public abstract class Ability_Cost {
+    public ActionPhase PayPhase = ActionPhase.OnRelease;
     public abstract bool CanPay(Ability ability);
     public abstract void Pay(Ability ability);
+    public virtual void BindEvents(Ability ability) {
+        if (ability == null) return;
+        ability.BindPhase(PayPhase, (ab) => {
+            if (CanPay(ab)) { Pay(ab); }
+        }, true);
+    }
 }
 [System.Serializable]
 public class Ability_Phase {

@@ -88,10 +88,16 @@ public class AbilityCatalog {
         if (string.IsNullOrEmpty(id) || factory == null) return;
         _factories[id] = _ => factory();
     }
+    public void Register(string id, Func<object, Ability> factory) {
+        if (string.IsNullOrEmpty(id) || factory == null) return;
+        _factories[id] = factory;
+    }
     public Ability Create(string id, object customRef = null) {
         if (string.IsNullOrEmpty(id)) return null;
         if (_factories.TryGetValue(id, out var factory)) {
-            return factory.Invoke(customRef);
+            var ab = factory.Invoke(customRef);
+            if (ab != null && customRef != null) ab.CustomRef = customRef;
+            return ab;
         }
 
         Debug.LogWarning($"[AbilityCatalog] Ability ID '{id}' belum terdaftar!");

@@ -8,7 +8,6 @@ using Object = UnityEngine.Object;
 public interface ICatalogLoader {
     void Release();
 }
-
 public class GameCatalog {
     private static GameCatalog _instance;
     public static GameCatalog Instance => _instance ??= new GameCatalog();
@@ -22,17 +21,15 @@ public class GameCatalog {
         _instance = null;
     }
 
-    // Mendaftarkan modul loader agar bisa dibersihkan otomatis saat Release()
     public void RegisterLoader(ICatalogLoader loader) {
         if (!activeLoaders.Contains(loader)) {
             activeLoaders.Add(loader);
         }
     }
-    // Mendaftarkan aset ke cache pusat (dipanggil oleh masing-masing modul loader)
+
     public void RegisterAsset(string id, Object asset) {
         if (asset == null) return;
-        if (loadedAssets.ContainsKey(id))
-        {
+        if (loadedAssets.ContainsKey(id)) {
             Debug.LogWarning($"[GameCatalog] Duplikat ID ditemukan: '{id}' pada aset '{asset.name}'.");
         }
         loadedAssets[id] = asset;
@@ -45,6 +42,7 @@ public class GameCatalog {
         }
         return null;
     }
+
     public bool HasAsset<T>(string id, out T asset) where T : Object {
         if (loadedAssets.TryGetValue(id, out var rawAsset) && rawAsset is T typedAsset) {
             asset = typedAsset;
@@ -53,19 +51,39 @@ public class GameCatalog {
         asset = null;
         return false;
     }
-    //
-    public GameObject GetPrefab(string id) => GetAsset<GameObject>(id);
-    public bool HasPrefab(string id, out GameObject prefab) => HasAsset(id, out prefab);// Tambahkan di dalam class GameCatalog
-    public Ability CreateAbility(string id) {
-        var mod = GetAsset<C_A_Data>(id);
-        if (mod == null) {
-            Debug.LogWarning($"[GameCatalog] Ability dengan ID '{id}' tidak ditemukan.");
-            return null;
+
+    // Ambil semua aset bertipe T (berguna untuk auto-register ke AbilityCatalog atau UI)
+    public List<T> GetAllAssets<T>() where T : Object
+    {
+        var results = new List<T>();
+        foreach (var asset in loadedAssets.Values)
+        {
+            if (asset is T typedAsset)
+            {
+                results.Add(typedAsset);
+            }
         }
-        return mod.Create();
+        return results;
     }
 
-    //
+    public GameObject GetPrefab(string id) => GetAsset<GameObject>(id);
+    public bool HasPrefab(string id, out GameObject prefab) => HasAsset(id, out prefab);
+
+    // Satu pintu pembuatan Ability: cek aset ScriptableObject (C_A_Data) dulu, fallback ke AbilityCatalog (C# murni)
+    public Ability CreateAbility(string id, object customRef = null)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+
+        if (HasAsset<C_A_Data>(id, out var mod))
+        {
+            var ab = mod.Create();
+            if (ab != null && customRef != null) ab.CustomRef = customRef;
+            return ab;
+        }
+
+        return AbilityCatalog.Instance.Create(id, customRef);
+    }
+
     public void Release() {
         foreach (var loader in activeLoaders) {
             loader.Release();
@@ -74,6 +92,7 @@ public class GameCatalog {
         loadedAssets.Clear();
     }
 }
+
 // Streaming Asset
 public class StreamingAssetsCatalogLoader : ICatalogLoader {
     private readonly List<Object> runtimeCreatedAssets = new();

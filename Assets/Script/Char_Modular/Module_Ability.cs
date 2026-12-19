@@ -13,32 +13,44 @@ public class C_A_Data : ScriptableObject, ICatalog {
     [Header("Usage")]
     public int StackMax = 1;
     public float Cooldown = 1f;
+    [SerializeReference]
+    [SubclassSelector]
+    public List<Ability_Cost> Costs = new();
     [Header("Combo")]
     public bool LoopCombo = false;
     public float ComboResetTime = 1.5f;
     public List<ComboConfig> Combos = new();
     public Ability Create() {
-        var a = new Ability {
-            Data = new Ability_Data {
+        var a = new Ability
+        {
+            SO = this,
+            Data = new Ability_Data
+            {
                 ID = ID,
                 Name = Name,
                 Desc = Description,
                 Element = Element,
             },
-            Stock = new GameStock {
+            Stock = new GameStock
+            {
                 Max = Mathf.Max(1, StackMax),
                 RechargeTime = Cooldown,
             },
-            Combo = new Ability_Combo {
+            Combo = new Ability_Combo
+            {
                 MaxCombo = Mathf.Max(1, Combos.Count),
                 ComboWindow = ComboResetTime,
                 LoopCombo = LoopCombo,
             },
+            Costs = Costs != null ? new List<Ability_Cost> (Costs) : null
         };
         a.OnAttach += (ab) => { };
         a.OnDetach += (ab) => { };
         a.OnCombatStart += (ab) => { ApplyStepConfig(ab, 0); };
         a.OnCombatEnd += (ab) => {  };
+        foreach (var cost in a.Costs) {
+            cost?.BindEvents(a);
+        }
         // Bind events - effect
         for (int i = 0; i < Combos.Count; i++) {
             int stepIndex = i; 

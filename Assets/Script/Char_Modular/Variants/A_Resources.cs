@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class ResourceCost : EffectConfig {
+public class ResourceGain : EffectConfig {
     [Header("Target Resource (GamePoint pada Owner.Stats)")]
     public string TargetPointKey = "Stamina"; // Stamina | Mana | Health | Shield
     public ResourceGainMode Mode = ResourceGainMode.Flat;

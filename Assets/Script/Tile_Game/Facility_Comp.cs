@@ -30,13 +30,6 @@ public abstract class FacilityModule {
     public virtual void OnRemoved() { }
 }
 
-public enum FacilityType
-{
-    Extractor, Processor, Logistics, Storage,
-    Socialize, Habitation, Medical,
-    Generator, Command, Research,
-    Defense, Beacon
-}
 
 public readonly struct FacilityPickerOption
 {

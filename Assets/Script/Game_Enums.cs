@@ -1,43 +1,57 @@
 public enum ObjectiveMode { Continue, Or, And }
 public enum ObjectiveState { Inactive, Active, Completed, Failed }
-public enum CollectionSource { NPC, Market }
+public enum CollectionSource { NPC, Market, Cultivation, World }
 public enum MobElemental {
-    Slime, Foxian,
+    Slime, Foxian, Dragon, 
     Undine,
-    Cinderling, Wisper,
+    Cinderling, Wisper, Phoenix,
     Chillip,
     Terraworm, Mandrake,
     Sylph,
 }
 //
-
-public enum DialogueExpression
-{
+public enum DialogueExpression {
     Idle, Happy, Angry, Talk, Shake, Jump,
     EnterLeft, EnterRight, ExitLeft, ExitRight,
 }
 public enum DialogueBranch { }
 //
-public enum Rarity {
-    Common, Rare, Unique, Epic, Legend, Myth
-}
-
+public enum JobType { None, Adventurer, Hunter, Corporate, Mercenary, Scholar, Outlaw }
+public enum JobLife { None, Alchemist, Smith, Courir, Farmer, Miner, Chef, Artisan, Merchant }
+public enum Combat_Role { Offensive, Defensive, Utility, }
+public enum CombatType { None, Attacker, Defender, Support, Controller, Specialist }
+public enum CombatJob { None, Warrior, Mage, Guardian, Medic, Rogue }
+public enum CombatStyle { None, Wielder, Martial, Engineer, Channeler } 
+// 
+public enum Rarity { Common, Rare, Unique, Epic, Legend, Myth }
 public enum ElementType { Heat, Cold, Life, Death, Physical }
+public enum PhysicType { Thermal, Sonic, Gravity, Kinetic, Electromagnetic }
+// 
+public enum ItemType { Consumable, Material, Quest, Currency, Blueprint, Seed, Equipment, }
+public enum MaterialOrigin { None, Mineral, Botanical, Zoological, Synthetic }
+public enum MaterialCore { None, Carbon, Iron, Silica, Calcium, Sulfur }
+public enum MaterialPhysic { None, Fiber, Liquid, Gas, Powder, Solid, Crystal }
+public enum ChemicalType { Neutral, Acidic, Alkaline, Volatile, Adhesive }
+public enum Item_Combat_Type { Ration, Potion, Gel, Injector, Explosion, Field, Relic, }
+
+
+//
+public enum FacilityType {
+    Extractor, Processor, Logistics, Storage,
+    Socialize, Habitation, Medical,
+    Generator, Command, Research,
+    Defense, Beacon
+}
+//
 public enum DamageType { Direct, DoT, Weather }
 public enum HitForm { None, Melee, Projectile, Area }
 public enum ActionType { Passive, Basic, Skill, Spell, Ultimate, Additional, FollowUp, Counter }
 public enum ForceType { Dash, Blink, Knockback, Pull }
 //
-public enum JobType { Adventurer, Hunter, Corporate }
 public enum ArmamentCommandType { AttackTarget, MoveToAim, Overcharge, Detonate }
 public enum CharState { Idle, Moving, Died, Casting }
 [System.Flags]
-public enum ControllState {
-    None = 0,
-    Immobilized = 1 << 0, // Tidak bisa bergerak (Root / Animation Lock)
-    Silenced = 1 << 1, // Tidak bisa menggunakan ability
-    Stunned = Immobilized | Silenced // Tidak bisa bergerak maupun memakai ability
-}
+public enum ControllState { None = 0, Immobilized = 1 << 0, Silenced = 1 << 1, Stunned = Immobilized | Silenced }
 public enum ActionPhase {
     OnChannel, OnRelease, OnCancel,
     OnActive, OnActiveInterval, OnActiveEnd,
@@ -48,9 +62,7 @@ public enum BuffType {
     BoostStat, Shield, Block, Invulnerable,  
     DoT, HoT,
     Control, 
-
-    ModifyDamage, 
-    ReflectDamage, Lifesteal, DetonateOnHit,  
+    ModifyDamage, AdditionalHit, ReflectDamage, Lifesteal, DetonateOnHit,  
     Cleanse 
 }
 
@@ -98,15 +110,6 @@ public enum ComboFlowAction
     ResetToZero,     // Reset combo kembali ke 0 (Reset())
     ConsumeAmount    // Kurangi Current combo sebanyak Amount (Consume(Amount))
 }
-public enum ResourceGainMode {
-    Flat,               // Tambah nilai tetap (misal +15 Stamina)
-    MaxPercent,         // Tambah % dari kapasitas maksimal Stat (misal +10% Max Stamina)
-    StatScaling,        // Tambah berdasarkan Stat lain (misal 20% dari Int / Attack)
-    DamageDealtPercent  // Khusus OnHit / OnKill: pulihkan % dari FinalDmg yang dihasilkan (Lifesteal)
-}
-
-public enum EquipType
-{
-    Head, Body, Primary, Secondary, Accesories, Gloves, Boots, None
-}
+public enum ResourceGainMode { Flat, MaxPercent, StatScaling, DamageDealtPercent }
+public enum EquipType { Head, Body, Primary, Secondary, Accesories, Gloves, Boots, None }
 public enum EqupHead { }

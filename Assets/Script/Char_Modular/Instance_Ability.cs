@@ -6,6 +6,7 @@ using UnityEngine;
 public class Ability {
     public C_A_Data SO;
     [System.NonSerialized] public Unit Owner;
+    [System.NonSerialized] public object CustomRef;
     public S_Ability_Obj BindObj = null;
     //
     public Level level = new();
@@ -18,18 +19,16 @@ public class Ability {
     public Ability_Runtime Runtime = new();
     public Ability_Object Objs = new();
     //
-    [SerializeReference]
-    [SubclassSelector]
+    [SerializeReference] [SubclassSelector]
     public List<Ability_Cost> Costs = new();
-    [SerializeReference]
-    [SubclassSelector]
+    [SerializeReference] [SubclassSelector]
     public List<Ability_Condition> Conditions = new();
     #region Properties
     public bool IsCooldown => Stock != null && !Stock.HasEnough();
     public bool CanCast => 
         !Runtime.IsCasting && !Runtime.IsActive && !IsCooldown && 
         (Owner == null || Owner.Status.CanAct()) && 
-        CheckConditions();
+        CheckConditions() && CanPayCosts();
     public Vector2 AIMDir => Aim.GetDirection(Owner.CurrentDir);
     public float CastProgress => Data.CastTime > 0f ? 1f - (Runtime.CastTimer / Data.CastTime) : 1f;
     public Ability_Phase CurrentPhase {
@@ -108,6 +107,13 @@ public class Ability {
         }
         foreach (var cost in Costs) {
             cost.Pay(this);
+        }
+        return true;
+    }
+    public bool CanPayCosts() {
+        if (Costs == null) return false;
+        foreach (var cost in Costs) {
+            if (cost != null && !cost.CanPay(this)) return false;
         }
         return true;
     }

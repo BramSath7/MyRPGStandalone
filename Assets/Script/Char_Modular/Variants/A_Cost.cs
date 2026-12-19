@@ -35,7 +35,6 @@ public class StatPointCost : Ability_Cost
 
     private float GetTotalCost(GamePoint point) => FlatCost + (point.CurrentTotal * MaxPercentCost);
 }
-
 // 2. Biaya Stock / Charge dari Ability itu sendiri
 [Serializable]
 public class Cost_Stack : Ability_Cost
@@ -115,7 +114,6 @@ public class Cost_Special : Ability_Cost
         return Percent ? StatRef.CurrentTotal * Amount : Amount;
     }
 }
-
 // 4. Biaya Stack / Charge dari Buff Aktif pada Unit (misal: menghabiskan Stack Sword Intent)
 [Serializable]
 public class Cost_BuffStack : Ability_Cost
@@ -145,5 +143,47 @@ public class Cost_BuffStack : Ability_Cost
             buff.Charge.Consume(req);
         else
             buff.Stack.Remove(req);
+    }
+}
+[Serializable]
+public class Cost_Item : Ability_Cost
+{
+    [Tooltip("Kosongkan jika otomatis mengambil dari Ability.CustomRef (Item_Combat)")]
+    public string ItemID;
+    public int Amount = 1;
+
+    public override bool CanPay(Ability ability)
+    {
+        if (ability == null || Amount <= 0) return true;
+
+        // 1. Cek jika terikat dengan Item_Combat via CustomRef
+        if (ability.CustomRef is Item_Combat combatItem)
+        {
+            return combatItem.Current >= Amount;
+        }
+
+        // 2. Cek langsung ke A_Inventory berdasarkan ItemID
+        return !string.IsNullOrEmpty(ItemID)
+            && A_Inventory.Instance != null
+            && A_Inventory.Instance.Has(ItemID, Amount);
+    }
+
+    public override void Pay(Ability ability)
+    {
+        if (ability == null || Amount <= 0) return;
+
+        if (ability.CustomRef is Item_Combat combatItem)
+        {
+            if (combatItem.Spend(Amount) && ability.Stock != null)
+            {
+                ability.Stock.Max = Mathf.Min(combatItem.MaxCombatCarry, combatItem.Current);
+            }
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(ItemID))
+        {
+            A_Inventory.Instance?.Spend(ItemID, Amount);
+        }
     }
 }
