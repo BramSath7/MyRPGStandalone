@@ -3,8 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class FacilityPlacementPanel : MonoBehaviour
-{
+public class FacilityPlacementPanel : MonoBehaviour {
     [Header("Komponen UI")]
     public GameObject panelRoot;
     public TextMeshProUGUI statusText;
@@ -12,17 +11,15 @@ public class FacilityPlacementPanel : MonoBehaviour
     public Button rotateButton;
     public Button cancelButton;
 
-    private void Awake()
-    {
+    private void Awake() {
         if (panelRoot == null) panelRoot = gameObject;
         Hide();
     }
 
-    public void BindActions(UnityAction onConfirm, UnityAction onRotate, UnityAction onCancel)
-    {
-        BindButton(confirmButton, onConfirm);
-        BindButton(rotateButton, onRotate);
-        BindButton(cancelButton, onCancel);
+    public void BindActions(UnityAction onConfirm, UnityAction onRotate, UnityAction onCancel) {
+        confirmButton.BindButton(onConfirm);
+        rotateButton.BindButton(onRotate);
+        cancelButton.BindButton(onCancel);
     }
 
     public void SetPreviewState(bool isActive, bool isValid)
@@ -54,12 +51,5 @@ public class FacilityPlacementPanel : MonoBehaviour
     public void Hide()
     {
         SetPreviewState(false, false);
-    }
-
-    private static void BindButton(Button button, UnityAction action)
-    {
-        if (button == null) return;
-        button.onClick.RemoveAllListeners();
-        if (action != null) button.onClick.AddListener(action);
     }
 }

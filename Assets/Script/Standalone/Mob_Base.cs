@@ -13,48 +13,39 @@ public class MutantEnemyBase : MonoBehaviour
 
     public MobSpecialization Specialization => _specialization;
 
-    private void Awake()
-    {
+    private void Awake() {
         _spawnPosition = transform.position;
         _currentHP = _maxHP;
     }
 
-    private void OnEnable()
-    {
+    private void OnEnable() {
         if (SamsaraCycleManager.Instance != null)
             SamsaraCycleManager.Instance.OnWorldReset += ResetEnemy;
     }
 
-    private void OnDisable()
-    {
+    private void OnDisable() {
         if (SamsaraCycleManager.Instance != null)
             SamsaraCycleManager.Instance.OnWorldReset -= ResetEnemy;
     }
 
-    public void TakeDamage(float amount)
-    {
+    public void TakeDamage(float amount) {
         if (_currentHP <= 0f) return;
-
         _currentHP -= amount;
-        if (_currentHP <= 0f)
-        {
+        if (_currentHP <= 0f) {
             Die();
         }
     }
 
-    private void Die()
-    {
-        if (_grantsMutationOnDeath && AdaptiveMutationManager.Instance != null)
-        {
+    private void Die() {
+        if (_grantsMutationOnDeath && AdaptiveMutationManager.Instance != null) {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             AdaptiveMutationManager.Instance.ExtractMutationBySpecialization(player, _specialization);
         }
-
+        SamsaraCycleManager.Instance?.GainItem();
         gameObject.SetActive(false);
     }
 
-    private void ResetEnemy()
-    {
+    private void ResetEnemy() {
         transform.position = _spawnPosition;
         _currentHP = _maxHP;
         gameObject.SetActive(true);

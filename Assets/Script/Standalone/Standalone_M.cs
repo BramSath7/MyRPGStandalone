@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SamsaraCycleManager : MonoBehaviour
@@ -9,98 +10,144 @@ public class SamsaraCycleManager : MonoBehaviour
     [SerializeField] private Transform _baseSpawnPoint;
     [SerializeField] private GameObject _memoryTracePrefab;
     [SerializeField] private GameObject _playerObject;
+    [SerializeField] private int _maxActiveSlots = 4;
 
     public PlayerCycleData CurrentPlayerData { get; private set; } = new PlayerCycleData();
     public MemoryTraceData LastMemoryTrace { get; private set; } = new MemoryTraceData();
 
-    public event Action OnWorldReset;
 
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
+    public List<string> RandomItem = new();
+    public event Action OnWorldReset;
+    public event Action OnCycleStarted;
+    public event Action OnAbilitiesUpdated;
+
+    private GameObject _activeTraceInstance;
+
+    private void Awake() {
+        if (Instance != null && Instance != this)  {
             Destroy(gameObject);
             return;
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
-
     private void Start()
-    {
+        => StartNewCycle(recordDeath: false, deathPosition: Vector2.zero);
+    public void TriggerPlayerDeath(Vector2 deathPosition)
+        => StartNewCycle(recordDeath: true, deathPosition: deathPosition);
+    public void StartNewCycle(bool recordDeath, Vector2 deathPosition) {
+        // 1. Jika dipicu kematian, rekam Memory Trace terlebih dahulu sebelum data di-reset
+        if (recordDeath) {
+            LastMemoryTrace.RecordDeath(deathPosition, CurrentPlayerData.UnlockedAbilities);
+        }
+        // 2. Bersihkan ability lama yang terpasang sebelum reset
+        UnequipAllActiveAbilities();
+        // 3. Reset HP, Radiasi, dan daftar ability
+        CurrentPlayerData.ResetForNewCycle();
+        // 4. Berikan ability dasar siklus & pasang otomatis
         InitializeDefaultAbilities();
+        // 5. Pindahkan player ke titik spawn & reset buff tempur yang masih aktif
+        RespawnPlayerAtBase();
+        // 6. Munculkan Memory Trace jika ada rekaman kematian sebelumnya
+        if (recordDeath) {
+            SpawnMemoryTrace();
+        }
+        // 7. Kabari dunia dan UI bahwa siklus baru dimulai
+        OnAbilitiesUpdated?.Invoke();
+        OnWorldReset?.Invoke();
+        OnCycleStarted?.Invoke();
     }
+    private void InitializeDefaultAbilities() {
+        if (CurrentPlayerData.UnlockedAbilities.Count > 0) return;
 
-    private void InitializeDefaultAbilities()
+        UnlockAndAutoEquip(new AdaptFleshAbility());
+        UnlockAndAutoEquip(new SkeletonArmorAbility());
+        UnlockAndAutoEquip(new SynthesisCraftingAbility());
+    }
+    public void UnlockAndAutoEquip(S_Ability ability)
     {
-        if (CurrentPlayerData.UnlockedAbilities.Count == 0)
+        if (ability == null) return;
+
+        bool alreadyUnlocked = CurrentPlayerData.UnlockedAbilities.Exists(a => a.AbilityId == ability.AbilityId);
+        if (alreadyUnlocked) return;
+
+        CurrentPlayerData.UnlockedAbilities.Add(ability);
+
+        if (CurrentPlayerData.ActiveAbilitySlots.Count < _maxActiveSlots)
         {
-            var adaptFlesh = new AdaptFleshAbility();
-            var skeletonArmor = new SkeletonArmorAbility();
-
-            CurrentPlayerData.UnlockedAbilities.Add(adaptFlesh);
-            CurrentPlayerData.UnlockedAbilities.Add(skeletonArmor);
-
-            CurrentPlayerData.ActiveAbilitySlots.Add(adaptFlesh);
-            CurrentPlayerData.ActiveAbilitySlots.Add(skeletonArmor);
+            CurrentPlayerData.ActiveAbilitySlots.Add(ability);
+            if (_playerObject != null)
+            {
+                ability.OnEquip(_playerObject);
+            }
         }
     }
-
-    public void TriggerPlayerDeath(Vector2 deathPosition)
+    private void UnequipAllActiveAbilities()
     {
-        // 1. Simpan lokasi kematian dan daftar ability ke MemoryTraceData
-        LastMemoryTrace.RecordDeath(deathPosition, CurrentPlayerData.UnlockedAbilities);
+        if (_playerObject == null) return;
 
-        // 2. Reset data pemain untuk siklus baru
-        CurrentPlayerData.ResetForNewCycle();
+        for (int i = 0; i < CurrentPlayerData.ActiveAbilitySlots.Count; i++)
+        {
+            CurrentPlayerData.ActiveAbilitySlots[i]?.OnUnequip(_playerObject);
+        }
+    }
+    private void RespawnPlayerAtBase()
+    {
+        if (_playerObject == null) return;
 
-        // 3. Kembalikan pemain ke titik aman markas
-        if (_playerObject != null && _baseSpawnPoint != null)
+        if (_baseSpawnPoint != null)
         {
             _playerObject.transform.position = _baseSpawnPoint.position;
-            var status = _playerObject.GetComponent<PlayerSurvivalStatus>();
-            if (status != null) status.SyncFromCycleData();
         }
 
-        // 4. Spawn objek Memory Trace di lokasi kematian sebelumnya
-        SpawnMemoryTrace();
 
-        // 5. Beri sinyal ke seluruh sistem dunia (musuh/rintangan) untuk reset
-        OnWorldReset?.Invoke();
+        // Pastikan status terhubung ke CurrentPlayerData
+        if (_playerObject.TryGetComponent<PlayerStatusController>(out var status))
+        {
+            status.ClearAllModifiers();
+            status.BindCycleData();
+        }
     }
-
     private void SpawnMemoryTrace()
     {
         if (!LastMemoryTrace.HasActiveTrace || _memoryTracePrefab == null) return;
 
-        GameObject traceObj = Instantiate(_memoryTracePrefab, LastMemoryTrace.DeathPosition, Quaternion.identity);
-        var interactable = traceObj.GetComponent<MemoryTraceInteractable>();
-        if (interactable != null)
+        // Hancurkan objek trace lama di dunia jika pemain mati lagi sebelum mengambilnya
+        if (_activeTraceInstance != null)
+        {
+            Destroy(_activeTraceInstance);
+        }
+
+        _activeTraceInstance = Instantiate(_memoryTracePrefab, LastMemoryTrace.DeathPosition, Quaternion.identity);
+        if (_activeTraceInstance.TryGetComponent<MemoryTraceInteractable>(out var interactable))
         {
             interactable.Initialize(LastMemoryTrace);
         }
     }
-
-    public void RecoverMemoryTrace(GameObject player)
-    {
+    public void RecoverMemoryTrace(GameObject player) {
         if (!LastMemoryTrace.HasActiveTrace) return;
 
-        foreach (var savedAbility in LastMemoryTrace.SavedAbilities)
-        {
-            bool alreadyUnlocked = CurrentPlayerData.UnlockedAbilities.Exists(a => a.AbilityId == savedAbility.AbilityId);
-            if (!alreadyUnlocked)
-            {
-                S_Ability restored = savedAbility.Clone();
-                CurrentPlayerData.UnlockedAbilities.Add(restored);
-                if (CurrentPlayerData.ActiveAbilitySlots.Count < 4)
-                {
-                    CurrentPlayerData.ActiveAbilitySlots.Add(restored);
-                    restored.OnEquip(player);
-                }
-            }
+        foreach (var savedAbility in LastMemoryTrace.SavedAbilities) {
+            S_Ability restored = savedAbility.Clone();
+            UnlockAndAutoEquip(restored);
         }
 
         LastMemoryTrace.ClearTrace();
+        _activeTraceInstance = null;
+        OnAbilitiesUpdated?.Invoke();
+    }
+    public void RegisterPlayer(GameObject player)
+    {
+        _playerObject = player;
+    }
+    public void GainItem() {
+        if (RandomItem == null || RandomItem.Count == 0) return;
+        if (InventoryAndSynthesis.instance == null) return;
+
+        int randomIndex = UnityEngine.Random.Range(0, RandomItem.Count);
+        string selectedItemId = RandomItem[randomIndex];
+
+        var rngValue = UnityEngine.Random.Range(1, 3); 
+        InventoryAndSynthesis.instance.AddItem(selectedItemId, rngValue);
     }
 }
-

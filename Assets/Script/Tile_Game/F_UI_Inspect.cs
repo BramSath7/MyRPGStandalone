@@ -24,6 +24,8 @@ public class FacilityInspectPanel : MonoBehaviour {
 
     [Header("PnlAdd")]
     public Button demolishButton;
+    public Button replaceButton;
+    public Button moveButton;
     public Button toggleActiveButton;
     public TextMeshProUGUI toggleActiveLabel;
     public List<SlotView> unitSlots = new();
@@ -36,8 +38,7 @@ public class FacilityInspectPanel : MonoBehaviour {
 
     [Header("Sub-Panel Pemilih Opsi")]
     public FacilityOptionPickerPanel optionPickerPanel;
-    private void Awake()
-    {
+    private void Awake() {
         Instance = this;
         if (panelRoot == null) panelRoot = gameObject;
 
@@ -50,6 +51,21 @@ public class FacilityInspectPanel : MonoBehaviour {
             if (CurrentFacility == null || Facility_System.Instance == null) return;
             if (Facility_System.Instance.RemoveFacilityAt(CurrentFacility.OriginGridPos, out _))
                 Hide();
+        });
+        if (replaceButton != null) {
+            replaceButton.BindButton(() => {
+                if (CurrentFacility == null || CurrentFacility.TemplateData == null) return;
+                var templateToReplace = CurrentFacility.TemplateData;
+                var oldFacility = CurrentFacility;
+                Hide();
+                Facility_System.Instance?.ReplaceFacility(oldFacility, templateToReplace);
+            });
+        }
+        moveButton.BindButton(() => {
+            if (CurrentFacility == null) return;
+            FacilityObject targetFacility = CurrentFacility;
+            Hide();
+            targetFacility.BeginRelocate();
         });
         if (closeButton != null) closeButton.BindButton(Hide);
         toggleActiveButton.BindButton(() => {

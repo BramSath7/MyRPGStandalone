@@ -8,6 +8,8 @@ public class Facility_Preview : MonoBehaviour {
     public LineRenderer boundaryLine;
 
     public FacilityTemplate ActiveTemplate { get; private set; }
+    public FacilityObject RelocatingFacility { get; private set; }
+    public bool IsRelocating => RelocatingFacility != null;
     public Vector3Int CurrentCell { get; private set; }
     public int CurrentRotationZ { get; private set; }
     public bool IsActive => previewObj != null && ActiveTemplate != null;
@@ -17,6 +19,7 @@ public class Facility_Preview : MonoBehaviour {
     private bool hasCurrentCell;
 
     private void Awake() {
+        Instance = this;
         ResolveSystem();
     }
 
@@ -28,6 +31,7 @@ public class Facility_Preview : MonoBehaviour {
     private void OnEnable() {
         Facility_Notify.OnTemplateSelected += HandleTemplateSelected;
         Facility_Notify.OnTemplateDragBegin += HandleTemplateDragBegin;
+        Facility_Notify.OnFacilityRelocateBegin += HandleRelocateBegin;
         Facility_Notify.OnDragCellChanged += ShowAtCell;
         Facility_Notify.OnRotateRequested += Rotate;
         Facility_Notify.OnCancelRequested += ExitBuildMode;
@@ -38,6 +42,7 @@ public class Facility_Preview : MonoBehaviour {
     private void OnDisable() {
         Facility_Notify.OnTemplateSelected -= HandleTemplateSelected;
         Facility_Notify.OnTemplateDragBegin -= HandleTemplateDragBegin;
+        Facility_Notify.OnFacilityRelocateBegin -= HandleRelocateBegin;
         Facility_Notify.OnDragCellChanged -= ShowAtCell;
         Facility_Notify.OnRotateRequested -= Rotate;
         Facility_Notify.OnCancelRequested -= ExitBuildMode;
@@ -51,23 +56,29 @@ public class Facility_Preview : MonoBehaviour {
             facilitySystem = Facility_System.Instance;
     }
 
-    private void HandleTemplateSelected(FacilityTemplate template)
-    {
-        if (ActiveTemplate == template)
-        {
+    private void HandleTemplateSelected(FacilityTemplate template) {
+        if (!IsRelocating && ActiveTemplate == template) {
             ExitBuildMode();
             return;
         }
         SelectTemplate(template, showImmediately: true);
     }
-
     private void HandleTemplateDragBegin(FacilityTemplate template, Vector2 _)
-    {
-        SelectTemplate(template, showImmediately: false);
-    }
+        => SelectTemplate(template, showImmediately: false);
+    private void HandleRelocateBegin(FacilityObject facility) {
+        if (facility == null || facility.TemplateData == null) return;
 
-    public void SelectTemplate(FacilityTemplate template, bool showImmediately = true)
-    {
+        ClearPreview();
+        RelocatingFacility = facility;
+        ActiveTemplate = facility.TemplateData;
+        CurrentRotationZ = facility.RotationZ;
+        CurrentCell = new Vector3Int(facility.OriginGridPos.x, facility.OriginGridPos.y, 0);
+        hasCurrentCell = true;
+
+        ShowAtCell(CurrentCell);
+    }
+    public void SelectTemplate(FacilityTemplate template, bool showImmediately = true) {
+        RelocatingFacility = null;
         ActiveTemplate = template;
         CurrentRotationZ = 0;
         ClearPreview();
@@ -86,8 +97,7 @@ public class Facility_Preview : MonoBehaviour {
             ShowAtCell(CurrentCell);
     }
 
-    public void ShowAtCell(Vector3Int cellPos)
-    {
+    public void ShowAtCell(Vector3Int cellPos) {
         ResolveSystem();
         if (ActiveTemplate == null || facilitySystem == null || facilitySystem.grid == null || ActiveTemplate.prefab == null)
             return;
@@ -100,25 +110,18 @@ public class Facility_Preview : MonoBehaviour {
         worldPos.z = 0f;
         Quaternion rot = Quaternion.Euler(0f, 0f, CurrentRotationZ);
 
-        if (previewObj == null)
-        {
+        if (previewObj == null) {
             previewObj = Instantiate(ActiveTemplate.prefab, worldPos, rot);
             previewObj.SetupAsPreview(cellPos.y, ActiveTemplate.sortingLayer, facilitySystem.useDynamicYSorting);
         }
-        else
-        {
+        else {
             previewObj.transform.SetPositionAndRotation(worldPos, rot);
         }
 
-        IsValidPlacement = facilitySystem.CanOccupyArea((Vector2Int)cellPos, size);
-        string reason = IsValidPlacement ? "Siap dibangun" : "Area terhalang";
+        IsValidPlacement = facilitySystem.CanOccupyArea((Vector2Int)cellPos, size, RelocatingFacility);
+        string reason = IsValidPlacement ? (IsRelocating ? "Siap dipindah": "Siap dibangun") : "Area terhalang";
         FacilityPreviewInfo info = FacilityModuleDetailFormatter.BuildPreviewInfo(
-            ActiveTemplate,
-            cellPos,
-            size,
-            CurrentRotationZ,
-            IsValidPlacement,
-            reason
+            ActiveTemplate, cellPos, size, CurrentRotationZ, IsValidPlacement, reason
         );
 
         previewObj.SetPreviewColor(IsValidPlacement);
@@ -127,35 +130,31 @@ public class Facility_Preview : MonoBehaviour {
         Facility_Notify.PreviewInfoChanged(info);
     }
 
-    public void Rotate()
-    {
+    public void Rotate() {
         if (!IsActive || !ActiveTemplate.canRotate) return;
         CurrentRotationZ = (CurrentRotationZ - 90 + 360) % 360;
         ShowAtCell(CurrentCell);
     }
 
-    public void ConfirmPlacement()
-    {
+    public void ConfirmPlacement() {
         ResolveSystem();
         if (!IsActive || !IsValidPlacement || facilitySystem == null) return;
+        if (IsRelocating) {
+            if (facilitySystem.MoveFacility(RelocatingFacility, CurrentCell, CurrentRotationZ)) {
+                ExitBuildMode();
+            }
+            return;
+        }
+        FacilityObject placed = facilitySystem.PlaceFacility( ActiveTemplate, CurrentCell, CurrentRotationZ );
 
-        FacilityObject placed = facilitySystem.PlaceFacility(
-            ActiveTemplate,
-            CurrentCell,
-            CurrentRotationZ
-        );
-
-        if (placed != null)
-        {
+        if (placed != null) {
             placed.NotifyPlaced();
             ExitBuildMode();
         }
     }
 
-    public void ClearPreview()
-    {
-        if (previewObj != null)
-        {
+    public void ClearPreview() {
+        if (previewObj != null) {
             Destroy(previewObj);
             previewObj = null;
         }
@@ -165,15 +164,14 @@ public class Facility_Preview : MonoBehaviour {
         Facility_Notify.PreviewInfoChanged(null);
     }
 
-    public void ExitBuildMode()
-    {
+    public void ExitBuildMode() {
+        RelocatingFacility = null;
         ActiveTemplate = null;
         CurrentRotationZ = 0;
         ClearPreview();
     }
 
-    private void HandleBaseLevelChanged(int newLevel)
-    {
+    private void HandleBaseLevelChanged(int newLevel) {
         ResolveSystem();
         facilitySystem?.SetBaseLevel(newLevel);
         UpdateBoundary();

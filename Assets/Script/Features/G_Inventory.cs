@@ -16,7 +16,7 @@ public class A_Inventory {
 
     public A_Inventory(Func<string, Data_Item> dataResolver = null) {
         Instance = this;
-        resolver = dataResolver;
+        resolver = dataResolver ?? (id => GameCatalog.Instance?.GetAsset<Data_Item>(id));
     }
 
     public void SetResolver(Func<string, Data_Item> dataResolver) 
@@ -83,8 +83,7 @@ public class A_Inventory {
     }
 }
 [Serializable]
-public class ItemCollection
-{
+public class ItemCollection {
     public string ID;
     public int Current;
 

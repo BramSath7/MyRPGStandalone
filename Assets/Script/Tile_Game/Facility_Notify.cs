@@ -6,14 +6,18 @@ public static class Facility_Notify {
     public static event Action<FacilityObject> OnFacilityInspected;
     public static event Action<FacilityObject> OnFacilityPlaced;
     public static event Action<FacilityObject> OnFacilityRemoved;
-
+    public static event Action<FacilityObject> OnFacilityRelocateBegin; 
+    public static event Action<FacilityObject> OnFacilityMoved;        
     public static void InspectFacility(this FacilityObject facility)
         => OnFacilityInspected?.Invoke(facility);
     public static void NotifyPlaced(this FacilityObject facility)
         => OnFacilityPlaced?.Invoke(facility);
     public static void NotifyRemoved(this FacilityObject facility)
         => OnFacilityRemoved?.Invoke(facility);
-
+    public static void BeginRelocate(this FacilityObject facility)      
+        => OnFacilityRelocateBegin?.Invoke(facility);
+    public static void NotifyMoved(this FacilityObject facility)      
+        => OnFacilityMoved?.Invoke(facility);
     // Input UI -> System
     public static event Action<FacilityTemplate> OnTemplateSelected;
     public static event Action<FacilityTemplate, Vector2> OnTemplateDragBegin;

@@ -545,8 +545,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278979635
-  m_fontColor: {r: 0.20125782, g: 0.046200667, b: 0.046200667, a: 1}
+    rgba: 4279308799
+  m_fontColor: {r: 1, g: 0.066037595, b: 0.066037595, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1168,8 +1168,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278979635
-  m_fontColor: {r: 0.20125782, g: 0.046200667, b: 0.046200667, a: 1}
+    rgba: 4279308799
+  m_fontColor: {r: 1, g: 0.066037595, b: 0.066037595, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1264,10 +1264,10 @@ RectTransform:
   - {fileID: 963382882209148546}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -140}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &569996651991534695
 MonoBehaviour:
@@ -1453,10 +1453,10 @@ RectTransform:
   - {fileID: 5000183837258552958}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -360}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4216639610699855633
 MonoBehaviour:
@@ -1505,10 +1505,10 @@ RectTransform:
   - {fileID: 7594139433190376173}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -470}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5601732669935687828
 MonoBehaviour:
@@ -1740,6 +1740,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d77c561439691ca4fb2708ef1fb401e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Btn_Slot_Item_Combat
+  Runtime:
+    ID: 
+    Current: 0
+    CombatType: 0
+    Role: 0
+    Element: 0
+    Mods: []
   Btn: {fileID: 0}
   text: {fileID: 0}
   Icon: {fileID: 0}
@@ -2823,10 +2830,10 @@ RectTransform:
   - {fileID: 8773567020063911769}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -195}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &9064860520416574141
 MonoBehaviour:
@@ -3363,10 +3370,10 @@ RectTransform:
   - {fileID: 1771160600663032688}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -305}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1911033494779696371
 MonoBehaviour:
@@ -3988,8 +3995,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278979635
-  m_fontColor: {r: 0.20125782, g: 0.046200667, b: 0.046200667, a: 1}
+    rgba: 4279308799
+  m_fontColor: {r: 1, g: 0.066037595, b: 0.066037595, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4648,7 +4655,7 @@ MonoBehaviour:
       LoopCombo: 0
       AutoCombo: 0
       Current: 0
-    Charge:
+    Channel:
       Enabled: 0
       MaxLevel: 3
       MaxTime: 3
@@ -4673,11 +4680,9 @@ MonoBehaviour:
       Holding: 0
       IsCasting: 0
       IsActive: 0
-      IsCharging: 0
       CastTimer: 0
       DurationTimer: 0
       IntervalTimer: 0
-      CurrentCharge: 0
     Costs: []
     Conditions: []
   Icon: {fileID: 1655492661013071313}
@@ -4840,8 +4845,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278979635
-  m_fontColor: {r: 0.20125782, g: 0.046200667, b: 0.046200667, a: 1}
+    rgba: 4279308799
+  m_fontColor: {r: 1, g: 0.066037595, b: 0.066037595, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5422,10 +5427,10 @@ RectTransform:
   - {fileID: 2559064682089255575}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -85}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2245846390888329121
 MonoBehaviour:
@@ -6521,10 +6526,10 @@ RectTransform:
   - {fileID: 2391263657242267799}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -415}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6785949753048317075
 MonoBehaviour:
@@ -6751,8 +6756,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278979635
-  m_fontColor: {r: 0.20125782, g: 0.046200667, b: 0.046200667, a: 1}
+    rgba: 4279308799
+  m_fontColor: {r: 1, g: 0.066037595, b: 0.066037595, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7304,7 +7309,7 @@ MonoBehaviour:
       LoopCombo: 0
       AutoCombo: 0
       Current: 0
-    Charge:
+    Channel:
       Enabled: 0
       MaxLevel: 3
       MaxTime: 3
@@ -7329,11 +7334,9 @@ MonoBehaviour:
       Holding: 0
       IsCasting: 0
       IsActive: 0
-      IsCharging: 0
       CastTimer: 0
       DurationTimer: 0
       IntervalTimer: 0
-      CurrentCharge: 0
     Costs: []
     Conditions: []
   Icon: {fileID: 8200082343686617849}
@@ -7533,7 +7536,7 @@ MonoBehaviour:
       LoopCombo: 0
       AutoCombo: 0
       Current: 0
-    Charge:
+    Channel:
       Enabled: 0
       MaxLevel: 3
       MaxTime: 3
@@ -7558,11 +7561,9 @@ MonoBehaviour:
       Holding: 0
       IsCasting: 0
       IsActive: 0
-      IsCharging: 0
       CastTimer: 0
       DurationTimer: 0
       IntervalTimer: 0
-      CurrentCharge: 0
     Costs: []
     Conditions: []
   Icon: {fileID: 5109712158253430221}
@@ -7960,7 +7961,7 @@ MonoBehaviour:
       LoopCombo: 0
       AutoCombo: 0
       Current: 0
-    Charge:
+    Channel:
       Enabled: 0
       MaxLevel: 3
       MaxTime: 3
@@ -7985,11 +7986,9 @@ MonoBehaviour:
       Holding: 0
       IsCasting: 0
       IsActive: 0
-      IsCharging: 0
       CastTimer: 0
       DurationTimer: 0
       IntervalTimer: 0
-      CurrentCharge: 0
     Costs: []
     Conditions: []
   Icon: {fileID: 4055007394534559575}
@@ -8173,10 +8172,10 @@ RectTransform:
   - {fileID: 6928144436552807843}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -250}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8248029759613585178
 MonoBehaviour:
@@ -8387,8 +8386,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278979635
-  m_fontColor: {r: 0.20125782, g: 0.046200667, b: 0.046200667, a: 1}
+    rgba: 4279308799
+  m_fontColor: {r: 1, g: 0.066037595, b: 0.066037595, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -8743,10 +8742,10 @@ RectTransform:
   - {fileID: 1838365032004139565}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -30}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &61381159634533427
 MonoBehaviour:
@@ -8945,10 +8944,10 @@ RectTransform:
   - {fileID: 6433240338206418136}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -635}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5937764386756612074
 MonoBehaviour:
@@ -9273,10 +9272,10 @@ RectTransform:
   - {fileID: 1859808849443085669}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -690}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8399307727902159806
 MonoBehaviour:
@@ -9678,10 +9677,10 @@ RectTransform:
   - {fileID: 2163206950350758132}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -580}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5810069229617669530
 MonoBehaviour:
@@ -9981,7 +9980,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2917492652398124418
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10092,7 +10091,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -10117,11 +10116,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       Skill:
@@ -10144,7 +10141,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -10169,11 +10166,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       Spell:
@@ -10196,7 +10191,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -10221,11 +10216,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       Ultimate:
@@ -10248,7 +10241,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -10273,11 +10266,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideBasic:
@@ -10300,7 +10291,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -10325,11 +10316,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideSkill:
@@ -10352,7 +10341,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -10377,11 +10366,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideSpell:
@@ -10404,7 +10391,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -10429,11 +10416,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideUltimate:
@@ -10456,7 +10441,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -10481,11 +10466,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       activeSlot: []
@@ -10837,10 +10820,10 @@ RectTransform:
   - {fileID: 1419810655830379940}
   m_Father: {fileID: 3969773689456700226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 290.256, y: -525}
-  m_SizeDelta: {x: 570.512, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6923111466880555199
 MonoBehaviour:
@@ -11043,7 +11026,7 @@ MonoBehaviour:
       LoopCombo: 0
       AutoCombo: 0
       Current: 0
-    Charge:
+    Channel:
       Enabled: 0
       MaxLevel: 3
       MaxTime: 3
@@ -11068,11 +11051,9 @@ MonoBehaviour:
       Holding: 0
       IsCasting: 0
       IsActive: 0
-      IsCharging: 0
       CastTimer: 0
       DurationTimer: 0
       IntervalTimer: 0
-      CurrentCharge: 0
     Costs: []
     Conditions: []
   Icon: {fileID: 5701813701631257828}
@@ -11197,7 +11178,7 @@ MonoBehaviour:
       LoopCombo: 0
       AutoCombo: 0
       Current: 0
-    Charge:
+    Channel:
       Enabled: 0
       MaxLevel: 3
       MaxTime: 3
@@ -11222,11 +11203,9 @@ MonoBehaviour:
       Holding: 0
       IsCasting: 0
       IsActive: 0
-      IsCharging: 0
       CastTimer: 0
       DurationTimer: 0
       IntervalTimer: 0
-      CurrentCharge: 0
     Costs: []
     Conditions: []
   Icon: {fileID: 1725686688960851502}

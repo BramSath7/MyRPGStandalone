@@ -94,8 +94,8 @@ public class LockBuff : EffectConfig {
 
     private float GetFinalDuration(Ability a) {
         float finalDuration = Duration;
-        if (ScaleDurationWithCharge && a.Charge != null)
-            finalDuration += a.Charge.CurrentLevel * ChargeDurationBonus;
+        if (ScaleDurationWithCharge && a.Channel != null)
+            finalDuration += a.Channel.CurrentLevel * ChargeDurationBonus;
         return finalDuration;
     }
 

@@ -20,7 +20,7 @@ public class Ability_Data {
     public bool HasDuration => Duration > 0f;
 }
 [System.Serializable]
-public abstract class Ability_Condition {
+public abstract class Cast_Condition {
     public abstract bool IsValid(Ability ability);
 }
 [System.Serializable]
@@ -32,6 +32,12 @@ public abstract class Ability_Cost {
         if (ability == null) return;
         ability.BindPhase(PayPhase, (ab) => {
             if (CanPay(ab)) { Pay(ab); }
+            else {
+                if (PayPhase == ActionPhase.OnChannel) { ab.ForceReleaseFromChannel(); }
+                else if (PayPhase == ActionPhase.OnActiveInterval) {
+                    ab.EndActive();
+                }
+            }
         }, true);
     }
 }
@@ -130,7 +136,7 @@ public class Ability_Combo {
 }
 //
 [System.Serializable]
-public class Ability_Charge {
+public class Ability_Channel {
     public bool Enabled = false;
     public int MaxLevel = 3;
     public float MaxTime = 3f;
@@ -174,11 +180,8 @@ public class Ability_Runtime {
     public bool Holding;
     public bool IsCasting;
     public bool IsActive;
-    public bool IsCharging;
-
+    //
     public float CastTimer;
     public float DurationTimer;
     public float IntervalTimer;
-
-    public int CurrentCharge;
 }

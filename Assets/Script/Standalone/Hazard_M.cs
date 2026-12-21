@@ -170,9 +170,8 @@ public class EnvHazard : MonoBehaviour
 
     private void ApplyHazardEffect(Collider2D target, bool applyPulseStatus)
     {
-        var combat = target.GetComponent<PlayerCombatHandler>();
-        if (combat != null)
-        {
+        var combat = target.GetComponent<PlayerStatusController>();
+        if (combat != null) {
             combat.HandleDamage(_data.BaseDamage, _data.RadiationBuildUp);
         }
 

@@ -39,20 +39,14 @@ MonoBehaviour:
       AutoReleaseOnMax: 0
       AllowCancel: 0
     PhaseWithEffect:
-    - Phase: 1
+    - Phase: 0
       Effects:
-      - rid: 5314195214936834161
+      - rid: -2
   references:
     version: 2
     RefIds:
-    - rid: 5314195214936834161
-      type: {class: ResourceGain, ns: , asm: Assembly-CSharp}
-      data:
-        TargetPointKey: Stamina
-        Mode: 0
-        Amount: 10
-        ScaleStatKey: 
-        OncePerCast: 0
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 5314195214936834162
       type: {class: Cost_Item, ns: , asm: Assembly-CSharp}
       data:

@@ -49,6 +49,10 @@ public class FacilityObject : MonoBehaviour {
         mixer.SetBlueprint(blueprint);
         return true;
     }
+    public void UpdatePlacement(Vector2Int newOriginPos, int newRotationZ) {
+        OriginGridPos = newOriginPos;
+        RotationZ = newRotationZ;
+    }
     public void SetActiveFacility(bool active) {
         if (IsFacilityActive == active) return;
         IsFacilityActive = active;
@@ -60,7 +64,7 @@ public class FacilityObject : MonoBehaviour {
             module.OnTick(dt);
         }
     }
-    public virtual void OnFacilityRemoved() {
+    public void OnFacilityRemoved() {
         SetSelected(false);
         Indicator?.HideAll();
         foreach (var module in modules.Values)

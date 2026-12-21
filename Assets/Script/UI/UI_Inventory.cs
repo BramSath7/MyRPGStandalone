@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UI_Inventory : MonoBehaviour
-{
+public class UI_Inventory : MonoBehaviour {
     public static UI_Inventory instance;
     public int Slot = 25;
     public GameObject prefab;

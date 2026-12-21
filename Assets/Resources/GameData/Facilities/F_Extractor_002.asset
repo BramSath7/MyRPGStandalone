@@ -15,7 +15,7 @@ MonoBehaviour:
   FacilityID: Extractor_Harvester
   FacilityName: Harvester
   Type: 0
-  uiIcon: {fileID: 582879520, guid: 95953d552390306499fd860f2dd8f5e8, type: 3}
+  uiIcon: {fileID: 1649038316, guid: 95953d552390306499fd860f2dd8f5e8, type: 3}
   prefab: {fileID: 5252273897840462356, guid: f6ce9b4df9872324eb1987edf51ca314, type: 3}
   size: {x: 1, y: 1}
   sortingLayer: Buildings

@@ -1,11 +1,13 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PlayerController2D : MonoBehaviour {
+public class PlayerController2D : MonoBehaviour
+{
     [Header("Parameter Pergerakan")]
     [SerializeField] private float _baseMoveSpeed = 5.0f;
-    [SerializeField] private float _sneakSpeedMultiplier = 0.35f; // Kecepatan mengendap (aman dari jamur spora)
+    [SerializeField] private float _sneakSpeedMultiplier = 0.35f;
 
     [Header("Referensi Komponen")]
     [SerializeField] private BoneSwordHitbox _swordHitbox;
@@ -19,10 +21,19 @@ public class PlayerController2D : MonoBehaviour {
     [SerializeField] private InputActionReference _ability3Action;  // Button: Key 3
     [SerializeField] private InputActionReference _ability4Action;  // Button: Key 4
 
+    [Header("Ability Input Settings")]
+    [SerializeField] private float _holdThreshold = 0.3f;
+
     private Rigidbody2D _rb;
     private Vector2 _moveInput;
     private Vector2 _facingDirection = Vector2.down;
     private bool _isSneaking;
+
+    // Pelacak state Tap vs Hold untuk 4 slot ability
+    private InputActionReference[] _abilityActions;
+    private readonly bool[] _slotHeld = new bool[4];
+    private readonly bool[] _slotHoldTriggered = new bool[4];
+    private readonly float[] _slotPressStartTime = new float[4];
 
     // Timer Efek Status Lingkungan
     private float _slowMultiplier = 1f;
@@ -31,54 +42,64 @@ public class PlayerController2D : MonoBehaviour {
     private float _knockbackTimer;
 
     public bool IsStunned => _stunTimer > 0f;
-
+    private bool _isPointerOverUI;
     private void Awake() {
         _rb = GetComponent<Rigidbody2D>();
         _rb.gravityScale = 0f;
         _rb.freezeRotation = true;
+
+        _abilityActions = new[] {
+            _ability1Action,
+            _ability2Action,
+            _ability3Action,
+            _ability4Action
+        };
     }
 
     private void OnEnable() {
         _moveAction.EnableAction();
         _sneakAction.EnableAction();
         _attackAction.EnableAction();
-        _ability1Action.EnableAction();
-        _ability2Action.EnableAction();
-        _ability3Action.EnableAction();
-        _ability4Action.EnableAction();
 
-        if (_attackAction != null) _attackAction.action.performed += OnAttackPerformed;
-        if (_ability1Action != null) _ability1Action.action.performed += OnAbility1Performed;
-        if (_ability2Action != null) _ability2Action.action.performed += OnAbility2Performed;
-        if (_ability3Action != null) _ability3Action.action.performed += OnAbility3Performed;
-        if (_ability4Action != null) _ability4Action.action.performed += OnAbility4Performed;
+        if (_attackAction != null)
+            _attackAction.action.performed += OnAttackPerformed;
+
+        for (int i = 0; i < _abilityActions.Length; i++) {
+            var actionRef = _abilityActions[i];
+            if (actionRef == null) continue;
+
+            actionRef.EnableAction();
+            int slotIndex = i;
+            actionRef.action.started += ctx => OnAbilityStarted(slotIndex);
+            actionRef.action.canceled += ctx => OnAbilityCanceled(slotIndex);
+        }
     }
 
     private void OnDisable() {
-        if (_attackAction != null) _attackAction.action.performed -= OnAttackPerformed;
-        if (_ability1Action != null) _ability1Action.action.performed -= OnAbility1Performed;
-        if (_ability2Action != null) _ability2Action.action.performed -= OnAbility2Performed;
-        if (_ability3Action != null) _ability3Action.action.performed -= OnAbility3Performed;
-        if (_ability4Action != null) _ability4Action.action.performed -= OnAbility4Performed;
+        if (_attackAction != null)
+            _attackAction.action.performed -= OnAttackPerformed;
 
         _moveAction.DisableAction();
         _sneakAction.DisableAction();
         _attackAction.DisableAction();
-        _ability1Action.DisableAction();
-        _ability2Action.DisableAction();
-        _ability3Action.DisableAction();
-        _ability4Action.DisableAction();
+
+        for (int i = 0; i < _abilityActions.Length; i++) {
+            var actionRef = _abilityActions[i];
+            if (actionRef == null) continue;
+            actionRef.DisableAction();
+        }
     }
 
     private void Update() {
+        _isPointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         UpdateStatusTimers(Time.deltaTime);
+        UpdateAbilityHoldTimers();
 
         if (IsStunned || _knockbackTimer > 0f) {
             _moveInput = Vector2.zero;
             return;
         }
 
-        // Membaca nilai Vector2 dari New Input System
         if (_moveAction != null) {
             _moveInput = _moveAction.action.ReadValue<Vector2>().normalized;
         }
@@ -97,8 +118,6 @@ public class PlayerController2D : MonoBehaviour {
         if (IsStunned || _knockbackTimer > 0f) return;
 
         float currentSpeed = _baseMoveSpeed * _slowMultiplier;
-
-        // Tahan tombol Sneak untuk mengendap melewati Jamur Spora Mutan
         if (_isSneaking) {
             currentSpeed *= _sneakSpeedMultiplier;
         }
@@ -123,24 +142,58 @@ public class PlayerController2D : MonoBehaviour {
         }
     }
 
-    private void OnAttackPerformed(InputAction.CallbackContext ctx) {
-        if (IsStunned || _knockbackTimer > 0f) return;
-        if (_swordHitbox != null) {
-            _swordHitbox.TriggerAttack();
+    // --- PENANGANAN TAP VS HOLD ABILITY ---
+
+    private void OnAbilityStarted(int slotIndex) {
+        if (IsStunned) return;
+
+        _slotHeld[slotIndex] = true;
+        _slotHoldTriggered[slotIndex] = false;
+        _slotPressStartTime[slotIndex] = Time.unscaledTime;
+    }
+
+    private void UpdateAbilityHoldTimers() {
+        if (IsStunned) return;
+
+        for (int i = 0; i < _slotHeld.Length; i++) {
+            if (_slotHeld[i] && !_slotHoldTriggered[i]) {
+                if (Time.unscaledTime - _slotPressStartTime[i] >= _holdThreshold) {
+                    _slotHoldTriggered[i] = true;
+                    GetSlotAbility(i)?.OnHoldStart(gameObject);
+                }
+            }
         }
     }
 
-    private void OnAbility1Performed(InputAction.CallbackContext ctx) => ExecuteAbilitySlot(0);
-    private void OnAbility2Performed(InputAction.CallbackContext ctx) => ExecuteAbilitySlot(1);
-    private void OnAbility3Performed(InputAction.CallbackContext ctx) => ExecuteAbilitySlot(2);
-    private void OnAbility4Performed(InputAction.CallbackContext ctx) => ExecuteAbilitySlot(3);
+    private void OnAbilityCanceled(int slotIndex) {
+        if (!_slotHeld[slotIndex]) return;
+        _slotHeld[slotIndex] = false;
 
-    private void ExecuteAbilitySlot(int slotIndex) {
-        if (IsStunned || SamsaraCycleManager.Instance == null) return;
+        var ability = GetSlotAbility(slotIndex);
+        if (ability == null || IsStunned) return;
 
+        if (_slotHoldTriggered[slotIndex]) {
+            ability.OnHoldRelease(gameObject);
+        }
+        else {
+            ability.TryExecute(gameObject);
+        }
+    }
+
+    private S_Ability GetSlotAbility(int slotIndex) {
+        if (SamsaraCycleManager.Instance == null) return null;
         var slots = SamsaraCycleManager.Instance.CurrentPlayerData.ActiveAbilitySlots;
-        if (slotIndex >= 0 && slotIndex < slots.Count && slots[slotIndex] != null) {
-            slots[slotIndex].TryExecute(gameObject);
+        return (slotIndex >= 0 && slotIndex < slots.Count) ? slots[slotIndex] : null;
+    }
+
+    // --- SERANGAN & EFEK LINGKUNGAN ---
+
+    private void OnAttackPerformed(InputAction.CallbackContext ctx) {
+        if (IsStunned || _knockbackTimer > 0f) return;
+
+        if (_isPointerOverUI) return;
+        if (_swordHitbox != null) {
+            _swordHitbox.TriggerAttack();
         }
     }
 

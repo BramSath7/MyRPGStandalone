@@ -44,9 +44,9 @@ public class Unit_Buff {
         }
         return false;
     }
-    public bool HasActiveStack(string id) {
+    public bool HasActiveStack(string id, int stack) {
         var effect = Get(id);
-        return effect != null && effect.Stack.Current > 0;
+        return effect != null && effect.Stack.Current > stack;
     }
     public Buff_Inst Get(string id) {
         foreach (var effect in effects) {

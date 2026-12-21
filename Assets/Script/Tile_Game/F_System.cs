@@ -50,26 +50,24 @@ public class Facility_System : MonoBehaviour
         }
     }
 
-    public bool CanOccupyArea(Vector2Int origin, Vector2Int size)
-    {
+    public bool CanOccupyArea(Vector2Int origin, Vector2Int size, FacilityObject ignoreFacility = null) {
         RectInt bounds = GetCurrentBaseBounds();
 
-        for (int x = 0; x < size.x; x++)
-        {
-            for (int y = 0; y < size.y; y++)
-            {
+        for (int x = 0; x < size.x; x++) {
+            for (int y = 0; y < size.y; y++) {
                 Vector2Int checkPos = new Vector2Int(origin.x + x, origin.y + y);
                 if (!bounds.Contains(checkPos))
                     return false;
-                if (slotMap.TryGetValue(checkPos, out BaseSlot slot) && slot.isOccupied)
+                if (slotMap.TryGetValue(checkPos, out BaseSlot slot) && slot.isOccupied) {
+                    if (ignoreFacility != null && slot.placedFacility == ignoreFacility)
+                        continue;
                     return false;
+                }
             }
         }
         return true;
     }
-
-    public FacilityObject PlaceFacility(FacilityTemplate template, Vector3Int cellPos, int rotationZ)
-    {
+    public FacilityObject PlaceFacility(FacilityTemplate template, Vector3Int cellPos, int rotationZ) {
         if (template == null || template.prefab == null || grid == null) return null;
 
         Vector2Int originKey = new Vector2Int(cellPos.x, cellPos.y);
@@ -90,7 +88,62 @@ public class Facility_System : MonoBehaviour
         comp.NotifyPlaced();
         return comp;
     }
+    public FacilityObject ReplaceFacility(FacilityObject oldFacility, FacilityTemplate newTemplate, int? overrideRotationZ = null) {
+        if (oldFacility == null || newTemplate == null || newTemplate.prefab == null || grid == null)
+            return null;
 
+        Vector2Int originKey = oldFacility.OriginGridPos;
+        int targetRotation = overrideRotationZ ?? oldFacility.RotationZ;
+        Vector2Int newRotatedSize = newTemplate.GetRotatedSize(targetRotation);
+
+        // 1. Validasi dulu apakah area muat (mengabaikan tile milik oldFacility)
+        if (!CanOccupyArea(originKey, newRotatedSize, oldFacility))
+            return null;
+
+        // 2. Hapus fasilitas lama setelah dipastikan area pengganti valid
+        if (!RemoveFacilityAt(originKey, out _))
+            return null;
+
+        // 3. Pasang fasilitas baru di OriginGridPos yang sama
+        Vector3Int cellPos = new Vector3Int(originKey.x, originKey.y, 0);
+        return PlaceFacility(newTemplate, cellPos, targetRotation);
+    }
+    public bool MoveFacility(FacilityObject facility, Vector3Int newCellPos, int newRotationZ)
+    {
+        if (facility == null || facility.TemplateData == null || grid == null)
+            return false;
+
+        Vector2Int newOrigin = new Vector2Int(newCellPos.x, newCellPos.y);
+        Vector2Int newRotatedSize = facility.TemplateData.GetRotatedSize(newRotationZ);
+
+        // 1. Cek apakah area baru muat (abaikan tile lama milik facility ini)
+        if (!CanOccupyArea(newOrigin, newRotatedSize, facility))
+            return false;
+
+        // 2. Kosongkan slot lama di slotMap
+        Vector2Int oldOrigin = facility.OriginGridPos;
+        Vector2Int oldRotatedSize = facility.TemplateData.GetRotatedSize(facility.RotationZ);
+        for (int x = 0; x < oldRotatedSize.x; x++)
+        {
+            for (int y = 0; y < oldRotatedSize.y; y++)
+            {
+                Vector2Int oldPos = new Vector2Int(oldOrigin.x + x, oldOrigin.y + y);
+                if (slotMap.TryGetValue(oldPos, out BaseSlot slot) && slot.placedFacility == facility)
+                    slot.Clear();
+            }
+        }
+
+        // 3. Pindahkan transform, rotasi, dan sorting layer
+        Vector3 worldPos = grid.GetCenterWorldPos(newCellPos, newRotatedSize);
+        worldPos.z = 0f;
+        facility.transform.SetPositionAndRotation(worldPos, Quaternion.Euler(0, 0, newRotationZ));
+        facility.gameObject.ApplyVisualSorting(newCellPos.y, facility.TemplateData.sortingLayer, useDynamicYSorting);
+
+        // 4. Update data koordinat di FacilityObject & isi slot baru
+        facility.UpdatePlacement(newOrigin, newRotationZ); // Sesuaikan nama setter di FacilityObject
+        OccupyArea(newOrigin, newRotatedSize, facility);
+        return true;
+    }
     public bool RemoveFacilityAt(Vector2Int gridPos, out FacilityObject removedFacility)
     {
         removedFacility = null;

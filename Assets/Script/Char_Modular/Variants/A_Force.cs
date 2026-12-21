@@ -100,7 +100,7 @@ public class CharForce : EffectConfig {
     }
 
     private void ApplySingleForce(Ability a, IForceable target, Vector2 referenceOrigin) {
-        float dist = Distance + (ScaleWithCharge && a.Charge != null ? a.Charge.CurrentLevel * ChargeDistanceBonus : 0f);
+        float dist = Distance + (ScaleWithCharge && a.Channel != null ? a.Channel.CurrentLevel * ChargeDistanceBonus : 0f);
         Vector2 startPos = target.Position;
         Vector2 destPos = CalculateDestination(a, startPos, referenceOrigin, dist);
 

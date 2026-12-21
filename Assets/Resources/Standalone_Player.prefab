@@ -144,7 +144,6 @@ GameObject:
   - component: {fileID: 2543910589555907605}
   - component: {fileID: 8723305875536530177}
   - component: {fileID: 551558112587843323}
-  - component: {fileID: 6883296402639462313}
   - component: {fileID: 6388894908380303521}
   m_Layer: 0
   m_Name: Standalone_Player
@@ -471,6 +470,13 @@ MonoBehaviour:
   _baseMoveSpeed: 5
   _sneakSpeedMultiplier: 0.35
   _swordHitbox: {fileID: 6940623578700106868}
+  _moveAction: {fileID: 0}
+  _sneakAction: {fileID: 0}
+  _attackAction: {fileID: 0}
+  _ability1Action: {fileID: 0}
+  _ability2Action: {fileID: 0}
+  _ability3Action: {fileID: 0}
+  _ability4Action: {fileID: 0}
 --- !u!114 &551558112587843323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -483,19 +489,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b6eef27abec81549a3d0fe01772f7fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSurvivalStatus
---- !u!114 &6883296402639462313
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3299819915000873353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d06c97c28c89f5646a9f1e1873530169, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombatHandler
-  _status: {fileID: 551558112587843323}
+  _overRadiationDamagePerSec: 5
 --- !u!114 &6388894908380303521
 MonoBehaviour:
   m_ObjectHideFlags: 0

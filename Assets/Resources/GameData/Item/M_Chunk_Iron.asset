@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81116a6b17a07ec4d8108aee18e33fea, type: 3}
   m_Name: M_Chunk_Iron
   m_EditorClassIdentifier: Assembly-CSharp::Data_Material
-  ID: M_Iron_Chunk
+  ID: M_Chunk_Iron
   Name: Iron Chunk
   Detail: 
   Type: 1

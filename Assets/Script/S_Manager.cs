@@ -24,6 +24,7 @@ public class Standalone_Manager : MonoBehaviour {
         Instance = this;
         Director = GetComponent<PlayableDirector>();
         Aud = GetComponent<AudioSource>();
+        Inventory.SetResolver(id => GameCatalog.Instance?.GetAsset<Data_Item>(id));
     }
     private void OnEnable() {
         GameNotify.OnCutsceneRequested += PlayCutscene;

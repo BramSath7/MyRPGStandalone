@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d77978742b881e45b530552f4ef0f80, type: 3}
   m_Name: C_Bread
   m_EditorClassIdentifier: Assembly-CSharp::Data_Equip
-  ID: Bread
+  ID: C_Bread
   Name: Bread
   Detail: 
-  Type: 6
+  Type: 0
   Limit: 1
   Icon: {fileID: 21300000, guid: b915a7ee8a2712a43a9ed2e24541c454, type: 3}
-  Equip: 0
+  CombatType: 1
+  Role: 2
+  Element: 0
+  AbilityData: {fileID: 0}
+  MaxCombatCarry: 5
+  Cooldown: 10
+  BuffDuration: 0
+  Mods: []

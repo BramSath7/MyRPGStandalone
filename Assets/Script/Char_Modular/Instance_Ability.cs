@@ -12,7 +12,7 @@ public class Ability {
     public Level level = new();
     public Ability_Data Data = new();
     public Ability_Combo Combo = new();
-    public Ability_Charge Charge = new();
+    public Ability_Channel Channel = new();
     public Ability_Aim Aim = new();
     public GameStock Stock = new();
     //
@@ -22,7 +22,7 @@ public class Ability {
     [SerializeReference] [SubclassSelector]
     public List<Ability_Cost> Costs = new();
     [SerializeReference] [SubclassSelector]
-    public List<Ability_Condition> Conditions = new();
+    public List<Cast_Condition> Conditions = new();
     #region Properties
     public bool IsCooldown => Stock != null && !Stock.HasEnough();
     public bool CanCast => 
@@ -87,7 +87,18 @@ public class Ability {
         }
         Owner = null;
     }
-    public void CombatStart() => OnCombatStart?.Invoke(this);
+    public void CombatStart() {
+        if (BindObj != null && Owner != null && Owner.LoadedUnit != null) {
+            Transform unitTransform = Owner.LoadedUnit.transform;
+            if (BindObj.transform.parent != unitTransform) {
+                BindObj.transform.SetParent(unitTransform,false);
+                BindObj.transform.localPosition = Vector3.zero;
+                BindObj.transform.localRotation = Quaternion.identity;
+            }
+            BindObj.Bind(this);
+        }
+        OnCombatStart?.Invoke(this);
+    }
    
     public void CombatEnd() {
         Objs.ReleaseAllActive();
@@ -131,8 +142,8 @@ public class Ability {
 
         OnBeginCast?.Invoke(this);
         if (Aim.AimOnly) return true;
-        if (Charge.Enabled) {
-            Charge.Start();
+        if (Channel.Enabled) {
+            Channel.Start();
         } else if (!Aim.Enabled) {
             Release();
         }
@@ -144,7 +155,12 @@ public class Ability {
             Aim.End();
             if (Aim.AimOnly) return;
         }
-        if (Runtime.IsCharging || Aim.Enabled) {
+        if (Channel.IsCharging || Aim.Enabled) {
+            Release();
+        }
+    }
+    public void ForceReleaseFromChannel() {
+        if (Channel != null && Channel.IsCharging) {
             Release();
         }
     }
@@ -154,7 +170,7 @@ public class Ability {
         if (IsCooldown) return;
         if (!TryPayCosts()) return;
         Stock?.Consume(1);
-        if (Runtime.IsCharging) Charge.Stop();
+        if (Channel.IsCharging) Channel.Stop();
         OnRelease?.Invoke(this);
         if (Data.HasCastTime) {
             Runtime.IsCasting = true;
@@ -207,9 +223,9 @@ public class Ability {
     }
     public void Update(float dt) {
         Combo?.Update(dt);
-        Charge?.Update(dt);
+        Channel?.Update(dt);
         Stock?.Update(dt);
-
+        //
         if (Runtime.IsCasting) {
             Runtime.CastTimer -= dt;
             if (Runtime.CastTimer <= 0) {
@@ -217,7 +233,6 @@ public class Ability {
                 StartActive();
             }
         }
-
         if (Runtime.IsActive) {
             Runtime.DurationTimer -= dt;
             OnActiveUpdate?.Invoke(this);
@@ -243,7 +258,7 @@ public class Ability {
 
         Runtime.CastTimer = 0;
         Runtime.DurationTimer = 0;
-        Charge.Cancel();
+        Channel.Cancel();
         Aim.End();
         OnCancel?.Invoke(this);
     }

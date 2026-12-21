@@ -4,7 +4,7 @@ using UnityEngine;
 
 [CreateAssetMenu(menuName = "Data/Item/Combat")]
 public class D_Item_Combat : Data_Item {
-    public Item_Combat_Type CombatType = Item_Combat_Type.Ration;
+    public ConsumableType CombatType = ConsumableType.Ration;
     public Combat_Role Role = Combat_Role.Utility;
     public ElementType Element;
 
@@ -23,7 +23,6 @@ public class D_Item_Combat : Data_Item {
     {
         return new Item_Combat(this, initial);
     }
-
     protected override void OnValidate()
     {
         base.OnValidate();
@@ -34,7 +33,7 @@ public class D_Item_Combat : Data_Item {
 
 [Serializable]
 public class Item_Combat : ItemCollection {
-    public Item_Combat_Type CombatType;
+    public ConsumableType CombatType;
     public Combat_Role Role;
     public ElementType Element;
     public Unit Owner { get; private set; }

@@ -12,7 +12,7 @@ public class SurvivalHUDController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI[] _abilitySlotLabels;
 
     [Header("Referensi Pemain")]
-    [SerializeField] private PlayerSurvivalStatus _playerStatus;
+    [SerializeField] private PlayerStatusController _playerStatus;
 
     private void Update()
     {

@@ -145,7 +145,7 @@ public class MutantEnemyAI : MonoBehaviour
     private void PerformBasicAttack()
     {
         _attackTimer = _profile.AttackCooldown;
-        var combat = _playerTarget.GetComponent<PlayerCombatHandler>();
+        var combat = _playerTarget.GetComponent<PlayerStatusController>();
         if (combat != null)
         {
             combat.HandleDamage(_profile.PhysicalDamage, _profile.RadiationDamage);
@@ -173,7 +173,7 @@ public class MutantEnemyAI : MonoBehaviour
                 // Menyedot darah & menyuntikkan radiasi tinggi dalam jarak menengah
                 if (distToPlayer <= _profile.AoERadius)
                 {
-                    var combat = _playerTarget.GetComponent<PlayerCombatHandler>();
+                    var combat = _playerTarget.GetComponent<PlayerStatusController>();
                     if (combat != null)
                     {
                         combat.HandleDamage(_profile.PhysicalDamage * 0.8f, _profile.RadiationDamage * 2.0f);
@@ -204,7 +204,7 @@ public class MutantEnemyAI : MonoBehaviour
         _rb.linearVelocity = Vector2.zero;
         if (_playerTarget != null && Vector2.Distance(transform.position, _playerTarget.position) <= _profile.AttackRange * 1.2f)
         {
-            var combat = _playerTarget.GetComponent<PlayerCombatHandler>();
+            var combat = _playerTarget.GetComponent<PlayerStatusController>();
             if (combat != null) combat.HandleDamage(bonusDamage, _profile.RadiationDamage);
         }
 
@@ -223,7 +223,7 @@ public class MutantEnemyAI : MonoBehaviour
         if (_playerTarget != null && Vector2.Distance(transform.position, _playerTarget.position) <= _profile.AoERadius)
         {
             var controller = _playerTarget.GetComponent<PlayerController2D>();
-            var combat = _playerTarget.GetComponent<PlayerCombatHandler>();
+            var combat = _playerTarget.GetComponent<PlayerStatusController>();
 
             if (combat != null) combat.HandleDamage(_profile.PhysicalDamage * 0.7f, _profile.RadiationDamage);
             if (controller != null)
@@ -236,13 +236,11 @@ public class MutantEnemyAI : MonoBehaviour
         _isPerformingSpecial = false;
     }
 
-    private void ReleaseToxicSporeAoE()
-    {
+    private void ReleaseToxicSporeAoE() {
         if (_playerTarget == null) return;
 
-        if (Vector2.Distance(transform.position, _playerTarget.position) <= _profile.AoERadius)
-        {
-            var combat = _playerTarget.GetComponent<PlayerCombatHandler>();
+        if (Vector2.Distance(transform.position, _playerTarget.position) <= _profile.AoERadius) {
+            var combat = _playerTarget.GetComponent<PlayerStatusController>();
             var controller = _playerTarget.GetComponent<PlayerController2D>();
 
             if (combat != null) combat.HandleDamage(_profile.PhysicalDamage * 0.6f, _profile.RadiationDamage * 2.2f);

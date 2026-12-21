@@ -18,7 +18,7 @@ public class Adventurer : Unit {
         //
         Abilities.Skill = new Ability {
             Data = new Ability_Data { Name = "ChargeSlash", },
-            Charge = new Ability_Charge { MaxLevel = 3, MaxTime = 3f, },
+            Channel = new Ability_Channel { MaxLevel = 3, MaxTime = 3f, },
             Aim = new Ability_Aim { MaxRange = 10f },
             Stock = new GameStock { Max = 1, RechargeTime = 5f }
         };
@@ -61,7 +61,7 @@ public class Adventurer : Unit {
                 Scale = 1f
             }
         };
-        Abilities.Skill.Charge.OnLevelChanged += SkillCharge;
+        Abilities.Skill.Channel.OnLevelChanged += SkillCharge;
         Abilities.Skill.OnRelease += SkillRelease;
         Abilities.Skill.Aim.Handle = LoadedUnit.abilityObjs[1].AIM;
         Abilities.Skill.Aim.Handle.Binding(this);
@@ -80,7 +80,7 @@ public class Adventurer : Unit {
                 hb.OnHit -= OnBasic;
             }
         }
-        Abilities.Skill.Charge.OnLevelChanged -= SkillCharge;
+        Abilities.Skill.Channel.OnLevelChanged -= SkillCharge;
         Abilities.Skill.OnRelease -= SkillRelease;
         base.OnCombatEnd();
     }
@@ -112,8 +112,6 @@ public class Adventurer : Unit {
     private void SkillRelease(Ability a) {
         // play anim
         Abilities.Basic.Combo.SetForced(2);
-        float bonus = 1f + (a.Runtime.CurrentCharge * 0.5f);
-        Debug.Log($"Released Lv {a.Runtime.CurrentCharge}");
     }
     //
     private void SpellRelease(Ability a) {

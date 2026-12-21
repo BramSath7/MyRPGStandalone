@@ -28,11 +28,13 @@ public enum ElementType { Heat, Cold, Life, Death, Physical }
 public enum PhysicType { Thermal, Sonic, Gravity, Kinetic, Electromagnetic }
 // 
 public enum ItemType { Consumable, Material, Quest, Currency, Blueprint, Seed, Equipment, }
+public enum EquipmentType { None, Weapon, Armor, Accessory, Relic, Gadget }
+public enum ConsumableType { None, Ration, Potion, Gel, Injector, Throwable, Deployable, ScrollRune, Container }
+public enum BlueprintType { None, Crafting, Facility, Alchemy, Gear, }
 public enum MaterialOrigin { None, Mineral, Botanical, Zoological, Synthetic }
 public enum MaterialCore { None, Carbon, Iron, Silica, Calcium, Sulfur }
 public enum MaterialPhysic { None, Fiber, Liquid, Gas, Powder, Solid, Crystal }
 public enum ChemicalType { Neutral, Acidic, Alkaline, Volatile, Adhesive }
-public enum Item_Combat_Type { Ration, Potion, Gel, Injector, Explosion, Field, Relic, }
 
 
 //

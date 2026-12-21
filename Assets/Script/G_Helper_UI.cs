@@ -1,7 +1,9 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.Events;
-
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 public static class G_Helper_UI {
     public static void BindButton(this Button button, UnityAction action) {
         if (button == null) return;
@@ -34,8 +36,6 @@ public static class G_Helper_UI {
         string[] candidates = {
             itemID,
             $"Item_{itemID}",
-            $"M_{itemID}",
-            $"C_{itemID}",
             $"Currency_{itemID}",
             $"Seed_{itemID}"
         };
@@ -54,18 +54,60 @@ public static class G_Helper_UI {
         return null;
     }
 
-    public static void EnableAction(this UnityEngine.InputSystem.InputActionReference reference)
-    {
-        if (reference != null && reference.action != null)
-        {
+    public static void EnableAction(this InputActionReference reference) {
+        if (reference != null && reference.action != null) {
             reference.action.Enable();
         }
     }
-    public static void DisableAction(this UnityEngine.InputSystem.InputActionReference reference)
-    {
-        if (reference != null && reference.action != null)
-        {
+    public static void DisableAction(this InputActionReference reference) {
+        if (reference != null && reference.action != null) {
             reference.action.Disable();
         }
     }
+    //
+    public static void BindingActionable(this ContentAction content, bool enable)
+        => content?.SetBind(enable);
+    public static void BindingActionable(this IList<ContentAction> contents, bool enable) {
+        if (contents == null) return;
+
+        for (int i = 0; i < contents.Count; i++) {
+            contents[i]?.SetBind(enable);
+        }
+    }
+
 }
+public class ContentAction {
+    public InputActionReference Reference;
+    public Action<InputAction.CallbackContext> Started;
+    public Action<InputAction.CallbackContext> Performed;
+    public Action<InputAction.CallbackContext> Canceled;
+
+    public ContentAction(InputActionReference reference, Action<InputAction.CallbackContext> started = null,
+        Action<InputAction.CallbackContext> performed = null, Action<InputAction.CallbackContext> canceled = null)
+    {
+        Reference = reference;
+        Started = started;
+        Performed = performed;
+        Canceled = canceled;
+    }
+
+    public void SetBind(bool enable) {
+        if (Reference == null || Reference.action == null) return;
+
+        InputAction action = Reference.action;
+
+        if (enable) {
+            if (Started != null) action.started += Started;
+            if (Performed != null) action.performed += Performed;
+            if (Canceled != null) action.canceled += Canceled;
+            action.Enable();
+        }
+        else {
+            if (Started != null) action.started -= Started;
+            if (Performed != null) action.performed -= Performed;
+            if (Canceled != null) action.canceled -= Canceled;
+            action.Disable();
+        }
+    }
+}
+//

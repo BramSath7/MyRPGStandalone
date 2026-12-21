@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+//
 [Serializable]
 public class SerratedBoneSlashAbility : S_Ability
 {
@@ -52,7 +53,7 @@ public class ReptilianRegenAbility : S_Ability
 
     protected override void Execute(GameObject owner)
     {
-        var status = owner.GetComponent<PlayerSurvivalStatus>();
+        var status = owner.GetComponent<PlayerStatusController>();
         if (status != null)
         {
             status.ModifyHP(HealAmount);
@@ -79,7 +80,7 @@ public class ParasiticSiphonAbility : S_Ability
 
     protected override void Execute(GameObject owner)
     {
-        var status = owner.GetComponent<PlayerSurvivalStatus>();
+        var status = owner.GetComponent<PlayerStatusController>();
         Collider2D[] hits = Physics2D.OverlapCircleAll(owner.transform.position, Range);
 
         foreach (var hit in hits)
@@ -116,7 +117,7 @@ public class GammaPurgeAbility : S_Ability
 
     protected override void Execute(GameObject owner)
     {
-        var status = owner.GetComponent<PlayerSurvivalStatus>();
+        var status = owner.GetComponent<PlayerStatusController>();
         if (status != null)
         {
             status.AddRadiation(-RadiationRemoved);
@@ -242,18 +243,15 @@ public class CrystalCarapaceAbility : S_Ability
         false)
     { }
 
-    protected override void Execute(GameObject owner)
-    {
-        var combat = owner.GetComponent<PlayerCombatHandler>();
-        if (combat != null)
-        {
+    protected override void Execute(GameObject owner)  {
+        var combat = owner.GetComponent<PlayerStatusController>();
+        if (combat != null) {
             combat.ActivateSkeletonArmor(TotalReduction, Duration);
             combat.ActivateAdaptFlesh(TotalReduction, Duration);
         }
     }
 
-    public override S_Ability Clone() => new CrystalCarapaceAbility
-    {
+    public override S_Ability Clone() => new CrystalCarapaceAbility {
         TotalReduction = this.TotalReduction,
         Duration = this.Duration
     };

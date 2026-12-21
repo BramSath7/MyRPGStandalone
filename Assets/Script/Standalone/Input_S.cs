@@ -154,6 +154,33 @@ public partial class @Input_S: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Tab"",
+                    ""type"": ""Button"",
+                    ""id"": ""c2253281-5203-40e5-a9d9-664e3bde3c2f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Confirm"",
+                    ""type"": ""Button"",
+                    ""id"": ""a0b986fe-1d5a-4d70-a805-a2ac8efdf37a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Cancel"",
+                    ""type"": ""Button"",
+                    ""id"": ""ee910171-c532-4086-b61d-dc2ebba075ce"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -277,6 +304,39 @@ public partial class @Input_S: IInputActionCollection2, IDisposable
                     ""action"": ""Ability_4"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b5cb9b46-cbee-44c9-a289-a326e892039d"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""Confirm"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""128a9efd-6cca-42e3-873b-61acecfb6d93"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""Cancel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8678174b-1620-4416-bab4-c0bd3507cff5"",
+                    ""path"": ""<Keyboard>/u"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""Tab"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -304,6 +364,9 @@ public partial class @Input_S: IInputActionCollection2, IDisposable
         m_Standalone_Ability_2 = m_Standalone.FindAction("Ability_2", throwIfNotFound: true);
         m_Standalone_Ability_3 = m_Standalone.FindAction("Ability_3", throwIfNotFound: true);
         m_Standalone_Ability_4 = m_Standalone.FindAction("Ability_4", throwIfNotFound: true);
+        m_Standalone_Tab = m_Standalone.FindAction("Tab", throwIfNotFound: true);
+        m_Standalone_Confirm = m_Standalone.FindAction("Confirm", throwIfNotFound: true);
+        m_Standalone_Cancel = m_Standalone.FindAction("Cancel", throwIfNotFound: true);
     }
 
     ~@Input_S()
@@ -391,6 +454,9 @@ public partial class @Input_S: IInputActionCollection2, IDisposable
     private readonly InputAction m_Standalone_Ability_2;
     private readonly InputAction m_Standalone_Ability_3;
     private readonly InputAction m_Standalone_Ability_4;
+    private readonly InputAction m_Standalone_Tab;
+    private readonly InputAction m_Standalone_Confirm;
+    private readonly InputAction m_Standalone_Cancel;
     /// <summary>
     /// Provides access to input actions defined in input action map "Standalone".
     /// </summary>
@@ -430,6 +496,18 @@ public partial class @Input_S: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Standalone/Ability_4".
         /// </summary>
         public InputAction @Ability_4 => m_Wrapper.m_Standalone_Ability_4;
+        /// <summary>
+        /// Provides access to the underlying input action "Standalone/Tab".
+        /// </summary>
+        public InputAction @Tab => m_Wrapper.m_Standalone_Tab;
+        /// <summary>
+        /// Provides access to the underlying input action "Standalone/Confirm".
+        /// </summary>
+        public InputAction @Confirm => m_Wrapper.m_Standalone_Confirm;
+        /// <summary>
+        /// Provides access to the underlying input action "Standalone/Cancel".
+        /// </summary>
+        public InputAction @Cancel => m_Wrapper.m_Standalone_Cancel;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -477,6 +555,15 @@ public partial class @Input_S: IInputActionCollection2, IDisposable
             @Ability_4.started += instance.OnAbility_4;
             @Ability_4.performed += instance.OnAbility_4;
             @Ability_4.canceled += instance.OnAbility_4;
+            @Tab.started += instance.OnTab;
+            @Tab.performed += instance.OnTab;
+            @Tab.canceled += instance.OnTab;
+            @Confirm.started += instance.OnConfirm;
+            @Confirm.performed += instance.OnConfirm;
+            @Confirm.canceled += instance.OnConfirm;
+            @Cancel.started += instance.OnCancel;
+            @Cancel.performed += instance.OnCancel;
+            @Cancel.canceled += instance.OnCancel;
         }
 
         /// <summary>
@@ -509,6 +596,15 @@ public partial class @Input_S: IInputActionCollection2, IDisposable
             @Ability_4.started -= instance.OnAbility_4;
             @Ability_4.performed -= instance.OnAbility_4;
             @Ability_4.canceled -= instance.OnAbility_4;
+            @Tab.started -= instance.OnTab;
+            @Tab.performed -= instance.OnTab;
+            @Tab.canceled -= instance.OnTab;
+            @Confirm.started -= instance.OnConfirm;
+            @Confirm.performed -= instance.OnConfirm;
+            @Confirm.canceled -= instance.OnConfirm;
+            @Cancel.started -= instance.OnCancel;
+            @Cancel.performed -= instance.OnCancel;
+            @Cancel.canceled -= instance.OnCancel;
         }
 
         /// <summary>
@@ -611,5 +707,26 @@ public partial class @Input_S: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAbility_4(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Tab" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTab(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Confirm" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnConfirm(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Cancel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCancel(InputAction.CallbackContext context);
     }
 }
