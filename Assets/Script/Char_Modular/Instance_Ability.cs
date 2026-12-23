@@ -72,11 +72,11 @@ public class Ability {
         }
         //
         OnAttach?.Invoke(this);
-        if (Owner.IsInitialized) CombatStart();
+        if (Owner.InCombat) CombatStart();
     }
     public void Detach() {
         if (Owner == null) return;
-        if (Owner.IsInitialized) CombatEnd();
+        if (Owner.InCombat) CombatEnd();
         OnDetach?.Invoke(this);
         Objs.UnbindAll();
         Owner.OnStart -= CombatStart;

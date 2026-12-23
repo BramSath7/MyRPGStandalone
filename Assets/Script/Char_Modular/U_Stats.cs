@@ -7,23 +7,28 @@ public class Unit_Stat {
     public event System.Action<string, GameStat> OnStatAdded;
     public event System.Action<string> OnStatRemoved;
     public event System.Action OnDerivedRecalc;
-
-    public void InitBase(BaseStat savedBase, BaseStat jobMulti = null) {
-        SyncStat("Str", () => new GameStat(savedBase.STR) { BaseMulti = jobMulti?.STR ?? 1f });
-        SyncStat("Int", () => new GameStat(savedBase.INT) { BaseMulti = jobMulti?.INT ?? 1f });
-        SyncStat("Agi", () => new GameStat(savedBase.Agi) { BaseMulti = jobMulti?.Agi ?? 1f });
-        SyncStat("Vit", () => new GameStat(savedBase.Vit) { BaseMulti = jobMulti?.Vit ?? 1f });
-
-        SyncStat("Health", () => new GamePoint(0f));
-        SyncStat("Stamina", () => new GamePoint(0f));
-        SyncStat("Attack", () => new GameStat(0f));
-        SyncStat("Speed", () => new GameStat(0f));
-
+    public BaseStat Base;
+    private BaseStat JobMulti;
+    public void InitBase(BaseStat savedBase, JobType type = JobType.None) {
+        Base = savedBase;
+        JobMulti = type.GetStat();
+        SyncBase();
         RecalculateDerived();
         Get<GamePoint>("Health")?.Reset();
         Get<GamePoint>("Stamina")?.Reset();
         SyncZeroPoint("Shield", 9999f);
         SyncZeroPoint("Block", 99f);
+    }
+    public void SyncBase() {
+        SyncStat("Str", () => new GameStat(Base.STR) { BaseMulti = JobMulti?.STR ?? 1f });
+        SyncStat("Int", () => new GameStat(Base.INT) { BaseMulti = JobMulti?.INT ?? 1f });
+        SyncStat("Agi", () => new GameStat(Base.Agi) { BaseMulti = JobMulti?.Agi ?? 1f });
+        SyncStat("Vit", () => new GameStat(Base.Vit) { BaseMulti = JobMulti?.Vit ?? 1f });
+
+        SyncStat("Health", () => new GamePoint(0f));
+        SyncStat("Stamina", () => new GamePoint(0f));
+        SyncStat("Attack", () => new GameStat(0f));
+        SyncStat("Speed", () => new GameStat(0f));
     }
 
     public void RecalculateDerived() {

@@ -33,16 +33,19 @@ public class GameCatalog {
             Debug.LogWarning($"[GameCatalog] Duplikat ID ditemukan: '{id}' pada aset '{asset.name}'.");
         }
         loadedAssets[id] = asset;
+
+        if (asset is C_A_Data abilityData) {
+            AbilityCatalog.Instance.Register(id, _ => abilityData.Create());
+        }
     }
 
-    // --- PUBLIC GETTERS (Satu Pintu Akses) ---
+    // 
     public T GetAsset<T>(string id) where T : Object {
         if (loadedAssets.TryGetValue(id, out var asset) && asset is T typedAsset) {
             return typedAsset;
         }
         return null;
     }
-
     public bool HasAsset<T>(string id, out T asset) where T : Object {
         if (loadedAssets.TryGetValue(id, out var rawAsset) && rawAsset is T typedAsset) {
             asset = typedAsset;
@@ -51,40 +54,26 @@ public class GameCatalog {
         asset = null;
         return false;
     }
-
-    // Ambil semua aset bertipe T (berguna untuk auto-register ke AbilityCatalog atau UI)
-    public List<T> GetAllAssets<T>() where T : Object
-    {
+    public List<T> GetAllAssets<T>() where T : Object {
         var results = new List<T>();
-        foreach (var asset in loadedAssets.Values)
-        {
-            if (asset is T typedAsset)
-            {
+        foreach (var asset in loadedAssets.Values) {
+            if (asset is T typedAsset) {
                 results.Add(typedAsset);
             }
         }
         return results;
     }
-
+    //
     public GameObject GetPrefab(string id) => GetAsset<GameObject>(id);
     public bool HasPrefab(string id, out GameObject prefab) => HasAsset(id, out prefab);
-
-    // Satu pintu pembuatan Ability: cek aset ScriptableObject (C_A_Data) dulu, fallback ke AbilityCatalog (C# murni)
     public Ability CreateAbility(string id, object customRef = null)
-    {
-        if (string.IsNullOrEmpty(id)) return null;
-
-        if (HasAsset<C_A_Data>(id, out var mod))
-        {
-            var ab = mod.Create();
-            if (ab != null && customRef != null) ab.CustomRef = customRef;
-            return ab;
-        }
-
-        return AbilityCatalog.Instance.Create(id, customRef);
-    }
-
+        => AbilityCatalog.Instance.Get(id, customRef);
     public void Release() {
+        foreach (var asset in loadedAssets.Values) {
+            if (asset is C_A_Data data) {
+                AbilityCatalog.Instance.Unregister(data.ID);
+            }
+        }
         foreach (var loader in activeLoaders) {
             loader.Release();
         }

@@ -52,7 +52,7 @@ public class Unit_Ability {
     // Dipanggil oleh Unit_Module saat OnEquip
     public Ability AddAbility(string abilityID, object source, bool autoEquipToSlot = true) {
         // 1. Ambil template/instance baru dari Catalog milikmu
-        Ability newAbility = AbilityCatalog.Instance.Create(abilityID, Owner);
+        Ability newAbility = AbilityCatalog.Instance.Get(abilityID, Owner);
         if (newAbility == null) return null;
         // 2. Masukkan ke tampungan berdasarkan source (modul)
         if (!abilities.ContainsKey(source)) {

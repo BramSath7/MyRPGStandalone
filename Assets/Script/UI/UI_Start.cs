@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class UI_Start : MonoBehaviour {
     private List<Unit> UnitReady = new();
+    public List<Module_Lord> Starter = new();
     private Unit SelectedUnit;
     private UI_Start_Slot selectedSlot;
     //
@@ -15,8 +16,6 @@ public class UI_Start : MonoBehaviour {
     public Button btnSetting;
     public Button btnExit;
     private void Awake() {
-        UnitReady.Add(new Adventurer());
-        //
         var pnl = transform.Find("Pnl");
         btnStart = pnl.Find("BtnStart").GetComponent<Button>();
         btnLoad = pnl.Find("BtnLoad").GetComponent<Button>();
@@ -25,6 +24,10 @@ public class UI_Start : MonoBehaviour {
         //
         unitParent = transform.Find("PnlUnit");
         unitPrefabUI = GameCatalog.Instance.GetPrefab("Btn_Slot_Start");
+        var list = GameCatalog.Instance.GetAllAssets<Module_Lord>();
+        foreach (var a in list) {
+            UnitReady.Add(a.Create());
+        }
         //
         OnGameLoaded();
     }

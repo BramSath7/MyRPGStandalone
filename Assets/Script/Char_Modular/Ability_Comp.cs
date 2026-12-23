@@ -9,6 +9,7 @@ public class Ability_Data {
     public string Name;
     [TextArea]
     public string Desc = "TestDesc";
+    public ActionType CastType;
     public ElementType Element;
     [Header("Timing")]
     public float CastTime = 0f;

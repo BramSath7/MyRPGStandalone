@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Data/Module/Ability_1")]
+[CreateAssetMenu(menuName = "Data/Unit/Ability")]
 public class C_A_Data : ScriptableObject, ICatalog {
     [Header("Core")]
     public string ID;
@@ -9,6 +9,7 @@ public class C_A_Data : ScriptableObject, ICatalog {
     public string Name;
     string ICatalog.ID => ID;
     [TextArea] public string Description;
+    public ActionType CastType;
     public ElementType Element;
     [Header("Usage")]
     public int StackMax = 1;
@@ -21,23 +22,20 @@ public class C_A_Data : ScriptableObject, ICatalog {
     public float ComboResetTime = 1.5f;
     public List<ComboConfig> Combos = new();
     public Ability Create() {
-        var a = new Ability
-        {
+        var a = new Ability {
             SO = this,
-            Data = new Ability_Data
-            {
+            Data = new Ability_Data  {
                 ID = ID,
                 Name = Name,
                 Desc = Description,
                 Element = Element,
+                CastType = CastType,
             },
-            Stock = new GameStock
-            {
+            Stock = new GameStock {
                 Max = Mathf.Max(1, StackMax),
                 RechargeTime = Cooldown,
             },
-            Combo = new Ability_Combo
-            {
+            Combo = new Ability_Combo {
                 MaxCombo = Mathf.Max(1, Combos.Count),
                 ComboWindow = ComboResetTime,
                 LoopCombo = LoopCombo,

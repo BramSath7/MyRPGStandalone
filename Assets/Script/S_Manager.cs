@@ -70,24 +70,20 @@ public class Standalone_Manager : MonoBehaviour {
             LoadedObject.gameObject.SetActive(true);
         }
         GameNotify.OpenUI("Combat");
-
         Combat_UI.instance?.Bind(LoadedRuntime);
         // 
         LoadedRuntime.OnCombatStart();
-        LoadedObject.OnCombatStart();
-        //
-        //Game_Quest.Instance?.StartQuest(SampleQuest);
     }
     //
-    private void OnStarted(Quest q) {
-        Debug.Log($"Quest {q.Title} dimulai");
+    public void OnLoadSave() {
+
     }
     //
     public void AddDiscoverZone(string id) {
         if (!discoveredZone.Contains(id)) {  discoveredZone.Add(id); }
     }
     public bool HasDiscoverZone(string id) => discoveredZone.Contains(id);
-    //
+    // Director
     public void PlayCutscene(string id) {
         PlayableDirector targetDirector = null;
         int index = Cutscenes.FindIndex(c => c.CutsceneID == id);

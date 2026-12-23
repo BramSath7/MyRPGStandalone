@@ -6,13 +6,14 @@ public class Unit {
     public string Name;
     public Level LevelProgress = new();
     public ElementType Element;
+    public JobType Job;
     public Unit_Module Module = new();
     public Unit_Stat Stats = new();
     public Unit_Status Status = new();
     public Unit_Buff Buff = new();
     public Unit_Ability Abilities;
     public Unit_Chain Chain;
-    public bool IsInitialized;
+    public bool InCombat;
     public bool IsPlayer;
     public bool IsAlive => !Stats.Get<GamePoint>("Health").IsEmpty;
     public bool IsAI;
@@ -30,20 +31,20 @@ public class Unit {
         Chain = new(this);
         Module = new(this);
     }
-    //
-    public virtual void OnInstance(int level = 1) { }
     public virtual void OnCombatStart() {
         OnStart?.Invoke();
         Module?.NotifyCombatStart();
-        IsInitialized = true; 
+        InCombat = true;
+        LoadedUnit?.OnCombatStart();
     }
     public virtual void OnCombatEnd() {
         OnEnd?.Invoke();
         Module?.NotifyCombatEnd();
-        IsInitialized = false;     
+        LoadedUnit?.OnCombatEnd();
+        InCombat = false;     
     }
     public void Update(float dt) {
-        if (!IsInitialized) return;
+        if (!InCombat) return;
         Stats?.Update(dt);
         Buff?.Update(dt);
         Abilities?.Update(dt);
@@ -54,4 +55,44 @@ public class Unit {
         if (primary.Attacker == null) primary.Attacker = this;
         return primary.Target.HandleDamage(primary);
     }
+    public Unit_Saved Save() {
+        var saved = new Unit_Saved();
+        saved.Name = Name;
+        saved.Job = Job;
+        saved.Level = LevelProgress.CurrentLevel;
+        saved.Element = Element;
+        saved.Exp = LevelProgress.CurrentExp;
+        foreach(var a in Abilities.GetAllAbilities()) {
+            var v = new IDValue() { 
+                ID = a.Data.ID,
+                Value = a.level.CurrentLevel
+            };
+            saved.Abilities.Add(v);
+        }
+        return saved;
+    }
+    public void Load(Unit_Saved save) {
+        Name = save.Name;
+        Element = save.Element;
+        Job = save.Job;
+        LevelProgress.SetLevel(save.Level);
+        LevelProgress.AddExp(save.Exp);
+        foreach (var a in save.Abilities) {
+            Abilities.AddAbility(a.ID, save);
+            Abilities.GetAbility(a.ID).level.SetLevel(a.Value);
+        }
+    }
+    public void New() {
+
+    }
+}
+
+[System.Serializable]
+public class Unit_Saved {
+    public string Name;
+    public ElementType Element;
+    public JobType Job;
+    public List<IDValue> Abilities = new();
+    public int Level;
+    public float Exp;
 }

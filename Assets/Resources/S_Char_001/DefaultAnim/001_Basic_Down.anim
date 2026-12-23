@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: 001_Basic_Right
+  m_Name: 001_Basic_Down
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -52,25 +52,25 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_IsActive
-    path: Ability/Ability_001/Directional/Hitbox_Dir_Right
+    path: Ability_001/Directional/Hitbox_Dir_Down
     classID: 1
     script: {fileID: 0}
-    flags: 0
+    flags: 16
   m_PPtrCurves:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -9005690314154962295, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+      value: {fileID: -2456138225634228066, guid: b88922b4aa78b764688e2373720f1786, type: 3}
     - time: 0.2
-      value: {fileID: -3980888878710062537, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+      value: {fileID: -3377195911980049257, guid: b88922b4aa78b764688e2373720f1786, type: 3}
     - time: 0.4
-      value: {fileID: 658409185793840089, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+      value: {fileID: -4080306036332590020, guid: b88922b4aa78b764688e2373720f1786, type: 3}
     - time: 0.6
-      value: {fileID: 6353493238045033901, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+      value: {fileID: -9075176817609584010, guid: b88922b4aa78b764688e2373720f1786, type: 3}
     - time: 0.8
-      value: {fileID: -6791711555258386103, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+      value: {fileID: -5293189191046842065, guid: b88922b4aa78b764688e2373720f1786, type: 3}
     - time: 1
-      value: {fileID: 339011878478650101, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+      value: {fileID: -6007861745274016299, guid: b88922b4aa78b764688e2373720f1786, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -84,7 +84,7 @@ AnimationClip:
   m_ClipBindingConstant:
     genericBindings:
     - serializedVersion: 2
-      path: 103656865
+      path: 3331014131
       attribute: 2086281974
       script: {fileID: 0}
       typeID: 1
@@ -102,12 +102,12 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -9005690314154962295, guid: b88922b4aa78b764688e2373720f1786, type: 3}
-    - {fileID: -3980888878710062537, guid: b88922b4aa78b764688e2373720f1786, type: 3}
-    - {fileID: 658409185793840089, guid: b88922b4aa78b764688e2373720f1786, type: 3}
-    - {fileID: 6353493238045033901, guid: b88922b4aa78b764688e2373720f1786, type: 3}
-    - {fileID: -6791711555258386103, guid: b88922b4aa78b764688e2373720f1786, type: 3}
-    - {fileID: 339011878478650101, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+    - {fileID: -2456138225634228066, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+    - {fileID: -3377195911980049257, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+    - {fileID: -4080306036332590020, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+    - {fileID: -9075176817609584010, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+    - {fileID: -5293189191046842065, guid: b88922b4aa78b764688e2373720f1786, type: 3}
+    - {fileID: -6007861745274016299, guid: b88922b4aa78b764688e2373720f1786, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -164,10 +164,10 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_IsActive
-    path: Ability/Ability_001/Directional/Hitbox_Dir_Right
+    path: Ability_001/Directional/Hitbox_Dir_Down
     classID: 1
     script: {fileID: 0}
-    flags: 0
+    flags: 16
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0

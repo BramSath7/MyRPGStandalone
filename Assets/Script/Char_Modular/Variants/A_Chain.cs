@@ -15,15 +15,13 @@ public class ChainLink : EffectConfig {
     public string OverrideSpellID;
     public string OverrideUltimateID;
 
-    public override void BindEvents(Ability ability, ActionPhase setupPhase, int setupIndex)
-    {
+    public override void BindEvents(Ability ability, ActionPhase setupPhase, int setupIndex) {
         if (ability == null) return;
 
         // State disimpan per-instance Ability (aman jika ScriptableObject dipakai banyak unit)
         Ability cachedBasic = null, cachedSkill = null, cachedSpell = null, cachedUlt = null;
 
-        void CleanupAll()
-        {
+        void CleanupAll() {
             CleanupAbility(cachedBasic);
             CleanupAbility(cachedSkill);
             CleanupAbility(cachedSpell);
@@ -31,8 +29,7 @@ public class ChainLink : EffectConfig {
             cachedBasic = cachedSkill = cachedSpell = cachedUlt = null;
         }
 
-        ability.OnCombatStart += (ab) =>
-        {
+        ability.OnCombatStart += (ab) => {
             var owner = ab.Owner;
             if (owner?.Chain == null) return;
 
@@ -46,8 +43,7 @@ public class ChainLink : EffectConfig {
             string sourceKey = string.IsNullOrEmpty(SourceNodeID) ? "ROOT" : SourceNodeID;
             string targetKey = string.IsNullOrEmpty(TargetNodeID) ? $"{ab.Data.ID}_Next" : TargetNodeID;
 
-            owner.Chain.Link(sourceKey, new ChainBranch
-            {
+            owner.Chain.Link(sourceKey, new ChainBranch {
                 RequiredTrigger = ab.Data.ID,
                 Action = setupPhase,
                 TargetNodeID = targetKey,
@@ -71,10 +67,9 @@ public class ChainLink : EffectConfig {
         }, true);
     }
 
-    private Ability CreateAndSetup(string abilityID, Unit owner)
-    {
+    private Ability CreateAndSetup(string abilityID, Unit owner) {
         if (string.IsNullOrEmpty(abilityID) || AbilityCatalog.Instance == null) return null;
-        var ab = AbilityCatalog.Instance.Create(abilityID);
+        var ab = AbilityCatalog.Instance.Get(abilityID);
         if (ab == null) return null;
 
         ab.Attach(owner);
@@ -82,8 +77,7 @@ public class ChainLink : EffectConfig {
         return ab;
     }
 
-    private void CleanupAbility(Ability ab)
-    {
+    private void CleanupAbility(Ability ab) {
         if (ab == null) return;
         ab.CombatEnd();
         ab.Detach();

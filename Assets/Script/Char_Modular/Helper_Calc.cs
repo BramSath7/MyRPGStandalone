@@ -97,12 +97,15 @@ public static class S_Helper_Calc {
         return nextState;
     }
     //
-    public static Unit GetJob(JobType type) {
-        return type switch {
-            JobType.Adventurer => new Adventurer(),
-            _ => null
-        };
-    }
+    public static BaseStat GetStat(this JobType type) => type switch {
+        JobType.Adventurer => new BaseStat(6, 5, 6, 6), // Seimbang, unggul sedikit di fisik & ketahanan
+        JobType.Hunter => new BaseStat(5, 5, 8, 5), // Fokus AGI tinggi
+        JobType.Corporate => new BaseStat(4, 7, 5, 5), // Fokus INT & taktis
+        JobType.Mercenary => new BaseStat(8, 3, 5, 7), // Fokus STR & VIT tinggi
+        JobType.Scholar => new BaseStat(3, 9, 5, 4), // Fokus INT maksimal
+        JobType.Outlaw => new BaseStat(6, 4, 8, 4), // Fokus AGI & STR (burst/kritikal)
+        _ => new BaseStat(5, 5, 5, 5)  // Default untuk None
+    };
     //
     public static void BindPhase(this Ability ability, ActionPhase phase, Action<Ability> callback, bool bind = true) {
         if (ability == null || callback == null) return;

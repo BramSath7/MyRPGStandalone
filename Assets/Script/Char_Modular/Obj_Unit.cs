@@ -6,7 +6,6 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
     public Rigidbody2D rb;
     public Animator animBody;
     public AudioSource walk;
-    public AudioSource Ability;
     public Vector2 FaceDir;
     public Vector2 InputDir;
     public Vector2 Position => transform.position;
@@ -15,9 +14,6 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
     bool IDamageable.IsDead => !Runtime.IsAlive;
     public bool IsPlayer => Runtime?.IsPlayer ?? false;
     public bool IsDead => !Runtime.IsAlive; 
-    public List<AbilityObj> abilityObjs;
-    public Dictionary<string, AbilityObj> colliderMap = new();
-    // 
     public float Udt { get; set; }
     public float Fixed {  get; set; }
     //
@@ -25,13 +21,29 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
     private Vector2 _forceStartPos;
     private float _forceElapsed;
     private bool _isForced => _activeForce != null;
-
+    //
+    private AnimatorOverrideController _overrideController;
+    private List<KeyValuePair<AnimationClip, AnimationClip>> Override;
+    //
+    public List<AbilityObj> abilityObjs;
+    public Dictionary<string, AbilityObj> colliderMap = new();
+    // 
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         animBody = GetComponent<Animator>();
         walk = GetComponent<AudioSource>();
-        Ability = transform.Find("Ability").GetComponent<AudioSource>();
+        if (animBody != null && animBody.runtimeAnimatorController != null) {
+            _overrideController = new AnimatorOverrideController(animBody.runtimeAnimatorController);
+            animBody.runtimeAnimatorController = _overrideController;
+        }
     }
+    private void OnDestroy() {
+        NotifyTime.OnTick -= OnUpdate;
+        NotifyTime.OnFix -= OnFixed;
+        GameNotify.OnMove -= InputMove;
+        Runtime = null;
+    }
+    //
     public void BindObject(Unit u) {
         Runtime = u;
         if (Runtime == null) return;
@@ -48,14 +60,13 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
             GameNotify.OnMove += InputMove;
         }
     }
-    private void OnDestroy() {
+    public void OnCombatEnd() {
         NotifyTime.OnTick -= OnUpdate;
         NotifyTime.OnFix -= OnFixed;
-        GameNotify.OnMove -= InputMove;
-        Runtime = null;
+        if (Runtime.IsPlayer) {
+            GameNotify.OnMove -= InputMove;
+        }
     }
-    private void InputMove(Vector2 dir) => InputDir = dir;
-    //
     private void OnUpdate(float dt) {
         if (Runtime == null) return;
         Runtime.Update(dt);
@@ -76,6 +87,8 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
             MoveTo(Runtime.Status.CanMove() ? InputDir : Vector2.zero, fdt);
         }
     }
+    //
+    private void InputMove(Vector2 dir) => InputDir = dir;
     public void MoveTo(Vector2 dir, float fdt) {
         if (dir.sqrMagnitude > 0.001f) {
             FaceDir = dir.normalized;
@@ -131,9 +144,24 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
         if (t >= 1f) FinishForce();
     }
     //
+    public void BindAbilityClip(string defaultClipName, AnimationClip newClip) {
+        if (_overrideController == null || string.IsNullOrEmpty(defaultClipName)) return;
+        _overrideController[defaultClipName] = newClip;
+    }
+
+    public void UnbindAbilityClip(string defaultClipName) {
+        if (_overrideController == null || string.IsNullOrEmpty(defaultClipName)) return;
+        _overrideController[defaultClipName] = null;
+    }
     public void AnimBody(Vector2 newDir, string trigger = null, int comboIndex = -1) {
-        animBody.SetFloat("MoveX", newDir.x);
-        animBody.SetFloat("MoveY", newDir.y);
+        if (animBody == null || Runtime == null) return;
+        if (!string.IsNullOrEmpty(trigger) && newDir.sqrMagnitude > 0.001f) {
+            FaceDir = newDir.normalized;
+            Runtime.CurrentDir = FaceDir;
+        }
+        Vector2 animDir = newDir.sqrMagnitude > 0.001f ? newDir.normalized : FaceDir;
+        animBody.SetFloat("MoveX", animDir.x);
+        animBody.SetFloat("MoveY", animDir.y);
         animBody.SetBool("IsMoving", Runtime.CurrentState == CharState.Moving);
         animBody.SetBool("IsDead", Runtime.CurrentState == CharState.Died);
         animBody.SetBool("IsCasting", Runtime.CurrentState == CharState.Casting);
@@ -230,23 +258,23 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
         _forceElapsed = 0f;
     }
     //
-    public List<Hitbox_Ability> GetHitboxes(string group, int comboIndex = 0) {
-        if (!colliderMap.TryGetValue(group, out var abObj)) return null;
-        if (comboIndex < 0 || comboIndex >= abObj.Combo.Count) return null;
-
-        return abObj.Combo[comboIndex].Hitboxes;
-    }
     private void FinishForce() {
         var finished = _activeForce;
         _activeForce = null;
         finished?.ForceComplete();
     }
-    //
     public void CancelForce() {
         if (_activeForce == null) return;
         var canceled = _activeForce;
         _activeForce = null;
         canceled?.ForceCancel();
+    }
+    //
+    public List<Hitbox_Ability> GetHitboxes(string group, int comboIndex = 0) {
+        if (!colliderMap.TryGetValue(group, out var abObj)) return null;
+        if (comboIndex < 0 || comboIndex >= abObj.Combo.Count) return null;
+
+        return abObj.Combo[comboIndex].Hitboxes;
     }
 }
 
@@ -259,4 +287,12 @@ public class AbilityObj {
 [System.Serializable]
 public class Obj_Hitboxes {
     public List<Hitbox_Ability> Hitboxes = new();
+    public void StopAll() {
+        if (Hitboxes == null) return;
+        foreach (var hb in Hitboxes) {
+            if (hb != null && hb.gameObject.activeSelf) {
+                hb.gameObject.SetActive(false);
+            }
+        }
+    }
 }

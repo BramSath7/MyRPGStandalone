@@ -5052,6 +5052,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1225501667}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1070380209
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 361.12915
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 601.7899
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882794135716215524, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3090514100684209341, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
+      propertyPath: m_Name
+      value: Char_001
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a817ce2ded764db4b8c56160e56f276a, type: 3}
 --- !u!1 &1073529858
 GameObject:
   m_ObjectHideFlags: 0
@@ -373767,6 +373824,13 @@ MonoBehaviour:
     LevelProgress:
       MaxLevel: 100
     Element: 0
+    Job: 0
+    Stats:
+      Base:
+        STR: 0
+        INT: 0
+        Agi: 0
+        Vit: 1
     Status:
       CurrentState: 0
       CurrentCC: 0
@@ -373780,6 +373844,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -373791,7 +373856,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -373816,11 +373881,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       Skill:
@@ -373832,6 +373895,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -373843,7 +373907,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -373868,11 +373932,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       Spell:
@@ -373884,6 +373946,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -373895,7 +373958,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -373920,11 +373983,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       Ultimate:
@@ -373936,6 +373997,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -373947,7 +374009,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -373972,11 +374034,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideBasic:
@@ -373988,6 +374048,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -373999,7 +374060,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374024,11 +374085,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideSkill:
@@ -374040,6 +374099,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374051,7 +374111,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374076,11 +374136,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideSpell:
@@ -374092,6 +374150,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374103,7 +374162,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374128,11 +374187,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideUltimate:
@@ -374144,6 +374201,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374155,7 +374213,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374180,16 +374238,14 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       activeSlot: []
       MaxActiveSlots: 3
-    IsInitialized: 0
+    InCombat: 0
     IsPlayer: 0
     IsAI: 0
     IsImobilized: 0
@@ -374511,6 +374567,13 @@ MonoBehaviour:
     LevelProgress:
       MaxLevel: 100
     Element: 0
+    Job: 0
+    Stats:
+      Base:
+        STR: 0
+        INT: 0
+        Agi: 0
+        Vit: 1
     Status:
       CurrentState: 0
       CurrentCC: 0
@@ -374524,6 +374587,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374535,7 +374599,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374560,11 +374624,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       Skill:
@@ -374576,6 +374638,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374587,7 +374650,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374612,11 +374675,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       Spell:
@@ -374628,6 +374689,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374639,7 +374701,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374664,11 +374726,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       Ultimate:
@@ -374680,6 +374740,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374691,7 +374752,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374716,11 +374777,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideBasic:
@@ -374732,6 +374791,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374743,7 +374803,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374768,11 +374828,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideSkill:
@@ -374784,6 +374842,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374795,7 +374854,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374820,11 +374879,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideSpell:
@@ -374836,6 +374893,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374847,7 +374905,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374872,11 +374930,9 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       OverrideUltimate:
@@ -374888,6 +374944,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          CastType: 0
           Element: 0
           CastTime: 0
           Duration: 0
@@ -374899,7 +374956,7 @@ MonoBehaviour:
           LoopCombo: 0
           AutoCombo: 0
           Current: 0
-        Charge:
+        Channel:
           Enabled: 0
           MaxLevel: 3
           MaxTime: 3
@@ -374924,16 +374981,14 @@ MonoBehaviour:
           Holding: 0
           IsCasting: 0
           IsActive: 0
-          IsCharging: 0
           CastTimer: 0
           DurationTimer: 0
           IntervalTimer: 0
-          CurrentCharge: 0
         Costs: []
         Conditions: []
       activeSlot: []
       MaxActiveSlots: 3
-    IsInitialized: 0
+    InCombat: 0
     IsPlayer: 0
     IsAI: 0
     IsImobilized: 0
@@ -374944,7 +374999,6 @@ MonoBehaviour:
   rb: {fileID: 4116865973391157636}
   animBody: {fileID: 0}
   walk: {fileID: 7084177860988016920}
-  Ability: {fileID: 2137980508477225571}
   FaceDir: {x: 0, y: 0}
   InputDir: {x: 0, y: 0}
   abilityObjs:
@@ -376771,3 +376825,4 @@ SceneRoots:
   - {fileID: 745487983}
   - {fileID: 272863387}
   - {fileID: 713293987}
+  - {fileID: 1070380209}
