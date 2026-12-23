@@ -99,7 +99,6 @@ public class Ability {
         }
         OnCombatStart?.Invoke(this);
     }
-   
     public void CombatEnd() {
         Objs.ReleaseAllActive();
         OnCombatEnd?.Invoke(this);

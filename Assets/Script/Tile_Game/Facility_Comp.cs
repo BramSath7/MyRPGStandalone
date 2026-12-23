@@ -1,5 +1,15 @@
 using System;
 using UnityEngine;
+
+public enum PhenomenonType { None, MineralVein, LiquidSeep, GasVent, RadiationZone }
+[System.Serializable]
+public class EnvironmentNode {
+    public PhenomenonType Type;
+    public string ResourceID; // Contoh: "IronOre", "CrudeOil", "CondensedEther"
+    public float YieldMultiplier = 1.0f; // Kecepatan ekstraksi
+    public int RemainingAmount = -1; // -1 jika infinite
+}
+
 [System.Serializable]
 public class BaseSlot {
     public Vector2Int gridPosition;
@@ -7,6 +17,8 @@ public class BaseSlot {
     public FacilityObject placedFacility; // Merujuk langsung ke script object-nya
     public Vector2Int originPosition;
 
+    public EnvironmentNode node;
+    public PhenomenonType Req => node != null ? node.Type : PhenomenonType.None;
     public BaseSlot(Vector2Int pos) {
         gridPosition = pos;
         isOccupied = false;

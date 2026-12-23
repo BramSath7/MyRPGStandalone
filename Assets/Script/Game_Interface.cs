@@ -78,6 +78,13 @@ public class ForceContext {
     public bool UpdateFacing = true;
     public LayerMask StopMask;
 }
+public class ContextWave {
+    public Ability source;
+    public IDamageable target;
+    public Vector2 HitPosition;
+    public Vector2 WaveOrigin;
+    public bool IsAura;
+}
 //
 public interface IPoolBucket {
     void ReleaseAll();

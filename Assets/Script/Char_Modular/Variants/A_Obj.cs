@@ -83,74 +83,60 @@ public class ProjEffect : EffectConfig {
 }
 [System.Serializable]
 public class AoeEffect : EffectConfig {
+    public bool Wave = false;
     [Header("Wave Settings")]
     public AimType OriginType = AimType.Self; // Self = di sekitar karakter, Ground/Locktarget = di titik Aim
+
+    [Header("Wave Setting (Wave true)")]
     public float StartScale = 0.5f;
     public float MaxScale = 5f;
     public float ExpandDuration = 0.45f;
 
-    [Header("Damage & Target")]
-    public SelectType TargetSide = SelectType.Enemy;
-    public IDAmount Key = new() { ID = "Attack", Value = 1f };
-    public ActionType ActionType = ActionType.Skill;
-    public DamageType DamageType = DamageType.Direct;
-
+    [Header("Aura Setting (Wave false)")]
+    public float AuraRadius = 3f;
+    public float AuraDuration = 5f;
+    public float TickInterval = 0.5f;
+    public bool FollowOwner = true;
     public override void BindEvents(Ability ability, ActionPhase setupPhase, int setupIndex) {
         if (ability == null) return;
-
-        ability.BindPhase(setupPhase, (ab) =>
-        {
+        ability.BindPhase(setupPhase, (ab) => {
             if (ab.Combo != null && ab.Combo.Current != setupIndex) return;
-            TriggerAoE(ab);
+            if (Wave) TriggerWave(ab);
+            else StartAura(ab);
         }, true);
+
+        if (!Wave)
+        {
+            ability.OnCancel += (ab) => {
+                if (ab.BindObj?.Aura != null) ab.BindObj.Aura.StopAura();
+            };
+        }
     }
-
-    private void TriggerAoE(Ability ab)
-    {
+    private void TriggerWave(Ability ab) {
         Unit owner = ab.Owner;
-        if (owner == null || !owner.IsAlive) return;
-
         S_Obj_Wave wave = ab.BindObj?.Wave;
-        if (wave == null) return;
+        if (owner == null || !owner.IsAlive || wave == null) return;
 
-        // 1. Tentukan titik pusat gelombang
-        Vector2 ownerPos = owner.LoadedUnit != null ? (Vector2)owner.LoadedUnit.transform.position : owner.CurrentPos;
-        Vector2 spawnPos = (OriginType == AimType.Self || ab.Aim == null)
-            ? ownerPos
-            : ab.Aim.GetTargetPos(ownerPos);
-
-        // 2. Terapkan parameter ukuran & durasi gelombang dari config
-        wave.transform.position = spawnPos;
+        wave.gameObject.SetActive(false);
+        wave.transform.position = GetSpawnOrigin(ab, owner);
         wave.StartScale = StartScale;
         wave.MaxScale = MaxScale;
         wave.ExpandDuration = ExpandDuration;
+        wave.TriggerWave(ab);
+    }
+    private void StartAura(Ability ab) {
+        Unit owner = ab.Owner;
+        S_Obj_Wave aura = ab.BindObj?.Aura;
+        if (owner == null || !owner.IsAlive || aura == null) return;
 
-        // 3. Daftarkan callback saat gelombang menyentuh collider
-        wave.OnWaveHit += (other) => {
-            if (other == null) return;
-            if (!other.TryGetComponent<IDamageable>(out var target) || target.IsDead) return;
-
-            // Filter kawan vs lawan
-            bool isTargetPlayerSide = target.IsPlayer;
-            bool wantPlayerSide = (TargetSide == SelectType.Player && owner.IsPlayer) ||
-                                  (TargetSide == SelectType.Enemy && !owner.IsPlayer);
-            if (isTargetPlayerSide != wantPlayerSide) return;
-
-            float statVal = owner.Stats.Get(Key.ID)?.Value ?? 10f;
-            owner.CalcDmg(new Context_Damage {
-                Attacker = owner,
-                Target = target,
-                ActionType = ActionType,
-                HitForm = HitForm.Area,
-                DamageType = DamageType,
-                Element = ab.Data.Element,
-                Source = ab.Data.ID,
-                BaseDamage = statVal * Key.Value
-            });
-        };
-
-        // 4. Jalankan gelombang
-        wave.TriggerWave();
+        aura.gameObject.SetActive(false);
+        Transform followTarget = (FollowOwner && owner.LoadedUnit != null) ? owner.LoadedUnit.transform : null;
+        aura.TriggerAura(ab,GetSpawnOrigin(ab, owner), AuraRadius * 2f, AuraDuration, TickInterval, followTarget, ab.BindObj.transform);
+    }
+    private Vector2 GetSpawnOrigin(Ability ab, Unit owner)
+    {
+        Vector2 ownerPos = owner.LoadedUnit != null ? (Vector2)owner.LoadedUnit.transform.position : owner.CurrentPos;
+        return (OriginType == AimType.Self || ab.Aim == null) ? ownerPos : ab.Aim.GetTargetPos(ownerPos);
     }
 }
 

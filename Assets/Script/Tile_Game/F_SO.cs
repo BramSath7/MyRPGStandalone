@@ -7,6 +7,7 @@ public class FacilityTemplate: ScriptableObject {
     public string FacilityID;
     public string FacilityName;
     public FacilityType Type;
+    public PhenomenonType Req;
     [SpritePreview]
     public Sprite uiIcon;
     public GameObject prefab;

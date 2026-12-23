@@ -40,13 +40,10 @@ MonoBehaviour:
       AllowCancel: 0
     PhaseWithEffect:
     - Phase: 0
-      Effects:
-      - rid: -2
+      Effects: []
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
     - rid: 5314195214936834162
       type: {class: Cost_Item, ns: , asm: Assembly-CSharp}
       data:

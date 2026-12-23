@@ -7,6 +7,7 @@ public class S_Ability_Obj : MonoBehaviour {
     public List<Obj_Hitboxes> Combo = new();
     public Obj_Aim AIM;
     public S_Obj_Wave Wave;
+    public S_Obj_Wave Aura;
     public AudioSource Audio;
     private void Awake() {
         Audio = GetComponent<AudioSource>();

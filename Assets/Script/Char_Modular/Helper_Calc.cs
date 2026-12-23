@@ -147,7 +147,7 @@ public static class S_Helper_Calc {
             case ActionPhase.OnProjHit:
             case ActionPhase.OnAreaHit:
                 ability.OnAttach += (ab) => {
-                    System.Action<Context_Damage> hitListener = (ctx) => {
+                    void hitListener(Context_Damage ctx) {
                         // 1. Pastikan penyerang adalah pemilik Ability ini
                         if (ctx.Attacker != ab.Owner) return;
 
@@ -165,8 +165,8 @@ public static class S_Helper_Calc {
                         if (matchForm) { callback(ab); }
                     };
 
-                    S_Helper_Calc.OnHit += hitListener;
-                    ab.OnDetach += _ => S_Helper_Calc.OnHit -= hitListener;
+                    OnHit += hitListener;
+                    ab.OnDetach += _ => OnHit -= hitListener;
                 };
                 break;
                 //

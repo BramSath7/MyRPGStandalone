@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class Facility_System : MonoBehaviour
 {
@@ -49,8 +50,7 @@ public class Facility_System : MonoBehaviour
             tickTimer = 0f;
         }
     }
-
-    public bool CanOccupyArea(Vector2Int origin, Vector2Int size, FacilityObject ignoreFacility = null) {
+    public bool CanOccupyArea(Vector2Int origin, Vector2Int size, FacilityObject ignoreFacility = null, PhenomenonType requiredPhenomenon = PhenomenonType.None) {
         RectInt bounds = GetCurrentBaseBounds();
 
         for (int x = 0; x < size.x; x++) {
@@ -58,21 +58,53 @@ public class Facility_System : MonoBehaviour
                 Vector2Int checkPos = new Vector2Int(origin.x + x, origin.y + y);
                 if (!bounds.Contains(checkPos))
                     return false;
-                if (slotMap.TryGetValue(checkPos, out BaseSlot slot) && slot.isOccupied) {
+
+                slotMap.TryGetValue(checkPos, out BaseSlot slot);
+
+                if (slot != null && slot.isOccupied) {
                     if (ignoreFacility != null && slot.placedFacility == ignoreFacility)
                         continue;
                     return false;
                 }
+
+                PhenomenonType slotPhenomenon = slot != null ? slot.Req : PhenomenonType.None;
+
+                // 1. Jika fasilitas butuh fenomena khusus (misal: MineralVein), tile wajib punya fenomena itu
+                if (requiredPhenomenon != PhenomenonType.None && slotPhenomenon != requiredPhenomenon)
+                    return false;
+                // 2. Jika fasilitas biasa (None), cegah agar tidak menimpa/menutup node sumber daya
+                if (requiredPhenomenon == PhenomenonType.None && slotPhenomenon != PhenomenonType.None)
+                    return false;
             }
         }
         return true;
+    }
+    public void ScanPhenomenonTilemap(Tilemap phenomenonTilemap) {
+        if (phenomenonTilemap == null) return;
+
+        foreach (Vector3Int pos in phenomenonTilemap.cellBounds.allPositionsWithin) {
+            if (phenomenonTilemap.GetTile(pos) is PhenomenonTile pTile && pTile.phenomenonType != PhenomenonType.None) {
+                EnvironmentNode node = new EnvironmentNode {
+                    Type = pTile.phenomenonType,
+                    ResourceID = pTile.resourceID,
+                    YieldMultiplier = pTile.yieldMultiplier,
+                    RemainingAmount = pTile.defaultAmount
+                };
+                SetEnvironmentNodeAt(new Vector2Int(pos.x, pos.y), node);
+            }
+        }
+    }
+    public void SetEnvironmentNodeAt(Vector2Int gridPos, EnvironmentNode newNode) {
+        if (!slotMap.ContainsKey(gridPos))
+            slotMap[gridPos] = new BaseSlot(gridPos);
+        slotMap[gridPos].node = newNode;
     }
     public FacilityObject PlaceFacility(FacilityTemplate template, Vector3Int cellPos, int rotationZ) {
         if (template == null || template.prefab == null || grid == null) return null;
 
         Vector2Int originKey = new Vector2Int(cellPos.x, cellPos.y);
         Vector2Int rotatedSize = template.GetRotatedSize(rotationZ);
-        if (!CanOccupyArea(originKey, rotatedSize)) return null;
+        if (!CanOccupyArea(originKey, rotatedSize, null, template.Req)) return null;
 
         Vector3 spawnPos = grid.GetCenterWorldPos(cellPos, rotatedSize);
         spawnPos.z = 0f;
@@ -97,7 +129,7 @@ public class Facility_System : MonoBehaviour
         Vector2Int newRotatedSize = newTemplate.GetRotatedSize(targetRotation);
 
         // 1. Validasi dulu apakah area muat (mengabaikan tile milik oldFacility)
-        if (!CanOccupyArea(originKey, newRotatedSize, oldFacility))
+        if (!CanOccupyArea(originKey, newRotatedSize, oldFacility, newTemplate.Req))
             return null;
 
         // 2. Hapus fasilitas lama setelah dipastikan area pengganti valid
@@ -108,8 +140,7 @@ public class Facility_System : MonoBehaviour
         Vector3Int cellPos = new Vector3Int(originKey.x, originKey.y, 0);
         return PlaceFacility(newTemplate, cellPos, targetRotation);
     }
-    public bool MoveFacility(FacilityObject facility, Vector3Int newCellPos, int newRotationZ)
-    {
+    public bool MoveFacility(FacilityObject facility, Vector3Int newCellPos, int newRotationZ) {
         if (facility == null || facility.TemplateData == null || grid == null)
             return false;
 
@@ -117,7 +148,7 @@ public class Facility_System : MonoBehaviour
         Vector2Int newRotatedSize = facility.TemplateData.GetRotatedSize(newRotationZ);
 
         // 1. Cek apakah area baru muat (abaikan tile lama milik facility ini)
-        if (!CanOccupyArea(newOrigin, newRotatedSize, facility))
+        if (!CanOccupyArea(newOrigin, newRotatedSize, facility, facility.TemplateData.Req))
             return false;
 
         // 2. Kosongkan slot lama di slotMap
@@ -170,7 +201,6 @@ public class Facility_System : MonoBehaviour
         Destroy(facility.gameObject);
         return true;
     }
-
     private void OccupyArea(Vector2Int origin, Vector2Int size, FacilityObject facility)
     {
         for (int x = 0; x < size.x; x++)
@@ -184,14 +214,10 @@ public class Facility_System : MonoBehaviour
             }
         }
     }
-
+    //
     public void SetBaseLevel(int newLevel)
-    {
-        currentBaseLevel = Mathf.Max(1, newLevel);
-    }
-
-    public RectInt GetCurrentBaseBounds()
-    {
+        => currentBaseLevel = Mathf.Max(1, newLevel);
+    public RectInt GetCurrentBaseBounds() {
         return G_Helper_Scene.CalculateBaseBounds(
             baseOriginCenter,
             currentBaseLevel,

@@ -2,8 +2,7 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class LockOverrideAbility : EffectConfig
-{
+public class ChainLink : EffectConfig {
     [Tooltip("ID Node asal. Kosongkan atau isi 'ROOT' untuk pembuka kombo.")]
     public string SourceNodeID = "ROOT";
     [Tooltip("ID Node tujuan setelah berhasil masuk ke tahap ini.")]
@@ -63,8 +62,7 @@ public class LockOverrideAbility : EffectConfig
         ability.OnCombatEnd += (_) => CleanupAll();
         ability.OnDetach += (_) => CleanupAll();
 
-        ability.BindPhase(setupPhase, (ab) =>
-        {
+        ability.BindPhase(setupPhase, (ab) => {
             if (ab.Owner?.Chain == null) return;
             if (ab.Combo != null && ab.Combo.Current != setupIndex) return;
 
