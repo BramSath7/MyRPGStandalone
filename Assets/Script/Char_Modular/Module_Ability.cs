@@ -119,3 +119,20 @@ public class PhaseEffect {
 public abstract class EffectConfig {
     public abstract void BindEvents(Ability ability, ActionPhase setupPhase, int setupIndex);
 }
+[System.Serializable]
+public abstract class BuffConfig {
+    public float BaseValue = 0f;
+    public bool ScaleWithSourceStat = false;
+    public string ScaleStatKey = "Attack";
+    public float StatMultiplier = 0f;
+    protected float GetModuleValue(Buff_Inst inst) {
+        float val = BaseValue;
+
+        if (ScaleWithSourceStat && inst.Source != null && !string.IsNullOrEmpty(ScaleStatKey)) {
+            float statVal = inst.Source.Stats.Get(ScaleStatKey)?.Value ?? 0f;
+            val += statVal * StatMultiplier;
+        }
+        return val * Mathf.Max(1, inst.Stack.Current);
+    }
+    public abstract void Bind(Buff_Inst inst);
+}

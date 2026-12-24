@@ -32,7 +32,8 @@ public class Standalone_Manager : MonoBehaviour {
     private void OnDisable() {
         GameNotify.OnCutsceneRequested -= PlayCutscene;
     }
-    public void StartGame(Unit data) {
+    public void StartGame() {
+        var data = new Adventurer();
         Inventory.Clear();
         Inventory.Add("Coin");
         Inventory.Add("Bread", 5); // Otomatis membuat Item_Combat karena Bread adalah D_Item_Combat

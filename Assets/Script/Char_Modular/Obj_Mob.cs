@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class S_Obj_Mob : MonoBehaviour, IDamageable, IHealable, ITargetable {
+public class S_Obj_Mob : MonoBehaviour, IDamageable, IHealable {
     public MobRuntime Runtime = new();
     public Transform LockedTarget;
     public Animator anim;
@@ -252,7 +252,10 @@ public class S_Obj_Mob : MonoBehaviour, IDamageable, IHealable, ITargetable {
         }
         return applied;
     }
-
+    public Context_Heal HandleHeal(Context_Heal applied)
+    {
+        return applied;
+    }
     public float ApplyDamage(float damage) {
         if (IsDead) return 0f;
 
@@ -266,12 +269,12 @@ public class S_Obj_Mob : MonoBehaviour, IDamageable, IHealable, ITargetable {
         }
         return Runtime.Health;
     }
-    public void ApplyHeal(float heal)
+    public float ApplyHeal(float heal)
     {
-        if (IsDead) return;
-
-        Runtime.Health = Mathf.Min(Runtime.Health + heal, Runtime.MaxHealth);
+        if (IsDead) return 0f;
+        Runtime.Health = Mathf.Min(Runtime.Health + heal, Runtime.MaxHealth);;
         Healed?.Invoke(heal);
+        return Runtime.Health;
     }
     public void Despawn()
     {

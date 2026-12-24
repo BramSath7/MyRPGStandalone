@@ -53,7 +53,15 @@ public enum ForceType { Dash, Blink, Knockback, Pull }
 public enum ArmamentCommandType { AttackTarget, MoveToAim, Overcharge, Detonate }
 public enum CharState { Idle, Moving, Died, Casting }
 [System.Flags]
-public enum ControllState { None = 0, Immobilized = 1 << 0, Silenced = 1 << 1, Stunned = Immobilized | Silenced }
+public enum ControllState {
+    None = 0,
+    Immobilized = 1 << 0, // Tidak bisa jalan sendiri (Root)
+    Silenced = 1 << 1, // Tidak bisa pakai skill
+    KnockedBack = 1 << 2, // Sedang terpental/ditarik (dari IForceable)
+    Unstoppable = 1 << 3, // Kebal CC & Kebal Force (Super Armor)
+    Stunned = 1 << 4
+}
+
 public enum ActionPhase {
     OnChannel, OnRelease, OnCancel,
     OnActive, OnActiveInterval, OnActiveEnd,

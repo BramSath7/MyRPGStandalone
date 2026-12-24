@@ -16,6 +16,7 @@ MonoBehaviour:
   ObjectID: 
   Name: Bread
   Description: Memulihkan 20 HP saat dimakan.
+  CastType: 0
   Element: 2
   StackMax: 5
   Cooldown: 3
@@ -39,8 +40,9 @@ MonoBehaviour:
       AutoReleaseOnMax: 0
       AllowCancel: 0
     PhaseWithEffect:
-    - Phase: 0
-      Effects: []
+    - Phase: 1
+      Effects:
+      - rid: 5314195327148359773
   references:
     version: 2
     RefIds:
@@ -50,3 +52,13 @@ MonoBehaviour:
         PayPhase: 1
         ItemID: 
         Amount: 1
+    - rid: 5314195327148359773
+      type: {class: LockHealAlly, ns: , asm: Assembly-CSharp}
+      data:
+        PlayerOrEnemy: 0
+        Units: 2
+        SourceValue:
+          ID: Attack
+          Value: 1
+        TargetMaxHPPercent: 0
+        MaxRadius: 0

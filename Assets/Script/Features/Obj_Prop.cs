@@ -13,6 +13,9 @@ public class Obj_Prop : MonoBehaviour, IHitable {
     private float delayTimer;
     private bool triggered;
     private Data_Item Item;
+    public bool IsPlayer => false;
+    public Vector2 Position => transform.position;
+    public bool IsValid => gameObject.activeSelf;
     public void Awake() {
         anim = GetComponent<Animator>();
         aud = GetComponent<AudioSource>();

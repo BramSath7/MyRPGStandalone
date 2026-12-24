@@ -87,8 +87,6 @@ public class Buff_Inst {
     public float Duration { get; set; } = -1;
     public float Interval { get; set; } = 0f;
     public float Cooldown { get; set; } = 0f;
-    public float BaseValue { get; set; } = 0f;
-    public float StackPercent { get; set; } = 0f;
     public float ProcChance { get; set; } = 100f;
     public int RemovableLevel { get; set; } = 1;
     //
@@ -103,7 +101,6 @@ public class Buff_Inst {
     private float durationTimer;
     private float intervalTimer;
     private float cooldownTimer;
-    private float ScaledValue = 1f;
     //
     public event System.Action<Buff_Inst> OnAdd;
     public event System.Action<Buff_Inst> OnRefresh;
@@ -112,7 +109,6 @@ public class Buff_Inst {
     public event System.Action<Buff_Inst> OnDisable;
     public event System.Action<Buff_Inst> OnRemove;
     //
-    public float Value => Stack.CalculateValue(BaseValue, ScaledValue, StackPercent);
     public Buff_Inst(string id, float duration = -1f, float interval = 0f) {
         ID = id;
         Duration = duration;
@@ -198,7 +194,6 @@ public class Buff_Inst {
             Charge.Consume(chargeCost);
         }
     }
-    public void SetScale(float scale) => ScaledValue = scale;
     public void SetActive(bool active) {
         if (IsActive == active) return;
         IsActive = active;

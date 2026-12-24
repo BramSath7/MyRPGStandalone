@@ -6,15 +6,24 @@ public interface ITargetable {
     Vector2 Position { get; }
     bool IsValid { get; }
 }
-public interface IHitable {
+public interface IHitable: ITargetable {
     void OnHit(int dmg = 1);
 }
 // Object version 
-public interface IDamageable {
-    bool IsPlayer { get; }
+public interface IDamageable: ITargetable {
     bool IsDead { get;  }
     float ApplyDamage(float damage);
     Context_Damage HandleDamage(Context_Damage ctx);
+}
+public interface IHealable: ITargetable {
+    float ApplyHeal(float heal);
+    Context_Heal HandleHeal(Context_Heal ctx);
+}
+public interface IForceable {
+    Vector2 Position { get; }
+    bool CanBeMoved { get; }
+    void ApplyForce(ForceContext ctx);
+    void CancelForce();
 }
 
 public class Context_Damage {
@@ -44,9 +53,13 @@ public class Context_Damage {
     public float RawDamage => BaseDamage * ElementalMulti * BonusMulti * (CritCheck ? CritMulti : 1.5f) * FinalMulti;
     public float FinalDmg = 0f;
 }
-public interface IHealable {
-    bool IsPlayer { get; }
-    void ApplyHeal(float heal);
+public class Context_Heal {
+    public Unit Healer;
+    public IHealable Target;
+    public float BaseAmount;
+    public float FinalAmount;
+    public bool IsCrit;
+    public bool AllowOverHeal;
 }
 public interface IBuffable {
     bool IsPlayer { get; }
@@ -59,12 +72,6 @@ public class Context_Dash {
     public AnimationCurve Curve;
     public bool UpdateFacing = true;
     public LayerMask StopMask;
-}
-public interface IForceable
-{
-    Vector2 Position { get; }
-    void ApplyForce(ForceContext ctx);
-    void CancelForce();
 }
 [Serializable]
 public class ForceContext {

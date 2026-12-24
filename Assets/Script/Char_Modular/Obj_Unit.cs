@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
-public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForceable {
+public class Object_Character : MonoBehaviour, IDamageable, IHealable, IForceable {
     public Unit Runtime;
     public Rigidbody2D rb;
     public Animator animBody;
@@ -10,9 +11,8 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
     public Vector2 InputDir;
     public Vector2 Position => transform.position;
     bool ITargetable.IsValid => gameObject.activeSelf;
-    bool IDamageable.IsPlayer => Runtime?.IsPlayer ?? false;
-    bool IDamageable.IsDead => !Runtime.IsAlive;
-    public bool IsPlayer => Runtime?.IsPlayer ?? false;
+    bool IForceable.CanBeMoved => Runtime.Status.CanBeForced();
+        public bool IsPlayer => Runtime?.IsPlayer ?? false;
     public bool IsDead => !Runtime.IsAlive; 
     public float Udt { get; set; }
     public float Fixed {  get; set; }
@@ -23,7 +23,6 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
     private bool _isForced => _activeForce != null;
     //
     private AnimatorOverrideController _overrideController;
-    private List<KeyValuePair<AnimationClip, AnimationClip>> Override;
     //
     public List<AbilityObj> abilityObjs;
     public Dictionary<string, AbilityObj> colliderMap = new();
@@ -177,6 +176,10 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
         if (IsDead || damage <= 0f) return 0f;
         return Runtime.Stats.Get<GamePoint>("Health").Decay(damage);
     }
+    public float ApplyHeal(float heal) {
+        if (IsDead || heal <= 0f) return 0f;
+        return Runtime.Stats.Get<GamePoint>("Health").Regen(heal);
+    }
     public Context_Damage HandleDamage(Context_Damage applied) {
         if (IsDead || applied == null || applied.BaseDamage <= 0f)
             return applied;
@@ -223,6 +226,19 @@ public class Object_Character : MonoBehaviour, ITargetable, IDamageable, IForcea
                 Runtime.UnitDied();
             }
         }
+        return applied;
+    }
+    public Context_Heal HandleHeal(Context_Heal applied) {
+        float modifiedHeal = applied.BaseAmount * Runtime.Stats.Get<GamePoint>("HealReceived")?.Value ?? 1f;
+        applied.FinalAmount = Mathf.Max(0f, modifiedHeal);
+        var hp = Runtime.Stats.Get<GamePoint>("Health");
+        float misingHP = hp.Missing;
+        float actualHealed = Mathf.Min(applied.FinalAmount, misingHP);
+        float overheal = applied.FinalAmount - actualHealed;
+        if (overheal > 0f && applied.AllowOverHeal) {
+            //
+        }
+
         return applied;
     }
     public void ApplyBuff(Buff_Inst eff) => Runtime.HandleBuff(eff);

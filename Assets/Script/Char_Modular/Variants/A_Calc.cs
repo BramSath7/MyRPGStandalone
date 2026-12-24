@@ -5,7 +5,7 @@ using UnityEngine;
 public class LockDamageMob : EffectConfig {
     public SelectType Type = SelectType.Enemy;   // Player | Enemy
     public SelectGroup Group = SelectGroup.All;  // Self | Other | All
-    public IDAmount Key = new() { ID = "Attack", Value = 1f };
+    public IDAmount SourceValue = new() { ID = "Attack", Value = 1f };
 
     [Header("Klasifikasi Damage")]
     public ActionType ActionType = ActionType.Skill;
@@ -34,7 +34,7 @@ public class LockDamageMob : EffectConfig {
         var targets = owner.GetDamageableTargets(Type, Group);
         if (targets.Count == 0) return;
 
-        float statVal = owner.Stats.Get(Key.ID)?.Value ?? 10f;
+        float statVal = owner.Stats.Get(SourceValue.ID)?.Value ?? 10f;
         Vector2 origin = owner.LoadedUnit != null ? (Vector2)owner.LoadedUnit.transform.position : owner.CurrentPos;
         float radiusSqr = MaxRadius * MaxRadius;
 
@@ -57,7 +57,7 @@ public class LockDamageMob : EffectConfig {
                 DamageType = DamageType,
                 Element = ability.Data.Element,
                 Source = ability.Data.ID,
-                BaseDamage = statVal * Key.Value
+                BaseDamage = statVal * SourceValue.Value
             });
         }
     }
@@ -66,7 +66,7 @@ public class LockDamageMob : EffectConfig {
 public class LockHealAlly : EffectConfig {
     public SelectType PlayerOrEnemy = SelectType.Player;
     public SelectGroup Units = SelectGroup.All;
-    public IDAmount Key = new() { ID = "Attack", Value = 1f };
+    public IDAmount SourceValue = new() { ID = "Attack", Value = 1f };
 
     [Header("Opsi Heal")]
     [Tooltip("Tambahan heal berdasarkan persen Max Health target (misal 0.1 = 10% Max HP)")]
@@ -91,8 +91,8 @@ public class LockHealAlly : EffectConfig {
         var targets = owner.GetDamageableTargets(PlayerOrEnemy, Units);
         if (targets.Count == 0) return;
 
-        float statVal = owner.Stats.Get(Key.ID)?.Value ?? 0f;
-        float baseHeal = statVal * Key.Value;
+        float statVal = owner.Stats.Get(SourceValue.ID)?.Value ?? 0f;
+        float baseHeal = statVal * SourceValue.Value;
 
         Vector2 origin = owner.LoadedUnit != null ? (Vector2)owner.LoadedUnit.transform.position : owner.CurrentPos;
         float radiusSqr = MaxRadius * MaxRadius;

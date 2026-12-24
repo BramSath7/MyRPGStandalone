@@ -15,6 +15,9 @@ public class S_Obj_Armanent : MonoBehaviour, IDamageable
     private bool isPlayer;
     public bool IsPlayer => isPlayer;
     public bool IsDead => Health == null || Health.IsEmpty;
+    public Vector2 Position => transform.position;
+    public bool IsValid => gameObject.activeSelf;
+    
     public bool IsCharged { get; private set; }
 
     public GameObject ProjPrefab;
