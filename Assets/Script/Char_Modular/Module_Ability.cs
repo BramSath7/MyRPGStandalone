@@ -75,7 +75,6 @@ public class C_A_Data : ScriptableObject, ICatalog {
         // AIM
         ab.Aim.MinRange = currentStep.Aim.MinRange;
         ab.Aim.MaxRange = currentStep.Aim.MaxRange;
-        ab.Aim.Handle = ab.BindObj.AIM;
         // Charge
         ab.Channel.Enabled = currentStep.Charge.CanCharge;
         ab.Channel.MaxLevel = currentStep.Charge.LevelCharge;

@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aa10027359ea3a4f9c254df12e086fa, type: 3}
   m_Name: 001_Slash
   m_EditorClassIdentifier: Assembly-CSharp::C_A_Data
-  ID: Slash
+  ID: 001_Slash
   ObjectID: 
-  Name: 
-  Description: 
+  Name: Slash
+  Description: Tebasan
   CastType: 0
   Element: 0
   StackMax: 1

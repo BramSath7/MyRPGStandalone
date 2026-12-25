@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public static class G_Helper_Scene {
     // Asumsi default sprite menghadap ke Atas (0, 1). Ubah ke Vector2Int.right jika sprite default menghadap ke Kanan.
     public static Vector2Int GetOutputDirection(this int rotationZ)
@@ -41,4 +40,18 @@ public static class G_Helper_Scene {
         world.z = 0f;
         return grid.WorldToCell(world);
     }
+
+    public static Vector2 GetRandomPositionInField(this Transform roam, Transform callback, Vector2 fieldSize)
+    {
+        Transform centerTransform = (roam != null) ? roam : callback;
+        Vector2 center = centerTransform != null ? (Vector2)centerTransform.position : Vector2.zero;
+        Vector2 half = fieldSize * 0.5f;
+
+        return new Vector2(
+            Random.Range(center.x - half.x, center.x + half.x),
+            Random.Range(center.y - half.y, center.y + half.y)
+        );
+    }
+
+
 }

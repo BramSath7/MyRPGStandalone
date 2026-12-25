@@ -108,6 +108,47 @@ public class Unit_Ability {
             if (activeSlot[i] != null) yield return activeSlot[i];
         }
     }
+    public List<Ability> GetAllAbilities(bool includePassiveDict = true) {
+        List<Ability> result = new();
+
+        void AddUnique(Ability ability)
+        {
+            if (ability != null && ability.Data != null && !string.IsNullOrEmpty(ability.Data.ID) && !result.Contains(ability))
+            {
+                result.Add(ability);
+            }
+        }
+
+        // 1. Slot utama (otomatis memakai Override jika aktif)
+        AddUnique(CurrentBasic);
+        AddUnique(CurrentSkill);
+        AddUnique(CurrentSpell);
+        AddUnique(CurrentUltimate);
+
+        // 2. Slot tambahan aktif (activeSlot)
+        if (activeSlot != null)
+        {
+            foreach (var ability in activeSlot)
+            {
+                AddUnique(ability);
+            }
+        }
+
+        // 3. Ability tambahan/pasif dari dictionary (misal dari Module, Buff, atau Trait)
+        if (includePassiveDict && abilities != null)
+        {
+            foreach (var list in abilities.Values)
+            {
+                if (list == null) continue;
+                foreach (var ability in list)
+                {
+                    AddUnique(ability);
+                }
+            }
+        }
+
+        return result;
+    }
 
     // Dipanggil oleh Unit_Module saat OnUnequip
     public void RemoveAllAbilitiesFromSource(object source) {
@@ -122,6 +163,26 @@ public class Unit_Ability {
         abilities.Remove(source);
         OnChanged?.Invoke();
     }
+    //
+    public bool IsInActiveSlot(Ability ability)
+        => activeSlot != null && ability != null && activeSlot.Contains(ability);
+    public bool CanEquipToActiveSlot(Ability ability) {
+        if (ability == null || ability.Data == null || string.IsNullOrEmpty(ability.Data.ID)) return false;
+
+        // Tidak bisa memasukkan slot bawaan (Basic, Skill, Spell, Ultimate)
+        if (ability == Basic || ability == Skill || ability == Spell || ability == Ultimate ||
+            ability == OverrideBasic || ability == OverrideSkill || ability == OverrideSpell || ability == OverrideUltimate)
+        {
+            return false;
+        }
+
+        // Opsional: abaikan jika tipe ability adalah Passive
+        if (ability.Data.CastType == ActionType.Passive) {
+            return false;
+        }
+
+        return true;
+    }
     public void SetActive(Ability ability) {
         if (ability == null || activeSlot.Contains(ability)) return;
         if (activeSlot.Count >= MaxActiveSlots) return;
@@ -134,6 +195,15 @@ public class Unit_Ability {
         if (ability != null && activeSlot.Remove(ability)) {
             ability.Detach();
             OnChanged?.Invoke();
+        }
+    }
+    public void ToggleActiveSlot(Ability ability) {
+        if (IsInActiveSlot(ability)) {
+            RemoveFromActiveSlot(ability);
+        }
+        else if (CanEquipToActiveSlot(ability))
+        {
+            SetActive(ability);
         }
     }
     //
@@ -206,5 +276,5 @@ public class Unit_Ability {
             ab?.CombatEnd();
         }
     }
-
+    public void NotifyChanged() => OnChanged?.Invoke();
 }

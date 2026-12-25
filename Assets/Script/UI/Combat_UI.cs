@@ -55,7 +55,10 @@ public class Combat_UI : MonoBehaviour
         SetupButton(ref BtnQuest, "BtnQuest", () => GameNotify.OpenUI("Quest"));
         SetupButton(ref BtnFacility, "BtnFacility", () => GameNotify.OpenUI("Facility"));
         SetupButton(ref BtnStat, "BtnStat", () => {
-            if (runtime != null) UI_Stats.Instance?.Toggle(runtime);
+            if (runtime != null) { 
+                UI_Stats.Instance?.Toggle(runtime);
+                Pnl_Info_Ability.instance?.Toggle(runtime);
+            }
         });
     }
 

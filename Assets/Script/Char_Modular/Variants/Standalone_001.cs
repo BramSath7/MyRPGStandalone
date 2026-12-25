@@ -29,6 +29,8 @@ public class Adventurer : Unit {
         Abilities.Spell.Attach(this);
         Abilities.Ultimate = new Ability { };
         Abilities.Ultimate.Attach(this);
+        Abilities.AddAbility("001_Slash", "Database");
+        Abilities.NotifyChanged();
     }
     // After Object Loaded or in combat
     public override void OnCombatStart() {

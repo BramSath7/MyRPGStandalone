@@ -113,7 +113,7 @@ public class GameSpawner : MonoBehaviour
         if (pool == null) return;
 
         // Tentukan posisi spawn acak di dalam area field
-        Vector2 spawnPos = GetRandomPositionInField();
+        Vector2 spawnPos = Config.roamZone.GetRandomPositionInField(field,fieldSize);
         S_Obj_Mob mob = pool.Get(spawnPos, Quaternion.identity);
 
         // Ambil data dasar mob dari GameCatalog (jika ada ScriptableObject MobData)
@@ -157,18 +157,6 @@ public class GameSpawner : MonoBehaviour
             Config.CurrentWave++;
             Invoke(nameof(StartNextWave), delayBetweenWaves);
         }
-    }
-
-    private Vector2 GetRandomPositionInField()
-    {
-        Transform centerTransform = (Config.roamZone != null) ? Config.roamZone : field;
-        Vector2 center = centerTransform != null ? (Vector2)centerTransform.position : Vector2.zero;
-        Vector2 half = fieldSize * 0.5f;
-
-        return new Vector2(
-            Random.Range(center.x - half.x, center.x + half.x),
-            Random.Range(center.y - half.y, center.y + half.y)
-        );
     }
 
     // Visualisasi kotak zona roam & spawn di Unity Scene View

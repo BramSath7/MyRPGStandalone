@@ -220,6 +220,7 @@ public class S_Obj_Mob : MonoBehaviour, IDamageable, IHealable {
 
         TriggerDeath();
         Death?.Invoke();
+        Runtime.EnemyKilled();
     }
     // --- Animator Helpers ---
     protected virtual void SetMove(bool value) => anim?.SetBool("Move", value);
