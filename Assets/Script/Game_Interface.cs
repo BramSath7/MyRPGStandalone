@@ -25,7 +25,10 @@ public interface IForceable {
     void ApplyForce(ForceContext ctx);
     void CancelForce();
 }
-
+public interface IBuffable {
+    bool IsPlayer { get; }
+    void ApplyBuff(Buff_Inst inst);
+}
 public class Context_Damage {
     public Unit Attacker;
     public IDamageable Target;
@@ -61,19 +64,6 @@ public class Context_Heal {
     public bool IsCrit;
     public bool AllowOverHeal;
 }
-public interface IBuffable {
-    bool IsPlayer { get; }
-    void ApplyBuff(Buff_Inst inst);
-}
-public class Context_Dash {
-    public Unit Source;
-    public Vector2 TargetPos;
-    public float Duration = 0.15f;
-    public AnimationCurve Curve;
-    public bool UpdateFacing = true;
-    public LayerMask StopMask;
-}
-[Serializable]
 public class ForceContext {
     public Unit Source;
     public IForceable Target;
@@ -85,19 +75,18 @@ public class ForceContext {
     public bool UpdateFacing = true;
     public LayerMask StopMask;
 }
-public class ContextWave {
-    public Ability source;
-    public IDamageable target;
-    public Vector2 HitPosition;
-    public Vector2 WaveOrigin;
-    public bool IsAura;
-}
 //
 public interface IPoolBucket {
     void ReleaseAll();
     void Clear();
 }
-//
 public interface ICatalog {
     string ID { get; }
+}
+//
+public enum ActionPhase {
+    OnChannel, OnRelease, OnCancel,
+    OnActive, OnActiveInterval, OnActiveEnd,
+    OnMeleeHit, OnProjHit, OnAreaHit, OnKill,
+    OnCombo, OnAttacked
 }

@@ -8,15 +8,16 @@ public class S_Ability_Obj : MonoBehaviour {
     public Obj_Aim AIM;
     public S_Obj_Wave Wave;
     public S_Obj_Wave Aura;
+    [Header("Comp")]
     public AudioSource Audio;
-    private Animator _rootAnim;
+    public Animator anim;
     private void Awake() {
         Audio = GetComponent<AudioSource>();
-        _rootAnim = GetComponent<Animator>();
+        anim = GetComponent<Animator>();
     }
     public void Bind(Ability ability) {
         Loaded = ability;
-        AIM.Binding(ability.Owner);
+        AIM?.Binding(ability.Owner);
     }
     public void PlaySFX(AudioClip clip, float volume = 1f) {
         if (Audio != null && clip != null) {

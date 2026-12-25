@@ -51,17 +51,18 @@ public class Unit_Ability {
     }
     // Dipanggil oleh Unit_Module saat OnEquip
     public Ability AddAbility(string abilityID, object source, bool autoEquipToSlot = true) {
-        // 1. Ambil template/instance baru dari Catalog milikmu
         Ability newAbility = AbilityCatalog.Instance.Get(abilityID, Owner);
         if (newAbility == null) return null;
-        // 2. Masukkan ke tampungan berdasarkan source (modul)
+        if (newAbility.Owner == null) {
+            newAbility.Attach(Owner);
+        }
         if (!abilities.ContainsKey(source)) {
             abilities[source] = new List<Ability>();
         }
         abilities[source].Add(newAbility);
 
         // 3. Opsional: langsung pasang ke activeSlot jika masih kosong
-        if (autoEquipToSlot && activeSlot.Count < MaxActiveSlots) {
+        if (autoEquipToSlot &&CanEquipToActiveSlot(newAbility) && activeSlot.Count < MaxActiveSlots) {
             SetActive(newAbility);
         } else {
             OnChanged?.Invoke();
@@ -166,6 +167,11 @@ public class Unit_Ability {
     //
     public bool IsInActiveSlot(Ability ability)
         => activeSlot != null && ability != null && activeSlot.Contains(ability);
+    public bool IsMainSlot(Ability ability) {
+        if (ability == null) return false;
+        return ability == CurrentBasic || ability == CurrentSkill ||
+            ability == CurrentSpell || ability == CurrentUltimate;
+    }
     public bool CanEquipToActiveSlot(Ability ability) {
         if (ability == null || ability.Data == null || string.IsNullOrEmpty(ability.Data.ID)) return false;
 
@@ -188,7 +194,7 @@ public class Unit_Ability {
         if (activeSlot.Count >= MaxActiveSlots) return;
 
         activeSlot.Add(ability);
-        ability.Attach(Owner);
+        if (ability.Owner== null) { ability.Attach(Owner); }
         OnChanged?.Invoke();
     }
     public void RemoveFromActiveSlot(Ability ability) {
@@ -205,6 +211,12 @@ public class Unit_Ability {
         {
             SetActive(ability);
         }
+    }
+    public void ToggleExtraSlot(Ability ability)
+    {
+        if (ability == null || IsMainSlot(ability)) return;
+        if (IsInActiveSlot(ability)) { RemoveFromActiveSlot(ability); }
+        else { if (activeSlot.Count < MaxActiveSlots) SetActive(ability); }
     }
     //
     public void ClearAll() {

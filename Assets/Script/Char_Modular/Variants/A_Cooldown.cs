@@ -37,8 +37,8 @@ public class CooldownConfig : EffectConfig {
                 Execute(ability);
             };
 
-            S_Helper_Calc.OnHit += onHit;
-            ability.OnDetach += (_) => S_Helper_Calc.OnHit -= onHit;
+            S_Helper_Events.OnHit += onHit;
+            ability.OnDetach += (_) => S_Helper_Events.OnHit -= onHit;
             return;
         }
 
@@ -52,8 +52,8 @@ public class CooldownConfig : EffectConfig {
                 Execute(ability);
             };
 
-            S_Helper_Calc.OnKill += onKill;
-            ability.OnDetach += (_) => S_Helper_Calc.OnKill -= onKill;
+            S_Helper_Events.OnKill += onKill;
+            ability.OnDetach += (_) => S_Helper_Events.OnKill -= onKill;
             return;
         }
 

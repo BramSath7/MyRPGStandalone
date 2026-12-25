@@ -34,8 +34,8 @@ public class CharControll : EffectConfig
                 ApplyToTarget(ability.Owner, ctx.Target);
             };
 
-            S_Helper_Calc.OnHit += onHit;
-            ability.OnDetach += (_) => S_Helper_Calc.OnHit -= onHit;
+            S_Helper_Events.OnHit += onHit;
+            ability.OnDetach += (_) => S_Helper_Events.OnHit -= onHit;
             return;
         }
 

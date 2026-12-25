@@ -62,12 +62,6 @@ public enum ControllState {
     Stunned = 1 << 4
 }
 
-public enum ActionPhase {
-    OnChannel, OnRelease, OnCancel,
-    OnActive, OnActiveInterval, OnActiveEnd,
-    OnMeleeHit, OnProjHit, OnAreaHit, OnKill,
-    OnCombo, OnAttacked
-}
 public enum BuffType {
     BoostStat, Shield, Block, Invulnerable,  
     DoT, HoT,

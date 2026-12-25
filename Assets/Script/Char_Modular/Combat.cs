@@ -85,22 +85,4 @@ public static class NotifyCombat {
     public static void NPCDied(string npc) => OnNPCDied?.Invoke(npc);
     public static void PropHit(this Obj_Prop prop, string id, int value)
         => OnPropHit?.Invoke(id, value);
-
-    //
-    // Before Dmg 
-    // After Hit
-    // Take Damaged 
-    // Crit Hit
-    // OnDodge 
-    // OnParry 
-    // OnBlock 
-    // OnHeal - OnOverHeal
-    //
-    // OnBuff Added, Removed
-    // OnCC Applied 
-    //
-    // Ability : Cast, Release 
-    // Resources : Spent, Full 
-    //
-    // OnWaveStart 
 }

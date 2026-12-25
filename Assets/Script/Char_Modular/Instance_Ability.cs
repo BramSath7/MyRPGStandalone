@@ -7,7 +7,7 @@ public class Ability {
     public C_A_Data SO;
     [System.NonSerialized] public Unit Owner;
     [System.NonSerialized] public object CustomRef;
-    public S_Ability_Obj BindObj = null;
+    public S_Ability_Obj BindObj;
     //
     public Level level = new();
     public Ability_Data Data = new();
@@ -30,7 +30,6 @@ public class Ability {
         (Owner == null || Owner.Status.CanAct()) && 
         CheckConditions() && CanPayCosts();
     public Vector2 AIMDir => Aim.GetDirection(Owner.CurrentDir);
-    public float CastProgress => Data.CastTime > 0f ? 1f - (Runtime.CastTimer / Data.CastTime) : 1f;
     public Ability_Phase CurrentPhase {
         get {
             if (Data.Phases.Count == 0) return null;
@@ -59,20 +58,24 @@ public class Ability {
     //
     public void Attach(Unit owner) {
         Owner = owner;
-        Owner.OnStart += CombatStart;
-        Owner.OnEnd += CombatEnd;
-        //
-        if (SO != null && !string.IsNullOrEmpty(SO.ObjectID)) {
-            var prefab = GameCatalog.Instance.GetAsset<S_Ability_Obj>(SO.ObjectID);
-            if (prefab != null) {
-                Transform parent = Owner.LoadedUnit != null ? Owner.LoadedUnit.transform : null;
-                BindObj = UnityEngine.Object.Instantiate(prefab, parent);
+        var goPrefab = GameCatalog.Instance.GetAsset<GameObject>("Ability_Obj_001");
+        if (goPrefab != null) {
+            Transform parent = Owner.LoadedUnit != null ? Owner.LoadedUnit.transform : null;
+            var goInstance = UnityEngine.Object.Instantiate(goPrefab, parent);
+
+            // Cek di root dulu, jika tidak ada cek di child
+            BindObj = goInstance.GetComponent<S_Ability_Obj>()
+                   ?? goInstance.GetComponentInChildren<S_Ability_Obj>(true);
+
+            if (BindObj != null) {
                 BindObj.Bind(this);
             }
         }
         //
         OnAttach?.Invoke(this);
         if (Owner.InCombat) CombatStart();
+        Owner.OnStart += CombatStart;
+        Owner.OnEnd += CombatEnd;
     }
     public void Detach() {
         if (Owner == null) return;
@@ -261,4 +264,5 @@ public class Ability {
         Aim.End();
         OnCancel?.Invoke(this);
     }
+    //
 }

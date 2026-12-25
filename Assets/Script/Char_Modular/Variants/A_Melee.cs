@@ -2,34 +2,59 @@
 using UnityEngine;
 
 [System.Serializable]
-public class HitboxMeele : EffectConfig
-{
-    public override void BindEvents(Ability ability, ActionPhase phase, int comboIndex)
-    {
-        ability.OnAttach += (a) => {
-
-        };
+public class MeeleDamage : EffectConfig {
+    public IDAmount StatScale;
+    public override void BindEvents(Ability ability, ActionPhase phase, int comboIndex) {
         ability.OnCombatStart += (a) => {
-            foreach (var combo in a.BindObj.Combo)
-            {
+            foreach (var combo in a.BindObj.Combo) {
                 BindCombo(combo, ability);
             }
         };
     }
-    private void BindCombo(Obj_Hitboxes combo, Ability ability)
-    {
-        foreach (var hb in combo.Hitboxes)
-        {
+    private void BindCombo(Obj_Hitboxes combo, Ability ability) {
+        foreach (var hb in combo.Hitboxes) {
             hb.OnHit += (col) => {
-                if (col.TryGetEnemy(ability.Owner, out var enemy))
-                {
-                    var ctx = new Context_Damage
-                    {
+                if (col.TryGetEnemy(ability.Owner, out var enemy)) {
+                    var ownerStats = ability.Owner.Stats;
+
+                    // 1. Ambil atribut dasar & roll Crit
+                    float critRate = ownerStats.Get("CritRate")?.Value ?? 0.05f;
+                    bool isCrit = UnityEngine.Random.value <= critRate;
+
+                    var hitType = HitForm.Melee;
+                    var element = ability.Data.Element;
+                    var damageType = DamageType.Direct;
+                    var actionType = ability.Data.CastType;
+
+                    // 2. Hitung BonusMulti secara aditif (dimulai dari 1f / 100%, fallback 0f)
+                    float bonus = 1f;
+                    bonus += (ownerStats.Get(hitType.ToString())?.Value ?? 1f) - 1f;
+                    bonus += (ownerStats.Get(damageType.ToString())?.Value ?? 1f) - 1f;
+                    bonus += (ownerStats.Get(actionType.ToString())?.Value ?? 1f) - 1f;
+
+                    // 3. Hitung BaseDamage dengan aman
+                    float statVal = ownerStats.Get(StatScale.ID)?.Value ?? 0f;
+                    float baseDmg = statVal * StatScale.Value;
+
+                    var ctx = new Context_Damage {
                         Attacker = ability.Owner,
                         Target = enemy,
-                        BaseDamage = ability.Owner.Stats.Get("Attack").Value * 1f
+
+                        ActionType = actionType,
+                        HitForm = hitType,
+                        DamageType = damageType,
+                        Element = element,
+                        Source = ability.Data.ID, 
+
+                        BaseDamage = baseDmg,
+                        ElementalMulti = 1f + (ownerStats.Get(element.ToString())?.Value ?? 0f), // Jika stat elemen juga additive (misal +0.3f)
+                        BonusMulti = bonus,
+                        CritCheck = isCrit,
+                        CritMulti = ownerStats.Get("CritDamage")?.Value ?? 1.5f,
+                        FinalMulti = ownerStats.Get("FinalDamage")?.Value ?? 1f
                     };
-                    ability.Owner.CalcDmg(ctx);
+
+                    ctx.Attacker.CalcDmg(ctx);
                 }
             };
         }
@@ -55,14 +80,14 @@ public class CharCounter : EffectConfig
 
         System.Action<Context_Damage> handler = (ctx) => TryCounter(ability, ctx, setupIndex);
         if (Mode == CounterTriggerMode.OnBlockedOrParry || Mode == CounterTriggerMode.Both)
-            S_Helper_Calc.OnBlocked += handler;
+            S_Helper_Events.OnBlocked += handler;
         if (Mode == CounterTriggerMode.OnDamaged || Mode == CounterTriggerMode.Both)
-            S_Helper_Calc.OnAttacked += handler;
+            S_Helper_Events.OnAttacked += handler;
 
         // Wajib unbind dari static event saat Ability dilepas agar tidak memory leak
         ability.OnDetach += (_) => {
-            S_Helper_Calc.OnBlocked -= handler;
-            S_Helper_Calc.OnAttacked -= handler;
+            S_Helper_Events.OnBlocked -= handler;
+            S_Helper_Events.OnAttacked -= handler;
         };
     }
 

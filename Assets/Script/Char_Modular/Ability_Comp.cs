@@ -9,6 +9,7 @@ public class Ability_Data {
     public string Name;
     [TextArea]
     public string Desc = "TestDesc";
+    public Sprite Icon;
     public ActionType CastType;
     public ElementType Element;
     [Header("Timing")]
@@ -44,8 +45,6 @@ public abstract class Ability_Cost {
 }
 [System.Serializable]
 public class Ability_Phase {
-    public string Animation;
-    public float Scale;
     public Sprite Icon;
     public List<Hitbox_Ability> Hitboxes = new();
 }

@@ -19,7 +19,6 @@ public class Adventurer : Unit {
         Abilities.Skill = new Ability {
             Data = new Ability_Data { Name = "ChargeSlash", },
             Channel = new Ability_Channel { MaxLevel = 3, MaxTime = 3f, },
-            Aim = new Ability_Aim { MaxRange = 10f },
             Stock = new GameStock { Max = 1, RechargeTime = 5f }
         };
         Abilities.Skill.Attach(this);
@@ -39,14 +38,10 @@ public class Adventurer : Unit {
 
         Abilities.Basic.Data.Phases = new List<Ability_Phase>() {
             new Ability_Phase {
-                Animation = "Basic",
-                Scale = 1f,
                 Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_1"),
                 Hitboxes = LoadedUnit.abilityObjs[0].Combo[0].Hitboxes
             },
             new Ability_Phase {
-                Animation = "Basic",
-                Scale = 1.2f,
                 Icon = GameCatalog.Instance.GetAsset<Sprite>("Combo_2"),
                 Hitboxes = LoadedUnit.abilityObjs[0].Combo[1].Hitboxes
             }
@@ -59,8 +54,7 @@ public class Adventurer : Unit {
         //
         Abilities.Skill.Data.Phases = new List<Ability_Phase>() {
             new Ability_Phase(){
-                Animation = "",
-                Scale = 1f
+                
             }
         };
         Abilities.Skill.Channel.OnLevelChanged += SkillCharge;
@@ -71,6 +65,7 @@ public class Adventurer : Unit {
         GameObject prefab = GameCatalog.Instance.GetPrefab("Obj_Proj");
         spellPool = Game_Pool.Instance?.GetPool<Ability_Proj>(prefab);
         Abilities.InitBaseAbilities();
+        //Abilities.NotifyChanged();
         //
         base.OnCombatStart();
     }
@@ -116,51 +111,4 @@ public class Adventurer : Unit {
         Abilities.Basic.Combo.SetForced(2);
     }
     //
-    private void SpellRelease(Ability a) {
-        // play anim
-
-        // Linear Proj 
-        var proj = spellPool.Get(CurrentPos, Quaternion.identity);
-        proj.OnHit += SpellHit;
-        proj.OnRelease = spellPool.Release;
-        proj.Init(a.Aim.Handle.LockedPos, a.Aim.Handle.LockedDir, 5);
-        // Orbit
-        int projCount = 3;
-        float angleStep = 360f / projCount;
-        for (int i = 0; i < projCount; i++) {
-            var orbit = spellPool.Get(CurrentPos, Quaternion.identity);
-            orbit.OnHit += SpellHit;
-            orbit.OnRelease = spellPool.Release;
-            // lockedTarget (aim) / this.locked 
-            // lockedPos (aim)
-            orbit.InitOrbit((ITargetable)this.LoadedUnit, CurrentPos, 2.5f, 180f, i * angleStep, false, 0.5f);
-        }
-    }
-    private void SpellHit(Collider2D other) {
-
-    }
-    private void SpellCasting(Ability a) {
-        // facedir 
-    }
-    private void SpellActive(Ability a) {
-        // facedir 
-        // BeamEffect.spawn("", transform.pos)
-        // BeamEffect.transform.pos = transform.pos
-    }
-    private void BeamEnd(Ability a) {
-        // beameffect.destroy
-    }
-    //
-    private void UltimateRelease()
-    {
-        // playanim
-    }
-    private void UltimateActive()
-    {
-
-    }
-    private void UltimateEnd()
-    {
-
-    }
 }

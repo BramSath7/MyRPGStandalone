@@ -77,8 +77,8 @@ public class AdditionalDamage: BuffConfig {
                 }
             }
         }
-        inst.OnAdd += (_) => S_Helper_Calc.OnHit += OnHitListener;
-        inst.OnRemove += (_) => S_Helper_Calc.OnHit -= OnHitListener;
+        inst.OnAdd += (_) => S_Helper_Events.OnHit += OnHitListener;
+        inst.OnRemove += (_) => S_Helper_Events.OnHit -= OnHitListener;
     }
 }
 // Modul Reflect (Mendengarkan OnHit atau OnAttacked saat Owner menjadi Target)
@@ -94,8 +94,8 @@ public class ReflectDamage : BuffConfig
             inst.Owner.ReflectDamagePercent(ctx, GetModuleValue(inst) * RateMultiplier);
         };
 
-        inst.OnAdd += (_) => S_Helper_Calc.OnHit += onDamagedListener;
-        inst.OnRemove += (_) => S_Helper_Calc.OnHit -= onDamagedListener;
+        inst.OnAdd += (_) => S_Helper_Events.OnHit += onDamagedListener;
+        inst.OnRemove += (_) => S_Helper_Events.OnHit -= onDamagedListener;
     }
 }
 
@@ -110,7 +110,7 @@ public class VampDamage : BuffConfig {
             inst.Owner.SpellVamp(ctx, GetModuleValue(inst) * RateMultiplier);
         };
 
-        inst.OnAdd += (_) => S_Helper_Calc.OnHit += onHitListener;
-        inst.OnRemove += (_) => S_Helper_Calc.OnHit -= onHitListener;
+        inst.OnAdd += (_) => S_Helper_Events.OnHit += onHitListener;
+        inst.OnRemove += (_) => S_Helper_Events.OnHit -= onHitListener;
     }
 }

@@ -6061,7 +6061,7 @@ GameObject:
   - component: {fileID: 3186164158599306456}
   - component: {fileID: 4533047787870065958}
   m_Layer: 5
-  m_Name: BtnItem_1
+  m_Name: BtnExtra_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6148,6 +6148,7 @@ MonoBehaviour:
       ID: 
       Name: 
       Desc: TestDesc
+      Icon: {fileID: 0}
       CastType: 0
       Element: 0
       CastTime: 0
@@ -9460,6 +9461,7 @@ MonoBehaviour:
       ID: 
       Name: 
       Desc: TestDesc
+      Icon: {fileID: 0}
       CastType: 0
       Element: 0
       CastTime: 0
@@ -9688,6 +9690,7 @@ MonoBehaviour:
       ID: 
       Name: 
       Desc: TestDesc
+      Icon: {fileID: 0}
       CastType: 0
       Element: 0
       CastTime: 0
@@ -10027,7 +10030,7 @@ GameObject:
   - component: {fileID: 720513148262448366}
   - component: {fileID: 5319216424128612834}
   m_Layer: 5
-  m_Name: BtnItem_2
+  m_Name: BtnExtra_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10114,6 +10117,7 @@ MonoBehaviour:
       ID: 
       Name: 
       Desc: TestDesc
+      Icon: {fileID: 0}
       CastType: 0
       Element: 0
       CastTime: 0
@@ -12600,6 +12604,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          Icon: {fileID: 0}
           CastType: 0
           Element: 0
           CastTime: 0
@@ -12651,6 +12656,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          Icon: {fileID: 0}
           CastType: 0
           Element: 0
           CastTime: 0
@@ -12702,6 +12708,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          Icon: {fileID: 0}
           CastType: 0
           Element: 0
           CastTime: 0
@@ -12753,6 +12760,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          Icon: {fileID: 0}
           CastType: 0
           Element: 0
           CastTime: 0
@@ -12804,6 +12812,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          Icon: {fileID: 0}
           CastType: 0
           Element: 0
           CastTime: 0
@@ -12855,6 +12864,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          Icon: {fileID: 0}
           CastType: 0
           Element: 0
           CastTime: 0
@@ -12906,6 +12916,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          Icon: {fileID: 0}
           CastType: 0
           Element: 0
           CastTime: 0
@@ -12957,6 +12968,7 @@ MonoBehaviour:
           ID: 
           Name: 
           Desc: TestDesc
+          Icon: {fileID: 0}
           CastType: 0
           Element: 0
           CastTime: 0
@@ -13013,6 +13025,8 @@ MonoBehaviour:
   Skill: {fileID: 6706385219125372231}
   Spell: {fileID: 4979015601122202556}
   Ultimate: {fileID: 5646293453774083614}
+  Extra_1: {fileID: 4533047787870065958}
+  Extra_2: {fileID: 5319216424128612834}
   HealthBar: {fileID: 3482266973908775332}
   HealthText: {fileID: 4072702581075069461}
   EnergyBar: {fileID: 2243851908351401503}
@@ -13937,6 +13951,7 @@ MonoBehaviour:
       ID: 
       Name: 
       Desc: TestDesc
+      Icon: {fileID: 0}
       CastType: 0
       Element: 0
       CastTime: 0
@@ -14090,6 +14105,7 @@ MonoBehaviour:
       ID: 
       Name: 
       Desc: TestDesc
+      Icon: {fileID: 0}
       CastType: 0
       Element: 0
       CastTime: 0

@@ -12,6 +12,8 @@ public class Combat_UI : MonoBehaviour
     public Btn_Ability Skill;
     public Btn_Ability Spell;
     public Btn_Ability Ultimate;
+    public Btn_Ability Extra_1;
+    public Btn_Ability Extra_2;
 
     [Header("Stats")]
     public Image HealthBar;
@@ -40,6 +42,8 @@ public class Combat_UI : MonoBehaviour
         Skill = pnlAbility.Find("BtnSkill").GetComponent<Btn_Ability>();
         Spell = pnlAbility.Find("BtnSpell").GetComponent<Btn_Ability>();
         Ultimate = pnlAbility.Find("BtnUltimate").GetComponent<Btn_Ability>();
+        Extra_1 = pnlAbility.Find("BtnExtra_1").GetComponent<Btn_Ability>();
+        Extra_2 = pnlAbility.Find("BtnExtra_2").GetComponent<Btn_Ability>();
 
         var pnlStat = transform.Find("PnlStat");
         var pnlHealth = pnlStat.Find("PnlHealth");
@@ -63,8 +67,7 @@ public class Combat_UI : MonoBehaviour
     }
 
     // Helper agar kode Awake lebih bersih dan tidak berulang
-    private void SetupButton(ref Button btn, string childName, UnityEngine.Events.UnityAction action)
-    {
+    private void SetupButton(ref Button btn, string childName, UnityEngine.Events.UnityAction action) {
         btn = transform.Find(childName).GetComponent<Button>();
         btn.onClick.RemoveAllListeners();
         btn.onClick.AddListener(action);
@@ -76,51 +79,41 @@ public class Combat_UI : MonoBehaviour
         Unbind();
     }
 
-    private void Unbind()
-    {
-        if (runtime != null)
-        {
-            if (Health != null)
-            {
+    private void Unbind() {
+        if (runtime != null) {
+            if (Health != null) {
                 Health.OnValue -= OnHealthChanged;
                 Health.OnCapacity -= OnHealthChanged;
             }
-            if (Energy != null)
-            {
+            if (Energy != null) {
                 Energy.OnValue -= OnEnergyChanged;
                 Energy.OnCapacity -= OnEnergyChanged;
             }
-            if (runtime.Abilities != null)
-            {
+            if (runtime.Abilities != null) {
                 runtime.Abilities.OnChanged -= RefreshBindings;
             }
         }
         runtime = null; // Wajib di-reset agar tidak menyimpan referensi lama
     }
 
-    public void Bind(Unit newRuntime)
-    {
+    public void Bind(Unit newRuntime) {
         Unbind();
-        if (newRuntime == null)
-        {
+        if (newRuntime == null) {
             NotifyTime.OnTick -= OnUpdate; // Hentikan tick jika tidak ada unit aktif
             return;
         }
 
         runtime = newRuntime;
 
-        if (Health != null)
-        {
+        if (Health != null) {
             Health.OnValue += OnHealthChanged;
             Health.OnCapacity += OnHealthChanged;
         }
-        if (Energy != null)
-        {
+        if (Energy != null) {
             Energy.OnValue += OnEnergyChanged;
             Energy.OnCapacity += OnEnergyChanged;
         }
-        if (runtime.Abilities != null)
-        {
+        if (runtime.Abilities != null) {
             runtime.Abilities.OnChanged += RefreshBindings;
         }
 
@@ -149,21 +142,27 @@ public class Combat_UI : MonoBehaviour
         EnergyText.text = $"Energy: {Energy.Current:0}/{Energy.CurrentTotal:0}";
     }
 
-    private void RefreshBindings()
-    {
+    private void RefreshBindings() {
         if (runtime?.Abilities == null) return;
+        var slots = runtime.Abilities.activeSlot;
         Basic.Binding(runtime.Abilities.CurrentBasic);
         Skill.Binding(runtime.Abilities.CurrentSkill);
         Spell.Binding(runtime.Abilities.CurrentSpell);
         Ultimate.Binding(runtime.Abilities.CurrentUltimate);
+
+        Ability ex1 = (slots != null && slots.Count > 0) ? slots[0] : null;
+        Ability ex2 = (slots != null && slots.Count > 1) ? slots[1] : null;
+        Extra_1.Binding(ex1);
+        Extra_2.Binding(ex2);
     }
 
-    public void OnUpdate(float dt)
-    {
+    public void OnUpdate(float dt) {
         if (runtime == null) return;
         Basic.OnUpdate(dt);
         Skill.OnUpdate(dt);
         Spell.OnUpdate(dt);
         Ultimate.OnUpdate(dt);
+        Extra_1.OnUpdate(dt);
+        Extra_2.OnUpdate(dt);
     }
 }

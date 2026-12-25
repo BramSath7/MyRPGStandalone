@@ -46,37 +46,35 @@ public class Info_Ability : MonoBehaviour
         if (Data == null || OwnerAbility == null) return;
         OwnerAbility.ToggleActiveSlot(Data);
     }
-
-    private void UpdateSlotButton()
-    {
+    private void UpdateSlotButton() {
         if (BtnAction == null) return;
 
-        if (Data == null || OwnerAbility == null || !OwnerAbility.CanEquipToActiveSlot(Data))
-        {
+        // Pastikan tombol aktif selama Data dan OwnerAbility valid
+        if (Data == null || OwnerAbility == null) {
             BtnAction.gameObject.SetActive(false);
             return;
         }
 
         BtnAction.gameObject.SetActive(true);
-        bool isEquipped = OwnerAbility.IsInActiveSlot(Data);
-
-        if (isEquipped)
-        {
-            BtnAction.interactable = true;
-            if (TxtBtnAction != null) TxtBtnAction.text = "Unequip";
+        if (OwnerAbility.IsMainSlot(Data)) {
+            BtnAction.interactable = false;
+            if (TxtBtnAction != null) TxtBtnAction.text = "MainSlot";
+            return;
         }
-        else
-        {
+        if (OwnerAbility.IsInActiveSlot(Data)) {
+            BtnAction.interactable = true;
+            if (TxtBtnAction != null) TxtBtnAction.text = "UnEquip";
+        }
+        else {
             bool hasSpace = OwnerAbility.activeSlot.Count < OwnerAbility.MaxActiveSlots;
             BtnAction.interactable = hasSpace;
-            if (TxtBtnAction != null) TxtBtnAction.text = hasSpace ? "Equip" : "Full";
+            if (TxtBtnAction != null) TxtBtnAction.text = hasSpace ? "Equip Extra" : "Extra Full";
         }
     }
 
-    private void UpdateInfo()
-    {
-        if (Data == null || Data.Data == null)
-        {
+
+    private void UpdateInfo() {
+        if (Data == null || Data.Data == null) {
             if (Icon != null) { Icon.sprite = null; Icon.enabled = false; }
             TxtTitle.text = string.Empty;
             TxtSpec.text = string.Empty;
@@ -84,8 +82,7 @@ public class Info_Ability : MonoBehaviour
             return;
         }
 
-        if (Icon != null)
-        {
+        if (Icon != null) {
             Icon.sprite = Data.CurrentIcon;
             Icon.enabled = Data.CurrentIcon != null;
         }

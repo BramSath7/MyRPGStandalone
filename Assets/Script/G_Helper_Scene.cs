@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 public static class G_Helper_Scene {
     // Asumsi default sprite menghadap ke Atas (0, 1). Ubah ke Vector2Int.right jika sprite default menghadap ke Kanan.
@@ -48,10 +50,9 @@ public static class G_Helper_Scene {
         Vector2 half = fieldSize * 0.5f;
 
         return new Vector2(
-            Random.Range(center.x - half.x, center.x + half.x),
-            Random.Range(center.y - half.y, center.y + half.y)
+            UnityEngine.Random.Range(center.x - half.x, center.x + half.x),
+            UnityEngine.Random.Range(center.y - half.y, center.y + half.y)
         );
     }
-
-
+    //
 }

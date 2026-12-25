@@ -46,8 +46,9 @@ public class PlayChar : EffectConfig{
             ApplyOverrides(a);
         }
 
-        int index = PassComboIndex && a.Combo != null ? a.Combo.Current : 0;
+        int index = PassComboIndex && a.Combo != null ? a.Combo.Current - 1 : 0;
         a.Owner.LoadedUnit.AnimBody(a.AIMDir, AnimTrigger, index);
+        Debug.Log($"{AnimTrigger}: {a.AIMDir}");
     }
 
     private void ApplyOverrides(Ability a)

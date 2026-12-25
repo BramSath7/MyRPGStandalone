@@ -53,8 +53,8 @@ public class CharForce : EffectConfig {
                 }
             };
 
-            S_Helper_Calc.OnHit += onHit;
-            ability.OnDetach += (_) => S_Helper_Calc.OnHit -= onHit;
+            S_Helper_Events.OnHit += onHit;
+            ability.OnDetach += (_) => S_Helper_Events.OnHit -= onHit;
             return;
         }
 
@@ -126,19 +126,19 @@ public class CharForce : EffectConfig {
 
             onStart = (c) => {
                 if (c != ctx) return;
-                S_Helper_Calc.OnForceStart -= onStart;
+                S_Helper_Events.OnForceStart -= onStart;
                 ToggleInvulnerable(a.Owner, true);
             };
             onEnd = (c) => {
                 if (c != ctx) return;
-                S_Helper_Calc.OnForceComplete -= onEnd;
-                S_Helper_Calc.OnForceCancel -= onEnd;
+                S_Helper_Events.OnForceComplete -= onEnd;
+                S_Helper_Events.OnForceCancel -= onEnd;
                 ToggleInvulnerable(a.Owner, false);
             };
 
-            S_Helper_Calc.OnForceStart += onStart;
-            S_Helper_Calc.OnForceComplete += onEnd;
-            S_Helper_Calc.OnForceCancel += onEnd;
+            S_Helper_Events.OnForceStart += onStart;
+            S_Helper_Events.OnForceComplete += onEnd;
+            S_Helper_Events.OnForceCancel += onEnd;
         }
 
         target.ApplyForce(ctx);

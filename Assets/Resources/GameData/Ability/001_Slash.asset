@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: 001_Slash
   m_EditorClassIdentifier: Assembly-CSharp::C_A_Data
   ID: 001_Slash
-  ObjectID: 
+  ObjectID: Ability_Obj_001
   Name: Slash
   Description: Tebasan
-  CastType: 0
+  CastType: 5
   Element: 0
+  Icon: {fileID: 21300000, guid: 5aa0d71d789c93a468898d8acfcf2a09, type: 3}
   StackMax: 1
   Cooldown: 1
   Costs: []
   LoopCombo: 0
   ComboResetTime: 1.5
   Combos:
-  - stepName: 
+  - Icon: {fileID: 0}
     Aim:
       AimID: 
       MinRange: 0
@@ -42,6 +43,7 @@ MonoBehaviour:
     - Phase: 1
       Effects:
       - rid: 5314195327148359680
+      - rid: 5314195358670913627
   references:
     version: 2
     RefIds:
@@ -53,3 +55,9 @@ MonoBehaviour:
         IgnoreComboCheck: 0
         ClipOverrides: []
         BindOnAttach: 1
+    - rid: 5314195358670913627
+      type: {class: MeeleDamage, ns: , asm: Assembly-CSharp}
+      data:
+        StatScale:
+          ID: Attack
+          Value: 1.75
