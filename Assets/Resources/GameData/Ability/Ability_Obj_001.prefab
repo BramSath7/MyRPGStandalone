@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5606041081604466706
 Transform:
   m_ObjectHideFlags: 0
@@ -209,7 +209,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6450256542738886714}
@@ -227,6 +227,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e915da2a42ea8f64aabf0869f8875190, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ability_Aim
+  Config:
+    AIM:
+      Shape: 0
+      Radius: 0
+      InnerRadius: 0
+      Size: {x: 0, y: 0}
+      Angle: 0
+      Custom:
+        rid: -2
+    Handle:
+      Shape: 0
+      Radius: 0
+      InnerRadius: 0
+      Size: {x: 0, y: 0}
+      Angle: 0
+      Custom:
+        rid: -2
+  AimVisual: {fileID: 0}
   Handle: {fileID: 6450256542738886714}
   Highlight: {fileID: 0}
   Marker: {fileID: 0}
@@ -235,6 +253,11 @@ MonoBehaviour:
     m_Bits: 6144
   LockTarget: 1
   MaxTargets: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &2056670882641030741
 GameObject:
   m_ObjectHideFlags: 0
@@ -287,7 +310,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &9057434039004614637
 Transform:
   m_ObjectHideFlags: 0
@@ -390,7 +413,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6189455528863392422}
@@ -558,7 +581,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5268332773865099091
 Transform:
   m_ObjectHideFlags: 0
@@ -649,7 +672,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &540034813504656924
 Transform:
   m_ObjectHideFlags: 0
@@ -750,7 +773,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1766386135884146780}
@@ -843,7 +866,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6189455528863392422}
@@ -1172,14 +1195,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_Ability_Obj
   Group: sample
+  AIM: {fileID: 512882777473010253}
+  Wave: {fileID: 7657379684625573966}
+  Aura: {fileID: 551476066322607812}
   Combo:
   - Hitboxes:
     - {fileID: 4122860002952563491}
     - {fileID: 7372628959549482711}
     - {fileID: 5889692338399863301}
     - {fileID: 6844797156089250288}
-  AIM: {fileID: 512882777473010253}
-  Wave: {fileID: 7657379684625573966}
-  Aura: {fileID: 551476066322607812}
   Audio: {fileID: 3731516345541359307}
   anim: {fileID: 5561224625277871586}

@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 public static class G_Helper_Scene {
     // Asumsi default sprite menghadap ke Atas (0, 1). Ubah ke Vector2Int.right jika sprite default menghadap ke Kanan.
@@ -13,6 +11,15 @@ public static class G_Helper_Scene {
             case 180: return Vector2Int.down;  // Bawah (0, -1) -> hasil putar -180 derajat
             case 90: return Vector2Int.left;  // Kiri (-1, 0) -> hasil putar -270 derajat
             default: return Vector2Int.up;
+        }
+    }
+    public static Vector2 SnapTo4Dir(this Vector2 dir)
+    {
+        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y)) {
+            return dir.x > 0 ? Vector2.right : Vector2.left;
+        }
+        else {
+            return dir.y > 0 ? Vector2.up : Vector2.down;
         }
     }
     public static RectInt CalculateBaseBounds(Vector2Int center, int level, int initialRadius, int radiusPerLevel)

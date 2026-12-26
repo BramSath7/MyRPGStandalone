@@ -37,16 +37,13 @@ public class PlayChar : EffectConfig{
         }, true);
     }
 
-    private void HandleAnim(Ability a)
-    {
+    private void HandleAnim(Ability a) {
         if (a.Owner == null || a.Owner.LoadedUnit == null) return;
 
-        if (!BindOnAttach && ClipOverrides != null && ClipOverrides.Count > 0)
-        {
+        if (!BindOnAttach && ClipOverrides != null && ClipOverrides.Count > 0) {
             ApplyOverrides(a);
         }
-
-        int index = PassComboIndex && a.Combo != null ? a.Combo.Current - 1 : 0;
+        int index = PassComboIndex && a.Combo != null ? Mathf.Max(0, a.Combo.Current) : 0;
         a.Owner.LoadedUnit.AnimBody(a.AIMDir, AnimTrigger, index);
         Debug.Log($"{AnimTrigger}: {a.AIMDir}");
     }
@@ -94,10 +91,32 @@ public class PlayAbility : EffectConfig
     {
         if (ability == null) return;
 
-        ability.BindPhase(setupPhase, (ab) => {
+        void PhaseHandler(Ability ab)
+        {
             if (!IgnoreComboCheck && ab.Combo != null && ab.Combo.Current != setupIndex) return;
             Execute(ab);
-        }, true);
+        }
+
+        void AttachHandler(Ability ab)
+        {
+            ab.BindPhase(setupPhase, PhaseHandler, true);
+        }
+
+        void DetachHandler(Ability ab)
+        {
+            ab.BindPhase(setupPhase, PhaseHandler, false);
+            // Buka komentar di bawah jika BindEvents dipanggil berulang tiap kali Attach:
+            // ab.OnAttach -= AttachHandler;
+            // ab.OnDetach -= DetachHandler;
+        }
+
+        ability.OnAttach += AttachHandler;
+        ability.OnDetach += DetachHandler;
+
+        if (ability.Owner != null)
+        {
+            AttachHandler(ability);
+        }
     }
 
     private void Execute(Ability ab)
@@ -105,12 +124,11 @@ public class PlayAbility : EffectConfig
         S_Ability_Obj obj = ab.BindObj;
         if (obj == null) return;
 
-        if (Clip != null)
-        {
+        if (Clip != null) {
             obj.PlaySFX(Clip, Volume);
         }
 
         int comboIdx = ab.Combo != null ? ab.Combo.Current : 0;
-        obj.PlayHitbox(comboIdx, ab.AIMDir, AnimTrigger, RotateToAim, PassComboIndex);
+        obj.PlayAbility(comboIdx, ab.AIMDir, AnimTrigger, PassComboIndex);
     }
 }

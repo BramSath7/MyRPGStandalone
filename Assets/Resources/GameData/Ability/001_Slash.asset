@@ -28,10 +28,29 @@ MonoBehaviour:
   - Icon: {fileID: 0}
     Aim:
       AimID: 
-      MinRange: 0
-      MaxRange: 0
-      HandleRadius: 0
-      AutoLockNearest: 0
+      ShapeConfig:
+        AIM:
+          Shape: 0
+          Radius: 0
+          InnerRadius: 0
+          Size: {x: 0, y: 0}
+          Angle: 0
+          Custom:
+            rid: -2
+        Handle:
+          Shape: 0
+          Radius: 0
+          InnerRadius: 0
+          Size: {x: 2, y: 1}
+          Angle: 0
+          Custom:
+            rid: -2
+      LockTarget: 1
+      AimOnly: 0
+      ResetOnRelease: 1
+      HideAimOnCast: 0
+      HideAimOnRelease: 0
+      HideAimOnEnd: 1
     Charge:
       CanCharge: 0
       LevelCharge: 0
@@ -43,10 +62,13 @@ MonoBehaviour:
     - Phase: 1
       Effects:
       - rid: 5314195327148359680
+      - rid: 5314195371051450487
       - rid: 5314195358670913627
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 5314195327148359680
       type: {class: PlayChar, ns: , asm: Assembly-CSharp}
       data:
@@ -61,3 +83,12 @@ MonoBehaviour:
         StatScale:
           ID: Attack
           Value: 1.75
+    - rid: 5314195371051450487
+      type: {class: PlayAbility, ns: , asm: Assembly-CSharp}
+      data:
+        Clip: {fileID: 0}
+        Volume: 1
+        AnimTrigger: Play
+        RotateToAim: 0
+        PassComboIndex: 1
+        IgnoreComboCheck: 0

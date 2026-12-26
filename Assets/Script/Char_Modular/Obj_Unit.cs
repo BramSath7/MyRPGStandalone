@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class Object_Character : MonoBehaviour, IDamageable, IHealable, IForceable {
@@ -284,13 +283,6 @@ public class Object_Character : MonoBehaviour, IDamageable, IHealable, IForceabl
         var canceled = _activeForce;
         _activeForce = null;
         canceled?.ForceCancel();
-    }
-    //
-    public List<Hitbox_Ability> GetHitboxes(string group, int comboIndex = 0) {
-        if (!colliderMap.TryGetValue(group, out var abObj)) return null;
-        if (comboIndex < 0 || comboIndex >= abObj.Combo.Count) return null;
-
-        return abObj.Combo[comboIndex].Hitboxes;
     }
 }
 

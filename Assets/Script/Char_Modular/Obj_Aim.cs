@@ -52,13 +52,9 @@ public class Obj_Aim : MonoBehaviour
         SetVisible(false);
     }
 
-    public void Binding(Unit newOwner, Aim_Config overrideConfig = null)
-    {
+    public void Binding(Unit newOwner, Aim_Config overrideConfig = null) {
         Owner = newOwner;
         if (overrideConfig != null) Config = overrideConfig;
-
-        Config.AIM.ApplyShapeTransform(AimVisual);
-        Config.Handle.ApplyShapeTransform(Handle);
         ApplyShapeVisuals();
         ResetAIM();
         SetVisible(false);
@@ -72,86 +68,68 @@ public class Obj_Aim : MonoBehaviour
     }
 
     public void SetVisible(bool show) {
-        if (AimVisual != null)
-            AimVisual.gameObject.SetActive(show && Config.AIM.Shape != AreaShape.None);
-
-        if (Handle != null)
-            Handle.gameObject.SetActive(show && Config.Handle.Shape != AreaShape.None);
+        bool showAim = show && Config != null && Config.AIM != null && Config.AIM.Shape != AreaShape.None;
+        bool showHandle = show && Config != null && Config.Handle != null && Config.Handle.Shape != AreaShape.None;
+        if (AimVisual != null) AimVisual.gameObject.SetActive(showAim);
+        if (Handle != null) Handle.gameObject.SetActive(showHandle);
 
         if (!show) {
             ClearHighlight();
             return;
         }
-
-        if (Owner == null) return;
-
-        if (AimVisual != null)
-        {
-            AimVisual.position = Owner.CurrentPos;
+        if (Owner == null) return; 
+        if (AimVisual != null) {
+            AimVisual.localPosition = Vector3.zero;
             if (Config.AIM.Shape == AreaShape.Cone)
                 AimVisual.rotation = Owner.CurrentDir.GetRotationFromDir();
         }
-
-        if (Handle != null)
-            Handle.position = Owner.CurrentPos + currentOffset;
+        if (Handle != null) {
+            Handle.localPosition = currentOffset;
+        }
     }
-
-    public void UpdateAIM(Vector2 normalizedDelta)
-    {
+    public void UpdateAIM(Vector2 normalizedDelta) {
         if (Owner == null || Config == null) return;
 
-        Vector2 ownerPos = Owner.CurrentPos;
-        if (AimVisual != null) AimVisual.position = ownerPos;
-
+        if (AimVisual != null) AimVisual.localPosition = Vector3.zero;
         currentOffset = Config.AIM.ClampOffsetByShape(normalizedDelta, Owner.CurrentDir);
 
-        if (Handle != null)
-        {
-            Handle.position = ownerPos + currentOffset;
+        if (Handle != null) {
+            Handle.localPosition = currentOffset;
             if (Config.Handle.Shape == AreaShape.Box || Config.Handle.Shape == AreaShape.Cone)
                 Handle.rotation = LockedDir.GetRotationFromDir();
+        }
+
+        if (AimVisual != null && Config.AIM.Shape == AreaShape.Cone) {
+            AimVisual.rotation = LockedDir.GetRotationFromDir();
         }
 
         UpdateTarget();
     }
 
-    public void ResetAIM()
-    {
+    public void ResetAIM() {
         currentOffset = Vector2.zero;
-        if (Owner != null)
-        {
-            if (AimVisual != null) AimVisual.position = Owner.CurrentPos;
-            if (Handle != null) Handle.position = Owner.CurrentPos;
-        }
+        if (AimVisual != null) AimVisual.localPosition = Vector3.zero;
+        if (Handle != null) Handle.localPosition = Vector3.zero;
         ClearHighlight();
     }
-
-    public void UpdateTarget()
-    {
+    public void UpdateTarget() {
         LockedTargets.Clear();
 
-        if (!LockTarget)
-        {
+        if (!LockTarget || Config == null) {
             ClearHighlight();
             return;
         }
-
-        Config.Handle.FindTargetsInShape(LockedPos, LockedDir, targetMask, MaxTargets, LockedTargets);
-
-        if (LockedTargets.Count == 0 && Config.Handle.Shape == AreaShape.Point && Owner != null)
+        Config.Handle?.FindTargetsInShape(LockedPos, LockedDir, targetMask, MaxTargets, LockedTargets);
+        if (LockedTargets.Count == 0 && Config.Handle != null && Config.Handle.Shape == AreaShape.Point && Owner != null)
             Owner.CurrentPos.FindTargetsAlongRay(LockedDir, LockedDist, targetMask, MaxTargets, LockedTargets);
-
         if (LockedTarget != null)
             HighlightTarget(LockedTarget);
         else
             ClearHighlight();
     }
-
-    public void HighlightTarget(ITargetable target)
-    {
+    public void HighlightTarget(ITargetable target) {
         if (Highlight == null) return;
-        if (target is not Component c)
-        {
+        if (target is not Component c) {
             ClearHighlight();
             return;
         }
@@ -159,15 +137,13 @@ public class Obj_Aim : MonoBehaviour
         Highlight.enabled = true;
         Highlight.transform.position = c.transform.position;
 
-        if (Marker != null)
-        {
+        if (Marker != null) {
             Marker.gameObject.SetActive(true);
             Marker.position = c.transform.position;
         }
     }
 
-    public void ClearHighlight()
-    {
+    public void ClearHighlight() {
         LockedTargets.Clear();
         if (Highlight != null) Highlight.enabled = false;
         if (Marker != null) Marker.gameObject.SetActive(false);

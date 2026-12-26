@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aa10027359ea3a4f9c254df12e086fa, type: 3}
   m_Name: 001_ThrowBomb
   m_EditorClassIdentifier: Assembly-CSharp::C_A_Data
-  ID: 
+  ID: 001_throwbomb
   ObjectID: 
-  Name: 
+  Name: Throw Bomb
   Description: 
-  CastType: 0
+  CastType: 2
   Element: 0
   Icon: {fileID: 0}
-  StackMax: 1
-  Cooldown: 1
+  StackMax: 3
+  Cooldown: 10
   Costs: []
   LoopCombo: 0
   ComboResetTime: 1.5
@@ -39,7 +39,7 @@ MonoBehaviour:
             rid: -2
         Handle:
           Shape: 2
-          Radius: 0
+          Radius: 3
           InnerRadius: 0
           Size: {x: 0, y: 0}
           Angle: 0
@@ -58,9 +58,23 @@ MonoBehaviour:
       MaxChargeTime: 0
       AutoReleaseOnMax: 0
       AllowCancel: 0
-    PhaseWithEffect: []
+    PhaseWithEffect:
+    - Phase: 1
+      Effects:
+      - rid: 5314195371051450503
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 5314195371051450503
+      type: {class: ProjEffect, ns: , asm: Assembly-CSharp}
+      data:
+        ProjKey: mainProj
+        ProjID: Prop_Proj
+        ProjInit: 3
+        ProjLimit: 10
+        Speed: 10
+        RadiusByOwnerSpeed: 0
+        MaxRadius: 15
+        DamageMultiplier: 1

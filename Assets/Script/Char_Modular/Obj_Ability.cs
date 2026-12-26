@@ -4,10 +4,11 @@ using UnityEngine;
 public class S_Ability_Obj : MonoBehaviour {
     public string Group;
     public Ability Loaded { get; private set; }
-    public List<Obj_Hitboxes> Combo = new();
     public Obj_Aim AIM;
     public S_Obj_Wave Wave;
     public S_Obj_Wave Aura;
+    //
+    public List<Obj_Hitboxes> Combo = new();
     [Header("Comp")]
     public AudioSource Audio;
     public Animator anim;
@@ -17,7 +18,9 @@ public class S_Ability_Obj : MonoBehaviour {
     }
     public void Bind(Ability ability) {
         Loaded = ability;
-        AIM?.Binding(ability.Owner);
+        if (AIM != null && ability != null) {
+            ability.Aim.Bind(AIM, ability.Owner);
+        }
     }
     public void PlaySFX(AudioClip clip, float volume = 1f) {
         if (Audio != null && clip != null) {
@@ -26,40 +29,27 @@ public class S_Ability_Obj : MonoBehaviour {
     }
     //
     public Vector2 GetAimDirection(Vector2 fallback)
-        => AIM != null ? AIM.LockedDir : fallback;
-    public void PlayHitbox(int comboIndex, Vector2 dir, string trigger, bool rotateToAim = true, bool passComboIndex = true) {
-        if (Combo == null || Combo.Count == 0) return;
+    {
+        Vector2 raw = (AIM != null && AIM.LockedDir.sqrMagnitude > 0.001f) ? AIM.LockedDir : fallback;
+        return raw.sqrMagnitude > 0.001f ? raw.normalized : Vector2.down;
+    }
+    public void PlayAbility(int comboIndex, Vector2 dir, string trigger, bool passComboIndex = true) {
+        if (anim != null && !string.IsNullOrEmpty(trigger)) {
+            Vector2 normDir = dir.sqrMagnitude > 0.001f
+                ? dir.normalized
+                : (Loaded?.Owner != null && Loaded.Owner.CurrentDir.sqrMagnitude > 0.001f
+                    ? Loaded.Owner.CurrentDir.normalized
+                    : Vector2.down);
+            Vector2 direction = normDir;
+            anim.SetFloat("MoveX", direction.x);
+            anim.SetFloat("MoveY", direction.y);
 
-        int safeIdx = Mathf.Clamp(comboIndex, 0, Combo.Count - 1);
-        var hitboxGroup = Combo[safeIdx];
-        if (hitboxGroup == null || hitboxGroup.Hitboxes == null) return;
-
-        bool hasDir = dir.sqrMagnitude > 0.001f;
-        float angle = (rotateToAim && hasDir) ? Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg : 0f;
-        Vector2 normDir = hasDir ? dir.normalized : Vector2.zero;
-
-        foreach (var hb in hitboxGroup.Hitboxes) {
-            if (hb == null) continue;
-
-            if (!hb.gameObject.activeSelf) {
-                hb.gameObject.SetActive(true);
+            if (passComboIndex) {
+                anim.SetInteger("ComboIndex", comboIndex);
             }
 
-            if (rotateToAim && hasDir) {
-                hb.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
-            }
-
-            if (!string.IsNullOrEmpty(trigger) && hb.TryGetComponent<Animator>(out var hbAnim)) {
-                if (hasDir) {
-                    hbAnim.SetFloat("MoveX", normDir.x);
-                    hbAnim.SetFloat("MoveY", normDir.y);
-                }
-                if (passComboIndex) {
-                    hbAnim.SetInteger("ComboIndex", comboIndex);
-                }
-                hbAnim.SetTrigger(trigger);
-            }
+            anim.ResetTrigger(trigger);
+            anim.SetTrigger(trigger);
         }
     }
-
 }

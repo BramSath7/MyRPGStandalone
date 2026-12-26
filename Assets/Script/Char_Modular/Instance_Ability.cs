@@ -17,7 +17,7 @@ public class Ability {
     public GameStock Stock = new();
     //
     public Ability_Runtime Runtime = new();
-    public Ability_Object Objs = new();
+    public Ability_Pool Objs = new();
     //
     [SerializeReference] [SubclassSelector]
     public List<Ability_Cost> Costs = new();
@@ -55,7 +55,6 @@ public class Ability {
     public event System.Action<Ability> OnActiveUpdate;
     public event System.Action<Ability> OnActiveEnd;
     public event System.Action<Ability> OnCancel;
-    //
     public void Attach(Unit owner) {
         Owner = owner;
         var goPrefab = GameCatalog.Instance.GetAsset<GameObject>("Ability_Obj_001");
@@ -71,7 +70,6 @@ public class Ability {
                 BindObj.Bind(this);
             }
         }
-        //
         OnAttach?.Invoke(this);
         if (Owner.InCombat) CombatStart();
         Owner.OnStart += CombatStart;
